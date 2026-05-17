@@ -1,0 +1,132 @@
+:root {
+  --primary-text: #f1f5f9;
+  --secondary-text: #94a3b8;
+  --accent: #99f6e4;
+  --accent2: #38bdf8;
+  --background: #1e293b;
+  --surface: #334155;
+  --border: #475569;
+  --border-light: #64748b;
+  --overlay: rgba(0, 0, 0, 0.4);
+  --surface-hover: #475569;
+  --color-hover: #cfede2;
+  --success: #2dd4bf;
+  --warning: #fbbf24;
+  --error: #fb7185;
+}
+
+/* mobile */
+@media (pointer: coarse) {
+  :root {
+    font-size: 18px;
+  }
+}
+
+/* desktop */
+@media (pointer: fine) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  background-color: var(--background);
+  color: var(--primary-text);
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+/* theme Deep Charcoal*/
+body.theme-charcoal {
+  --primary-text: #e0e0e0;
+  --secondary-text: #a0a0a0;
+  --accent: #bb86fc;
+  --accent2: #03dac6;
+  --background: #121212;
+  --surface: #1e1e1e;
+  --border: #333333;
+  --border-light: #5a5959;
+  --overlay: rgba(0, 0, 0, 0.4);
+  --surface-hover: #494848;
+  --color-hover: #cfede2;
+  --success: #81c784;
+  --warning: #fdd835;
+  --error: #cf6679;
+}
+
+/* theme Nordic Night */
+body.theme-nordic {
+  --primary-text: #e1e4e8;
+  --secondary-text: #959da5;
+  --accent: #f97316;
+  --accent2: #34d399;
+  --background: #24292e;
+  --surface: #2f363d;
+  --border: #444d56;
+  --border-light: #6e7681;
+  --overlay: rgba(0, 0, 0, 0.4);
+  --surface-hover: #444d56;
+  --color-hover: #cfede2;
+  --success: #2ea44f;
+  --warning: #e3b341;
+  --error: #d73a49;
+}
+
+#app {
+  margin-top: env(safe-area-inset-top, 0px);
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+  margin-left: env(safe-area-inset-left, 0px);
+  margin-right: env(safe-area-inset-right, 0px);
+}
+
+button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem;
+  color: var(--primary-text);
+  min-height: 2.5rem;
+  height: 3rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+button:active {
+  background-color: var(--surface-hover);
+}
+
+select {
+  appearance: none;
+
+  padding: 10px 40px 10px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+
+  color: var(--primary-text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent2);
+}
+
+option {
+  padding: 20px;
+  background-color: var(--surface);
+  color: var(--primary-text);
+  font-size: 1rem;
+}

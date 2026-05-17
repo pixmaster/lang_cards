@@ -1,0 +1,52 @@
+{
+  "[javascript]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "css.format.spaceAroundSelectorSeparator": true,
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "json"
+  ],
+  "eslint.run": "onSave",
+  "eslint.format.enable": true,
+  "editor.codeActionsOnSave": {
+    "esbenp.prettier-vscode": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "cssVariables.lookupFiles": [
+    "src/**/*.css",
+    "src/**/*.scss"
+  ],
+  "cssVariables.languages": [
+    "html",
+    "css",
+    "javascript",
+    "javascriptreact"
+  ],
+  "workbench.colorCustomizations": {
+    "activityBar.activeBackground": "#945610",
+    "activityBar.background": "#945610d6",
+    "sash.hoverBorder": "#945610",
+    "statusBarItem.hoverBackground": "#945610",
+    "statusBar.background": "#7f3903",
+    "statusBarItem.remoteBackground": "#7f3903",
+    "titleBar.activeBackground": "#7f3903",
+    "activityBar.foreground": "#e7e7e7",
+    "activityBarBadge.foreground": "#e7e7e7",
+    "statusBar.foreground": "#e7e7e7",
+    "statusBarItem.remoteForeground": "#e7e7e7",
+    "titleBar.activeForeground": "#e7e7e7",
+    "activityBar.inactiveForeground": "#cdcaca99",
+    "commandCenter.border": "#e7e7e799",
+    "titleBar.inactiveForeground": "#e7e7e799",
+    "activityBarBadge.background": "#422c74",
+    "titleBar.inactiveBackground": "#7f3903a1"
+  }
+}

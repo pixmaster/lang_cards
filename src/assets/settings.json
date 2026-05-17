@@ -1,0 +1,13 @@
+{
+  "defaultLang": "ru",
+  "defaultPair": "ru-sk",
+  "langs": ["ru", "sk", "en"],
+  "pairLangs": ["ru-sk", "ru-en"],
+  "themes": ["slate", "charcoal", "nordic"],
+  "learnTypes": ["Flipcards", "Quiz"],
+  "genders": {
+    "ru":{"M":"мужской", "F":"женский", "N":"средний", "P":"множественное"},
+    "sk":{"M":"mužský", "F":"ženský", "N":"stredný", "P":"množné"},
+    "en":{"M":"masculine", "F":"feminine", "N":"neuter", "P":"plural"}
+  }
+}

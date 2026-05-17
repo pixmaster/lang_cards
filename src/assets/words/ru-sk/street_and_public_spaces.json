@@ -1,0 +1,53 @@
+{
+  "type": "single",
+  "langs":["ru", "sk"],
+  "title": {"ru": "Улицы и общественные пространства", "sk": "Ulice a verejné priestory"},
+  "words": [
+    {"ru": {"word": "улица", "gender": "F"}, "sk": {"word": "ulica", "gender": "F"}},
+    {"ru": {"word": "дорога / путь", "gender": "F"}, "sk": {"word": "cesta", "gender": "F"}},
+    {"ru": {"word": "тротуар", "gender": "M"}, "sk": {"word": "chodník", "gender": "M"}},
+    {"ru": {"word": "площадь", "gender": "F"}, "sk": {"word": "námestie", "gender": "N"}},
+    {"ru": {"word": "перекресток", "gender": "M"}, "sk": {"word": "križovatka", "gender": "F"}},
+    {"ru": {"word": "пешеходный переход (зебра)", "gender": "M"}, "sk": {"word": "priechod pre chodcov", "gender": "M"}},
+    {"ru": {"word": "светофор", "gender": "M"}, "sk": {"word": "semafor", "gender": "M"}},
+    {"ru": {"word": "дорожный знак", "gender": "M"}, "sk": {"word": "dopravná značka", "gender": "F"}},
+
+    {"ru": {"word": "пешеход", "gender": "M"}, "sk": {"word": "chodec", "gender": "M"}},
+    {"ru": {"word": "прохожий", "gender": "M"}, "sk": {"word": "okoloidúci", "gender": "M"}},
+    {"ru": {"word": "толпа", "gender": "F"}, "sk": {"word": "dav", "gender": "M"}},
+
+    {"ru": {"word": "остановка (транспорта)", "gender": "F"}, "sk": {"word": "zastávka", "gender": "F"}},
+    {"ru": {"word": "урна / мусорка", "gender": "F"}, "sk": {"word": "smetný kôš", "gender": "M"}},
+    {"ru": {"word": "скамейка", "gender": "F"}, "sk": {"word": "lavička", "gender": "F"}},
+    {"ru": {"word": "фонарь (уличный)", "gender": "M"}, "sk": {"word": "pouličná lampa", "gender": "F"}},
+    {"ru": {"word": "памятник", "gender": "M"}, "sk": {"word": "pamätník", "gender": "M"}},
+    {"ru": {"word": "фонтан", "gender": "M"}, "sk": {"word": "fontána", "gender": "F"}},
+    {"ru": {"word": "парк", "gender": "M"}, "sk": {"word": "park", "gender": "M"}},
+    {"ru": {"word": "детская площадка", "gender": "F"}, "sk": {"word": "detské ihrisko", "gender": "N"}},
+
+    {"ru": {"word": "здание / постройка", "gender": "N"}, "sk": {"word": "budova", "gender": "F"}},
+    {"ru": {"word": "небоскреб", "gender": "M"}, "sk": {"word": "mrakodrap", "gender": "M"}},
+    {"ru": {"word": "угол (здания, улицы)", "gender": "M"}, "sk": {"word": "roh", "gender": "M"}},
+    {"ru": {"word": "двор", "gender": "M"}, "sk": {"word": "dvor", "gender": "M"}},
+    {"ru": {"word": "забор / ограждение", "gender": "M"}, "sk": {"word": "plot", "gender": "M"}},
+    {"ru": {"word": "стройка / строительная площадка", "gender": "F"}, "sk": {"word": "stavba", "gender": "F"}},
+
+    {"ru": {"word": "велосипедная дорожка", "gender": "F"}, "sk": {"word": "cyklotrasa", "gender": "F"}},
+    {"ru": {"word": "подземный переход", "gender": "M"}, "sk": {"word": "podchod", "gender": "M"}},
+    {"ru": {"word": "направление", "gender": "N"}, "sk": {"word": "smer", "gender": "M"}},
+    {"ru": {"word": "адрес", "gender": "M"}, "sk": {"word": "adresa", "gender": "F"}},
+    {"ru": {"word": "карта (города)", "gender": "F"}, "sk": {"word": "mapa", "gender": "F"}},
+    {"ru": {"word": "навигация", "gender": "F"}, "sk": {"word": "navigácia", "gender": "F"}},
+
+    {"ru": {"word": "шумный", "gender": null}, "sk": {"word": "hlučný", "gender": null}},
+    {"ru": {"word": "многолюдный / оживленный", "gender": null}, "sk": {"word": "rušný", "gender": null}},
+    {"ru": {"word": "чистый", "gender": null}, "sk": {"word": "čistý", "gender": null}},
+    {"ru": {"word": "грязный", "gender": null}, "sk": {"word": "špinavý", "gender": null}},
+
+    {"ru": {"word": "Перейдите дорогу", "gender": null}, "sk": {"word": "Prejdite cez cestu", "gender": null}},
+    {"ru": {"word": "Поверните направо", "gender": null}, "sk": {"word": "Obočte doprava", "gender": null}},
+    {"ru": {"word": "Поверните налево", "gender": null}, "sk": {"word": "Obočte doľava", "gender": null}},
+    {"ru": {"word": "Идите прямо", "gender": null}, "sk": {"word": "Choďte rovno", "gender": null}},
+    {"ru": {"word": "Я заблудился", "gender": null}, "sk": {"word": "Stratil som sa", "gender": null}}
+  ]
+}

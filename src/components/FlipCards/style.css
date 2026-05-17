@@ -1,0 +1,90 @@
+.flipcards-holder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: stretch;
+}
+
+.flipcards-holder .flipcard {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  background-color: var(--surface);
+  color: var(--primary-text);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px var(--overlay);
+  padding: 0.5rem;
+  width: stretch;
+  height: 14rem;
+  overflow: hidden;
+  text-align: center;
+
+  transition: background 0.2s, color 0.2s;
+}
+
+.flipcards-holder .flipcard:active {
+  background: var(--surface-hover);
+  color: var(--color-hover);
+}
+
+.flipcards-holder .button-holder {
+  display: flex;
+  gap: 2rem;
+  margin: 0.8rem;
+}
+
+.flipcards-holder .change-word-button {
+  font-size: 1.2rem;
+  border-radius: 8px;
+  width: 7rem;
+}
+
+.flipcards-holder .gender {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 0.8rem;
+  margin-left: 0.8rem;
+  color: var(--accent2);
+}
+
+.lang1 {
+  animation: card-flip2 0.5s ease-in-out;
+}
+
+.lang2 {
+  animation: card-flip 0.5s ease-in-out;
+}
+
+@keyframes card-flip {
+  0% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes card-flip2 {
+  0% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}

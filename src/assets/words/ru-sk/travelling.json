@@ -1,0 +1,53 @@
+{
+  "type": "single",
+  "langs":["ru", "sk"],
+  "title": {"ru": "Путешествия", "sk": "Cestovanie"},
+  "words": [
+    {"ru": {"word": "путешествие", "gender": "N"}, "sk": {"word": "cestovanie", "gender": "N"}},
+    {"ru": {"word": "отпуск / каникулы", "gender": "M"}, "sk": {"word": "dovolenka", "gender": "F"}},
+    {"ru": {"word": "поездка / экскурсия", "gender": "F"}, "sk": {"word": "výlet", "gender": "M"}},
+    {"ru": {"word": "турист", "gender": "M"}, "sk": {"word": "turista", "gender": "M"}},
+    {"ru": {"word": "паспорт", "gender": "M"}, "sk": {"word": "pas", "gender": "M"}},
+    {"ru": {"word": "виза", "gender": "F"}, "sk": {"word": "vízum", "gender": "N"}},
+    {"ru": {"word": "чемодан", "gender": "M"}, "sk": {"word": "kufor", "gender": "M"}},
+    {"ru": {"word": "граница", "gender": "F"}, "sk": {"word": "hranica", "gender": "F"}},
+    {"ru": {"word": "страховка", "gender": "F"}, "sk": {"word": "poistenie", "gender": "N"}},
+
+    {"ru": {"word": "отель / гостиница", "gender": "M"}, "sk": {"word": "hotel", "gender": "M"}},
+    {"ru": {"word": "хостел", "gender": "M"}, "sk": {"word": "ubytovňa", "gender": "F"}},
+    {"ru": {"word": "жилье / размещение", "gender": "N"}, "sk": {"word": "ubytovanie", "gender": "N"}},
+    {"ru": {"word": "бронирование", "gender": "N"}, "sk": {"word": "rezervácia", "gender": "F"}},
+    {"ru": {"word": "ресепшен", "gender": "M"}, "sk": {"word": "recepcia", "gender": "F"}},
+    {"ru": {"word": "ключ-карта", "gender": "F"}, "sk": {"word": "kľúčová karta", "gender": "F"}},
+    {"ru": {"word": "номер (в отеле)", "gender": "M"}, "sk": {"word": "izba", "gender": "F"}},
+    {"ru": {"word": "одноместный номер", "gender": "M"}, "sk": {"word": "jednolôžková izba", "gender": "F"}},
+    {"ru": {"word": "двухместный номер", "gender": "M"}, "sk": {"word": "dvojlôžková izba", "gender": "F"}},
+    {"ru": {"word": "кондиционер", "gender": "M"}, "sk": {"word": "klimatizácia", "gender": "F"}},
+    {"ru": {"word": "заезд (в отель)", "gender": "M"}, "sk": {"word": "check-in", "gender": "M"}},
+    {"ru": {"word": "выезд (из отеля)", "gender": "M"}, "sk": {"word": "check-out", "gender": "M"}},
+    {"ru": {"word": "включенный завтрак", "gender": "M"}, "sk": {"word": "raňajky v cene", "gender": "P"}},
+    {"ru": {"word": "обслуживание номеров", "gender": "N"}, "sk": {"word": "izbová služba", "gender": "F"}},
+
+    {"ru": {"word": "рейс / полет", "gender": "M"}, "sk": {"word": "let", "gender": "M"}},
+    {"ru": {"word": "авиакомпания", "gender": "F"}, "sk": {"word": "letecká spoločnosť", "gender": "F"}},
+    {"ru": {"word": "посадочный талон", "gender": "M"}, "sk": {"word": "palubný lístok", "gender": "M"}},
+    {"ru": {"word": "ручная кладь", "gender": "F"}, "sk": {"word": "príručná batožina", "gender": "F"}},
+    {"ru": {"word": "выход на посадку (гейт)", "gender": "M"}, "sk": {"word": "brána (gate)", "gender": "F"}},
+    {"ru": {"word": "взлет", "gender": "M"}, "sk": {"word": "odlet", "gender": "M"}},
+    {"ru": {"word": "посадка (самолета)", "gender": "F"}, "sk": {"word": "prílet", "gender": "M"}},
+    {"ru": {"word": "задержка рейса", "gender": "F"}, "sk": {"word": "meškanie letu", "gender": "N"}},
+
+    {"ru": {"word": "достопримечательность", "gender": "F"}, "sk": {"word": "pamiatka", "gender": "F"}},
+    {"ru": {"word": "путеводитель", "gender": "M"}, "sk": {"word": "sprievodca", "gender": "M"}},
+    {"ru": {"word": "сувенир", "gender": "M"}, "sk": {"word": "suvenír", "gender": "M"}},
+    {"ru": {"word": "аренда автомобиля", "gender": "F"}, "sk": {"word": "prenájom auta", "gender": "M"}},
+
+    {"ru": {"word": "У меня забронирован номер", "gender": null}, "sk": {"word": "Mám rezerváciu", "gender": null}},
+    {"ru": {"word": "До какого часа нужно выехать?", "gender": null}, "sk": {"word": "Do koľkej hodiny je check-out?", "gender": null}},
+    {"ru": {"word": "Можно оставить здесь багаж?", "gender": null}, "sk": {"word": "Môžem si tu nechať batožinu?", "gender": null}},
+    {"ru": {"word": "Какой пароль от Wi-Fi?", "gender": null}, "sk": {"word": "Aké je heslo na Wi-Fi?", "gender": null}},
+    {"ru": {"word": "Где проходит посадка?", "gender": null}, "sk": {"word": "Kde je nástup do lietadla?", "gender": null}},
+    {"ru": {"word": "Приятного отдыха!", "gender": null}, "sk": {"word": "Príjemnú dovolenku!", "gender": null}},
+    {"ru": {"word": "Счастливого пути!", "gender": null}, "sk": {"word": "Šťastnú cestu!", "gender": null}}
+  ]
+}

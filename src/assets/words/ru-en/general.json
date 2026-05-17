@@ -1,0 +1,24 @@
+{
+  "type": "single",
+  "langs":["ru", "en"],
+  "words": [
+    {"ru": {"word": "книга", "gender": "F"}, "en": {"word": "book", "gender": "F"}},
+    {"ru": {"word": "ручка", "gender": "F"}, "en": {"word": "pen", "gender": "N"}},
+    {"ru": {"word": "карандаш", "gender": "M"}, "en": {"word": "pencil", "gender": "F"}},
+    {"ru": {"word": "письмо", "gender": "N"}, "en": {"word": "letter", "gender": "M"}},
+    {"ru": {"word": "компьютер", "gender": "M"}, "en": {"word": "computer", "gender": "M"}},
+    {"ru": {"word": "картина", "gender": "F"}, "en": {"word": "picture", "gender": "M"}},
+    {"ru": {"word": "чашка", "gender": "F"}, "en": {"word": "cup", "gender": "F"}},
+    {"ru": {"word": "тарелка", "gender": "F"}, "en": {"word": "plate", "gender": "M"}},
+    {"ru": {"word": "ложка", "gender": "F"}, "en": {"word": "spoon", "gender": "F"}},
+    {"ru": {"word": "вилка", "gender": "F"}, "en": {"word": "fork", "gender": "F"}},
+    {"ru": {"word": "нож", "gender": "M"}, "en": {"word": "knife", "gender": "M"}},
+    {"ru": {"word": "часы большие (настенные и т.п.)", "gender": "P"}, "en": {"word": "clock", "gender": "P"}},
+    {"ru": {"word": "часы наручные", "gender": "P"}, "en": {"word": "watch", "gender": "P"}},
+    {"ru": {"word": "стол", "gender": "M"}, "en": {"word": "table", "gender": "M"}},
+    {"ru": {"word": "стул", "gender": "M"}, "en": {"word": "chair", "gender": "F"}},
+    {"ru": {"word": "кресло", "gender": "N"}, "en": {"word": "armchair", "gender": "N"}},
+    {"ru": {"word": "диван", "gender": "M"}, "en": {"word": "sofa", "gender": "F"}},
+    {"ru": {"word": "окно", "gender": "N"}, "en": {"word": "window", "gender": "N"}}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "moduleResolution": "Node",
+    "target": "ESNext",
+    "module": "ESNext",
+    "jsx": "react",
+    "baseUrl": ".",
+    "allowJs": true,
+    "checkJs": false,
+    "resolveJsonModule": true,
+    "paths": {
+      "@*": ["src/*"],
+      "@components/*": ["src/components/*/index.js"],
+      "@assets/*": ["src/assets/*"]
+    }
+  },
+  "exclude": [
+    ".git",
+    ".github",
+    ".husky",
+    ".vscode",
+    "dist",
+    "node_modules"
+  ]
+}

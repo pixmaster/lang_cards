@@ -1,0 +1,71 @@
+.translationquiz-holder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: stretch;
+}
+
+.translationquiz-holder .card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  background-color: var(--surface);
+  color: var(--primary-text);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px var(--overlay);
+  padding: 0.5rem;
+  width: stretch;
+  height: 14rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.translationquiz-holder .button-holder {
+  display: flex;
+  gap: 2rem;
+  margin: 0.8rem;
+}
+
+.translationquiz-holder .change-word-button {
+  font-size: 1.2rem;
+  border-radius: 8px;
+  width: 7rem;
+}
+
+.translationquiz-holder .gender {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 0.8rem;
+  margin-left: 0.8rem;
+  color: var(--accent2);
+}
+
+.translationquiz-holder .variants {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin: 1rem;
+}
+
+.translationquiz-holder .variants > button.variant {
+  font-size: 1.5rem;
+  border-radius: 8px;
+  border-color: var(--border-light);
+  padding: 0.5rem 1rem;
+  height: stretch;
+  min-height: 4rem;
+  min-width: 9rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.translationquiz-holder .variants > button.variant.incorrect {
+  background-color: var(--error);
+}
+
+.translationquiz-holder .variants > button.variant.correct {
+  background-color: var(--success);
+}

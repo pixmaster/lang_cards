@@ -1,0 +1,20 @@
+.app-holder {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 6px);
+  margin: 3px;
+}
+
+/* mobile */
+@media (pointer: coarse) {
+  .app-holder {
+    width: 95vw;
+  }
+}
+
+/* desktop */
+@media (pointer: fine) {
+  .app-holder {
+    width: 490px;
+  }
+}
