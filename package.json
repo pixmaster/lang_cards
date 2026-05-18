@@ -21,7 +21,8 @@
     "electron:start": "npm run build && npx cap copy electron && cd electron && npm run electron:start",
     "electron:build": "npm run build && npx cap copy electron && cd electron && npm run electron:make",
     "android:start": "npm run build && npx cap copy android && npx cap run android",
-    "android:open": "npx cap open android"
+    "android:open": "npx cap open android",
+    "android:build": "npm run build && npx cap copy android && npx cap build android"
   },
   "dependencies": {
     "@capacitor-community/electron": "^5.0.1",

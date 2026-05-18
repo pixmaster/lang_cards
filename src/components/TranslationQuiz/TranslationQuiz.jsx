@@ -35,7 +35,7 @@ const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
 	};
 
 	const calcButtonClass = (variantIndex) => {
-		if (selectedIndex === null) {
+		if (selectedIndex === null || selectedIndex !== variantIndex) {
 			return '';
 		}
 		if (variantIndex === wordIndex) {
