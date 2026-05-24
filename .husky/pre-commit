@@ -1,0 +1,8 @@
+# 1. Increase version in package.json without creating Git tags
+npm --no-git-tag-version version patch
+
+# 2. Synchronize the new version with the native Android project
+npx cap sync android
+
+# 3. Add the modified configuration files to the current commit
+git add package.json package-lock.json android/app/build.gradle

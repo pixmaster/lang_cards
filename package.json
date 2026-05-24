@@ -1,11 +1,11 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
-    "name": "pixmaster",
+    "name": "Ehor Shumov",
     "email": "pixmaster.vin@gmail.com"
   },
   "repository": {
@@ -22,7 +22,8 @@
     "electron:build": "npm run build && npx cap copy electron && cd electron && npm run electron:make",
     "android:start": "npm run build && npx cap copy android && npx cap run android",
     "android:open": "npx cap open android",
-    "android:build": "npm run build && npx cap copy android && cd android && .\\gradlew assembleRelease"
+    "android:build": "npm run build && npx cap copy android && cd android && .\\gradlew assembleRelease",
+    "prepare": "husky"
   },
   "dependencies": {
     "@capacitor-community/electron": "^5.0.1",
@@ -40,6 +41,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsonc": "^3.1.2",
     "globals": "^17.6.0",
+    "husky": "^9.1.7",
     "prettier": "^3.8.3",
     "vite": "^8.0.10",
     "vite-plugin-eslint": "^1.8.1"
