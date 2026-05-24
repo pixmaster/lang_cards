@@ -15,11 +15,12 @@ const App = () => {
 	const langState = useState(localStorage.getItem('app-lang') || langs[0]);
 	const pairLangState = useState(localStorage.getItem('app-lang-pair') || pairLangs[0]);
 	const learnTypeState = useState(JSON.parse(localStorage.getItem('app-learn-type')) || 0);
-	const topicState = useState(0);
+	const topicState = useState(JSON.parse(localStorage.getItem('app-topic')) || 0);
 
 	const [libData, setLibData] = useState(null);
 	const [wordIndexes, setWordIndexes] = useState([]);
 	const [topics, setTopics] = useState([]);
+	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
 		document.body.classList.add(`theme-${themeState[0]}`);
@@ -30,9 +31,12 @@ const App = () => {
 			const libData = await getJSON({ pairLang: pairLangState[0], file: topics[topicState[0]].file });
 			const wordIndexes = libData.words.map((_, index) => index);
 
-			setLibData(libData);
 			setWordIndexes(shuffle(wordIndexes));
+			setLibData(libData);
+			setLoading(false);
 		};
+
+		setLoading(true);
 
 		topics.length && fetchData();
 	}, [topics, topicState[0]]);
@@ -53,8 +57,8 @@ const App = () => {
 	return (
 		<div class="app-holder">
 			<Menu {...menuProps} />
-			{libData && learnTypeState[0] === 0 && <FlipCards {...cardProps} />}
-			{libData && learnTypeState[0] === 1 && <TranslationQuiz {...cardProps} />}
+			{!loading && libData && learnTypeState[0] === 0 && <FlipCards {...cardProps} />}
+			{!loading && libData && learnTypeState[0] === 1 && <TranslationQuiz {...cardProps} />}
 		</div>
 	);
 };

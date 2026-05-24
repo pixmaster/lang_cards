@@ -51,6 +51,11 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 		localStorage.setItem('app-learn-type', index);
 	};
 
+	const changeTopic = (index) => {
+		setTopicIndex(index);
+		localStorage.setItem('app-topic', index);
+	};
+
 	if (!topics.length) {
 		return null;
 	}
@@ -59,7 +64,7 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 
 	return (
 		<Menubar.Root class="menubar-root">
-			<MenuItem title="Темы" subTitle={topicTitles[topicIndex]} options={topicTitles} onValueChange={setTopicIndex} currentValue={topicIndex} />
+			<MenuItem title="Темы" subTitle={topicTitles[topicIndex]} options={topicTitles} onValueChange={changeTopic} currentValue={topicIndex} />
 			<MenuItem title={learnTypes[learnTypeIndex]} options={learnTypes} onValueChange={learnTypeHandler} currentValue={learnTypeIndex} />
 			<MenuItem title={pairLangs[pairLangIndex]} options={pairLangs} onValueChange={pairLangHandler} currentValue={pairLangIndex} />
 			<MenuItem title={langs[langIndex]} options={langs} onValueChange={langHandler} currentValue={langIndex} />
