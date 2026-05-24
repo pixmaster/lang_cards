@@ -2,6 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 
 import { genders } from '@assets/settings.json';
 
+import SmartFitText from '@components/SmartFitText';
+
 import './style.css';
 
 const FlipCards = ({ langs, words, wordIndexes }) => {
@@ -38,10 +40,10 @@ const FlipCards = ({ langs, words, wordIndexes }) => {
 
 	return (
 		<div class="flipcards-holder">
-			<div onClick={flipCard} class={`flipcard lang${ langIndex + 1}`}>
-				<span>{wordItem.word}</span>
+			<SmartFitText onClick={flipCard} className={`flipcard lang${ langIndex + 1}`} text={wordItem.word}>
 				{wordItem.gender && <div class="gender">({genders[langs[langIndex]][wordItem.gender]})</div>}
-			</div>
+			</SmartFitText>
+
 			<div class="button-holder">
 				<button onClick={changeWord} data-index={wordIndex-1} class="change-word-button">Назад</button>
 				<button onClick={changeWord} data-index={wordIndex+1} class="change-word-button">Дальше</button>

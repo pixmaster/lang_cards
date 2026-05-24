@@ -1,0 +1,14 @@
+.smartfittext-text {
+	transform-origin: center;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out;
+}
+
+.smartfittext-hidden-text {
+	visibility: hidden;
+	pointer-events: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: inherit;
+	z-index: -1;
+}

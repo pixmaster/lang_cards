@@ -4,6 +4,8 @@ import { generateVariants } from '@/helpers';
 
 import { genders } from '@assets/settings.json';
 
+import SmartFitText from '@components/SmartFitText';
+
 import './style.css';
 
 const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
@@ -47,10 +49,9 @@ const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
 
 	return (
 		<div class="translationquiz-holder">
-			<div class="card">
-				<span>{wordItem.word}</span>
+			<SmartFitText className="card" text={wordItem.word}>
 				{wordItem.gender && <div class="gender">({genders[lang][wordItem.gender]})</div>}
-			</div>
+			</SmartFitText>
 			<div class="variants">
 				{variantIndexes.map(variantIndex => (
 					<button

@@ -11,16 +11,17 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   background-color: var(--surface);
   color: var(--primary-text);
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px var(--overlay);
   padding: 0.5rem;
   width: stretch;
-  height: 14rem;
+  height: 12rem;
   overflow: hidden;
   text-align: center;
+  transition: font-size 1s;
 }
 
 .translationquiz-holder .button-holder {
@@ -30,7 +31,7 @@
 }
 
 .translationquiz-holder .change-word-button {
-  font-size: 1.2rem;
+  font-size: 1rem;
   border-radius: 8px;
   width: 7rem;
 }
@@ -52,7 +53,7 @@
 }
 
 .translationquiz-holder .variants > button.variant {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   border-radius: 8px;
   border-color: var(--border-light);
   padding: 0.5rem 1rem;
