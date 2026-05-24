@@ -1,0 +1,1 @@
+cordova-res android --skip-config --copy

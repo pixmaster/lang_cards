@@ -21,3 +21,8 @@ dist-ssr
 *.sln
 *.sw?
 /android_params.txt
+/resources/android
+/resources/icon-background.png
+/resources/icon-foreground.png
+/resources/icon.png
+/resources/splash.png

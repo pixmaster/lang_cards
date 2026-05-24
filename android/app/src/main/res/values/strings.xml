@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">lang-cards</string>
-    <string name="title_activity_main">lang-cards</string>
+    <string name="app_name">Lang Cards</string>
+    <string name="title_activity_main">Lang Cards</string>
     <string name="package_name">com.lang_cards.app</string>
     <string name="custom_url_scheme">com.lang_cards.app</string>
 </resources>
