@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com"
+    "url": "https://github.com/pixmaster/lang-cards.git"
   },
   "license": "MIT",
   "scripts": {
@@ -22,7 +22,7 @@
     "electron:build": "npm run build && npx cap copy electron && cd electron && npm run electron:make",
     "android:start": "npm run build && npx cap copy android && npx cap run android",
     "android:open": "npx cap open android",
-    "android:build": "npm run build && npx cap copy android && npx cap build android"
+    "android:build": "npm run build && npx cap copy android && cd android && .\\gradlew assembleRelease"
   },
   "dependencies": {
     "@capacitor-community/electron": "^5.0.1",
