@@ -17,8 +17,8 @@
     "make": "electron-rebuild",
     "electron:start-live": "node ./live-runner.js",
     "electron:start": "electron --inspect=5858 ./",
-    "electron:pack": "electron-builder build --dir -c ./electron-builder.config.json",
-    "electron:make": "electron-builder build -c ./electron-builder.config.json -p always"
+    "electron:pack": "electron-builder build --dir -c ./electron-builder.config.js",
+    "electron:make": "electron-builder build -c ./electron-builder.config.js -p always"
   },
   "build": {
     "detectUpdateChannel": false,
