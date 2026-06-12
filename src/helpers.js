@@ -1,7 +1,20 @@
 const modules = import.meta.glob('./assets/words/*/*.json');
+const intlModules = import.meta.glob('./assets/intl_*.json');
 
 export const getJSON = async ({ pairLang, file }) => {
 	const module = await modules[`./assets/words/${pairLang}/${file}`]();
+
+	return module.default;
+};
+
+export const getTranslations = async (lang) => {
+	const loader = intlModules[`./assets/intl_${lang}.json`];
+
+	if (!loader) {
+		return {};
+	}
+
+	const module = await loader();
 
 	return module.default;
 };

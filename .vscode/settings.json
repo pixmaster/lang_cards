@@ -1,4 +1,5 @@
 {
+  "editor.rulers": [150],
   "[javascript]": {
     "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },

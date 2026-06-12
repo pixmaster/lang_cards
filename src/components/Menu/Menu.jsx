@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import * as Menubar from '@radix-ui/react-menubar';
 
 import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
+import { useTranslations } from '@/i18n.js';
 
 import './style.css';
 
@@ -10,13 +11,22 @@ import MenuItem from './MenuItem';
 const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState, topics }) => {
 	const [currentTheme, setCurrentTheme] = themeState;
 	const [currentLang, setLang] = langState;
-	const [, setPairLang] = pairLangState;
+	const [currentPairLang, setPairLang] = pairLangState;
 	const [topicIndex, setTopicIndex] = topicState;
 	const [learnTypeIndex, setLearnTypeIndex] = learnTypeState;
 
-	const [themeIndex, setThemeIndex] = useState(0);
-	const [langIndex, setLangIndex] = useState(0);
-	const [pairLangIndex, setPairLangIndex] = useState(0);
+	const [themeIndex, setThemeIndex] = useState(themes.indexOf(currentTheme));
+	const [pairLangIndex, setPairLangIndex] = useState(pairLangs.indexOf(currentPairLang));
+
+	const menuLangs = useMemo(() => {
+		const menuLangs = langs.filter(lang => pairLangs[pairLangIndex].includes(lang));
+
+		return menuLangs;
+	}, [pairLangIndex]);
+
+	const [langIndex, setLangIndex] = useState(menuLangs.indexOf(currentLang));
+
+	const transaltions = useTranslations();
 
 	useEffect(() => {
 		document.body.classList.add(`theme-${currentTheme}`);
@@ -34,10 +44,10 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 	};
 
 	const langHandler = (index) => {
-		setLang(langs[index]);
+		setLang(menuLangs[index]);
 		setLangIndex(index);
 
-		localStorage.setItem('app-lang', langs[index]);
+		localStorage.setItem('app-lang', menuLangs[index]);
 	};
 
 	const pairLangHandler = (index) => {
@@ -64,11 +74,12 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 
 	return (
 		<Menubar.Root class="menubar-root">
-			<MenuItem title="Темы" subTitle={topicTitles[topicIndex]} options={topicTitles} onValueChange={changeTopic} currentValue={topicIndex} />
+			<MenuItem title={transaltions.topics} subTitle={topicTitles[topicIndex]} options={topicTitles} onValueChange={changeTopic}
+				currentValue={topicIndex} />
 			<MenuItem title={learnTypes[learnTypeIndex]} options={learnTypes} onValueChange={learnTypeHandler} currentValue={learnTypeIndex} />
 			<MenuItem title={pairLangs[pairLangIndex]} options={pairLangs} onValueChange={pairLangHandler} currentValue={pairLangIndex} />
-			<MenuItem title={langs[langIndex]} options={langs} onValueChange={langHandler} currentValue={langIndex} />
-			<MenuItem title="Цвета" options={themes} onValueChange={themeHandler} currentValue={themeIndex} />
+			<MenuItem title={menuLangs[langIndex]} options={menuLangs} onValueChange={langHandler} currentValue={langIndex} />
+			<MenuItem title={transaltions.colors} options={themes} onValueChange={themeHandler} currentValue={themeIndex} />
 		</Menubar.Root>
 	);
 };

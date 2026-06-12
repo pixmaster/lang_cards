@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 
 import { generateVariants } from '@/helpers';
+import { useTranslations } from '@/i18n.js';
 
 import { genders } from '@assets/settings.json';
 
@@ -13,15 +14,16 @@ const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
 	const [wordItem, setWordItem] = useState({});
 	const [variantIndexes, setVariantIndexes] = useState([]);
 	const [selectedIndex, setSelectedIndex] = useState(null);
+	const translations = useTranslations();
 
 	useEffect(() => {
 		setWordIndex(0);
 		updateWordItem(0);
-	}, [words]);
+	}, [words, lang]);
 
 	const updateWordItem = (wordIndex) => {
 		setVariantIndexes(generateVariants(4, wordIndexes.length, wordIndex));
-		setWordItem(words[wordIndexes[wordIndex]][langs[0]]);
+		setWordItem(words[wordIndexes[wordIndex]][lang]);
 		setWordIndex(wordIndex);
 		setSelectedIndex(null);
 	};
@@ -59,13 +61,13 @@ const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
 						onClick={selectWord}
 						data-index={variantIndex}
 						class={`variant ${calcButtonClass(variantIndex)}`}>
-						{words[wordIndexes[variantIndex]][langs[1]].word}
+						{words[wordIndexes[variantIndex]][langs[1 - langs.indexOf(lang)]].word}
 					</button>
 				))}
 			</div>
 			<div class="button-holder">
-				<button onClick={changeWord} data-index={wordIndex-1} class="change-word-button">Назад</button>
-				<button onClick={changeWord} data-index={wordIndex+1} class="change-word-button">Дальше</button>
+				<button onClick={changeWord} data-index={wordIndex-1} class="change-word-button">{translations.back}</button>
+				<button onClick={changeWord} data-index={wordIndex+1} class="change-word-button">{translations.next}</button>
 			</div>
 		</div>
 	);
