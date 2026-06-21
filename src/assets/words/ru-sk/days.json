@@ -8,7 +8,6 @@
     {"ru": {"word": "лето", "gender": "N"}, "sk": {"word": "leto", "gender": "N"}},
     {"ru": {"word": "осень", "gender": "F"}, "sk": {"word": "jeseň", "gender": "F"}},
     {"ru": {"word": "зима", "gender": "F"}, "sk": {"word": "zima", "gender": "F"}},
-
     {"ru": {"word": "январь", "gender": "M"}, "sk": {"word": "január", "gender": "M"}},
     {"ru": {"word": "февраль", "gender": "M"}, "sk": {"word": "február", "gender": "M"}},
     {"ru": {"word": "март", "gender": "M"}, "sk": {"word": "marec", "gender": "M"}},
@@ -21,7 +20,6 @@
     {"ru": {"word": "октябрь", "gender": "M"}, "sk": {"word": "október", "gender": "M"}},
     {"ru": {"word": "ноябрь", "gender": "M"}, "sk": {"word": "november", "gender": "M"}},
     {"ru": {"word": "декабрь", "gender": "M"}, "sk": {"word": "december", "gender": "M"}},
-
     {"ru": {"word": "понедельник", "gender": "M"}, "sk": {"word": "pondelok", "gender": "M"}},
     {"ru": {"word": "вторник", "gender": "M"}, "sk": {"word": "utorok", "gender": "M"}},
     {"ru": {"word": "среда", "gender": "F"}, "sk": {"word": "streda", "gender": "F"}},

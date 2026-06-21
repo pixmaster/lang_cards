@@ -16,13 +16,11 @@
     {"ru": {"word": "куртка", "gender": "F"}, "sk": {"word": "bunda", "gender": "F"}},
     {"ru": {"word": "пальто", "gender": "N"}, "sk": {"word": "kabát", "gender": "M"}},
     {"ru": {"word": "костюм", "gender": "M"}, "sk": {"word": "oblek", "gender": "M"}},
-
     {"ru": {"word": "ботинки", "gender": "P"}, "sk": {"word": "topánky", "gender": "P"}},
     {"ru": {"word": "кроссовки", "gender": "P"}, "sk": {"word": "tenisky", "gender": "P"}},
     {"ru": {"word": "сапоги", "gender": "P"}, "sk": {"word": "čižmy", "gender": "P"}},
     {"ru": {"word": "тапочки", "gender": "P"}, "sk": {"word": "papuče", "gender": "P"}},
     {"ru": {"word": "сандалии", "gender": "P"}, "sk": {"word": "sandále", "gender": "P"}},
-
     {"ru": {"word": "шапка", "gender": "F"}, "sk": {"word": "čiapka", "gender": "F"}},
     {"ru": {"word": "кепка", "gender": "F"}, "sk": {"word": "šiltovka", "gender": "F"}},
     {"ru": {"word": "шарф", "gender": "M"}, "sk": {"word": "šál", "gender": "M"}},

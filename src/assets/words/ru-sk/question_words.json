@@ -11,16 +11,13 @@
     {"ru": {"word": "когда", "gender": null}, "sk": {"word": "kedy", "gender": null}},
     {"ru": {"word": "почему", "gender": null}, "sk": {"word": "prečo", "gender": null}},
     {"ru": {"word": "как", "gender": null}, "sk": {"word": "ako", "gender": null}},
-
     {"ru": {"word": "сколько", "gender": null}, "sk": {"word": "koľko", "gender": null}},
     {"ru": {"word": "чей", "gender": null}, "sk": {"word": "čí", "gender": null}},
     {"ru": {"word": "какой (который из)", "gender": null}, "sk": {"word": "ktorý", "gender": null}},
     {"ru": {"word": "какой (какого типа)", "gender": null}, "sk": {"word": "aký", "gender": null}},
-
     {"ru": {"word": "как долго", "gender": null}, "sk": {"word": "ako dlho", "gender": null}},
     {"ru": {"word": "как часто", "gender": null}, "sk": {"word": "ako často", "gender": null}},
     {"ru": {"word": "во сколько", "gender": null}, "sk": {"word": "o koľkej", "gender": null}},
-
     {"ru": {"word": "зачем", "gender": null}, "sk": {"word": "načo", "gender": null}},
     {"ru": {"word": "с кем", "gender": null}, "sk": {"word": "s kým", "gender": null}},
     {"ru": {"word": "о ком", "gender": null}, "sk": {"word": "o kom", "gender": null}},

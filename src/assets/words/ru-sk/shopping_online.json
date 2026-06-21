@@ -13,21 +13,18 @@
     {"ru": {"word": "каталог", "gender": "M"}, "sk": {"word": "katalóg", "gender": "M"}},
     {"ru": {"word": "категория", "gender": "F"}, "sk": {"word": "kategória", "gender": "F"}},
     {"ru": {"word": "цена", "gender": "F"}, "sk": {"word": "cena", "gender": "F"}},
-
     {"ru": {"word": "доставка", "gender": "F"}, "sk": {"word": "doručenie", "gender": "N"}},
     {"ru": {"word": "курьер", "gender": "M"}, "sk": {"word": "kuriér", "gender": "M"}},
     {"ru": {"word": "почтомат (пункт выдачи)", "gender": "M"}, "sk": {"word": "balíkovo", "gender": "N"}},
     {"ru": {"word": "посылка", "gender": "F"}, "sk": {"word": "balík", "gender": "M"}},
     {"ru": {"word": "номер отслеживания", "gender": "M"}, "sk": {"word": "číslo zásielky", "gender": "N"}},
     {"ru": {"word": "адрес доставки", "gender": "M"}, "sk": {"word": "doručovacia adresa", "gender": "F"}},
-
     {"ru": {"word": "оплата онлайн", "gender": "F"}, "sk": {"word": "platba online", "gender": "F"}},
     {"ru": {"word": "оплата при получении (наложенный платеж)", "gender": "F"}, "sk": {"word": "dobierka", "gender": "F"}},
     {"ru": {"word": "банковский перевод", "gender": "M"}, "sk": {"word": "bankový prevod", "gender": "M"}},
     {"ru": {"word": "возврат товара", "gender": "M"}, "sk": {"word": "vrátenie tovaru", "gender": "N"}},
     {"ru": {"word": "жалоба (рекламация)", "gender": "F"}, "sk": {"word": "reklamácia", "gender": "F"}},
     {"ru": {"word": "отзыв (рецензия)", "gender": "M"}, "sk": {"word": "recenzia", "gender": "F"}},
-
     {"ru": {"word": "Добавить в корзину", "gender": null}, "sk": {"word": "Pridať do košíka", "gender": null}},
     {"ru": {"word": "Купить (Оформить заказ)", "gender": null}, "sk": {"word": "Objednať", "gender": null}},
     {"ru": {"word": "Оплатить", "gender": null}, "sk": {"word": "Zaplatiť", "gender": null}},

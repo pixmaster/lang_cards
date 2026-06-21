@@ -12,7 +12,6 @@
     {"ru": {"word": "пациент", "gender": "M"}, "sk": {"word": "pacient", "gender": "M"}},
     {"ru": {"word": "рецепт (медицинский)", "gender": "M"}, "sk": {"word": "recept", "gender": "M"}},
     {"ru": {"word": "осмотр", "gender": "M"}, "sk": {"word": "prehliadka", "gender": "F"}},
-
     {"ru": {"word": "боль", "gender": "F"}, "sk": {"word": "bolesť", "gender": "F"}},
     {"ru": {"word": "лекарство", "gender": "N"}, "sk": {"word": "liek", "gender": "M"}},
     {"ru": {"word": "таблетка", "gender": "F"}, "sk": {"word": "tableta", "gender": "F"}},
@@ -22,7 +21,6 @@
     {"ru": {"word": "бинт", "gender": "M"}, "sk": {"word": "obväz", "gender": "M"}},
     {"ru": {"word": "укол", "gender": "M"}, "sk": {"word": "injekcia", "gender": "F"}},
     {"ru": {"word": "градусник", "gender": "M"}, "sk": {"word": "teplomer", "gender": "M"}},
-
     {"ru": {"word": "простуда", "gender": "F"}, "sk": {"word": "prechladnutie", "gender": "N"}},
     {"ru": {"word": "грипп", "gender": "M"}, "sk": {"word": "chrípka", "gender": "F"}},
     {"ru": {"word": "температура", "gender": "F"}, "sk": {"word": "teplota", "gender": "F"}},

@@ -12,7 +12,6 @@
     {"ru": {"word": "чемодан", "gender": "M"}, "sk": {"word": "kufor", "gender": "M"}},
     {"ru": {"word": "граница", "gender": "F"}, "sk": {"word": "hranica", "gender": "F"}},
     {"ru": {"word": "страховка", "gender": "F"}, "sk": {"word": "poistenie", "gender": "N"}},
-
     {"ru": {"word": "отель / гостиница", "gender": "M"}, "sk": {"word": "hotel", "gender": "M"}},
     {"ru": {"word": "хостел", "gender": "M"}, "sk": {"word": "ubytovňa", "gender": "F"}},
     {"ru": {"word": "жилье / размещение", "gender": "N"}, "sk": {"word": "ubytovanie", "gender": "N"}},
@@ -27,7 +26,6 @@
     {"ru": {"word": "выезд (из отеля)", "gender": "M"}, "sk": {"word": "check-out", "gender": "M"}},
     {"ru": {"word": "включенный завтрак", "gender": "M"}, "sk": {"word": "raňajky v cene", "gender": "P"}},
     {"ru": {"word": "обслуживание номеров", "gender": "N"}, "sk": {"word": "izbová služba", "gender": "F"}},
-
     {"ru": {"word": "рейс / полет", "gender": "M"}, "sk": {"word": "let", "gender": "M"}},
     {"ru": {"word": "авиакомпания", "gender": "F"}, "sk": {"word": "letecká spoločnosť", "gender": "F"}},
     {"ru": {"word": "посадочный талон", "gender": "M"}, "sk": {"word": "palubný lístok", "gender": "M"}},
@@ -36,12 +34,10 @@
     {"ru": {"word": "взлет", "gender": "M"}, "sk": {"word": "odlet", "gender": "M"}},
     {"ru": {"word": "посадка (самолета)", "gender": "F"}, "sk": {"word": "prílet", "gender": "M"}},
     {"ru": {"word": "задержка рейса", "gender": "F"}, "sk": {"word": "meškanie letu", "gender": "N"}},
-
     {"ru": {"word": "достопримечательность", "gender": "F"}, "sk": {"word": "pamiatka", "gender": "F"}},
     {"ru": {"word": "путеводитель", "gender": "M"}, "sk": {"word": "sprievodca", "gender": "M"}},
     {"ru": {"word": "сувенир", "gender": "M"}, "sk": {"word": "suvenír", "gender": "M"}},
     {"ru": {"word": "аренда автомобиля", "gender": "F"}, "sk": {"word": "prenájom auta", "gender": "M"}},
-
     {"ru": {"word": "У меня забронирован номер", "gender": null}, "sk": {"word": "Mám rezerváciu", "gender": null}},
     {"ru": {"word": "До какого часа нужно выехать?", "gender": null}, "sk": {"word": "Do koľkej hodiny je check-out?", "gender": null}},
     {"ru": {"word": "Можно оставить здесь багаж?", "gender": null}, "sk": {"word": "Môžem si tu nechať batožinu?", "gender": null}},

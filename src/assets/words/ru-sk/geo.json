@@ -7,7 +7,6 @@
     {"ru": {"word": "карта", "gender": "F"}, "sk": {"word": "mapa", "gender": "F"}},
     {"ru": {"word": "природа", "gender": "F"}, "sk": {"word": "príroda", "gender": "F"}},
     {"ru": {"word": "ландшафт / пейзаж", "gender": "M"}, "sk": {"word": "krajina", "gender": "F"}},
-
     {"ru": {"word": "гора", "gender": "F"}, "sk": {"word": "gora", "gender": "F"}},
     {"ru": {"word": "горы (горный хребет)", "gender": "P"}, "sk": {"word": "pohorie", "gender": "N"}},
     {"ru": {"word": "холм", "gender": "M"}, "sk": {"word": "kopec", "gender": "M"}},
@@ -17,7 +16,6 @@
     {"ru": {"word": "вулкан", "gender": "M"}, "sk": {"word": "sopka", "gender": "F"}},
     {"ru": {"word": "пустыня", "gender": "F"}, "sk": {"word": "púšť", "gender": "F"}},
     {"ru": {"word": "равнина / низменность", "gender": "F"}, "sk": {"word": "nížina", "gender": "F"}},
-
     {"ru": {"word": "река", "gender": "F"}, "sk": {"word": "rieka", "gender": "F"}},
     {"ru": {"word": "озеро", "gender": "N"}, "sk": {"word": "jazero", "gender": "N"}},
     {"ru": {"word": "море", "gender": "N"}, "sk": {"word": "more", "gender": "N"}},
@@ -28,7 +26,6 @@
     {"ru": {"word": "побережье", "gender": "N"}, "sk": {"word": "pobrežie", "gender": "N"}},
     {"ru": {"word": "остров", "gender": "M"}, "sk": {"word": "ostrov", "gender": "M"}},
     {"ru": {"word": "полуостров", "gender": "M"}, "sk": {"word": "polostrov", "gender": "M"}},
-
     {"ru": {"word": "страна / государство", "gender": "F"}, "sk": {"word": "štát", "gender": "M"}},
     {"ru": {"word": "граница", "gender": "F"}, "sk": {"word": "hranica", "gender": "F"}},
     {"ru": {"word": "столица", "gender": "F"}, "sk": {"word": "hlavné mesto", "gender": "N"}},
@@ -37,12 +34,10 @@
     {"ru": {"word": "регион / область", "gender": "F"}, "sk": {"word": "región", "gender": "M"}},
     {"ru": {"word": "мир (планета)", "gender": "M"}, "sk": {"word": "svet", "gender": "M"}},
     {"ru": {"word": "континент / материк", "gender": "M"}, "sk": {"word": "kontinent", "gender": "M"}},
-
     {"ru": {"word": "север", "gender": "M"}, "sk": {"word": "sever", "gender": "M"}},
     {"ru": {"word": "юг", "gender": "M"}, "sk": {"word": "juh", "gender": "M"}},
     {"ru": {"word": "восток", "gender": "M"}, "sk": {"word": "východ", "gender": "M"}},
     {"ru": {"word": "запад", "gender": "M"}, "sk": {"word": "západ", "gender": "M"}},
-
     {"ru": {"word": "на севере", "gender": null}, "sk": {"word": "na severe", "gender": null}},
     {"ru": {"word": "на юге", "gender": null}, "sk": {"word": "na juhu", "gender": null}},
     {"ru": {"word": "на востоке", "gender": null}, "sk": {"word": "na východe", "gender": null}},

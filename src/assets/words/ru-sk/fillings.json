@@ -19,12 +19,10 @@
     {"ru": {"word": "зависть", "gender": "F"}, "sk": {"word": "závisť", "gender": "F"}},
     {"ru": {"word": "скука", "gender": "F"}, "sk": {"word": "nuda", "gender": "F"}},
     {"ru": {"word": "усталость", "gender": "F"}, "sk": {"word": "únava", "gender": "F"}},
-
     {"ru": {"word": "радостно", "gender": null}, "sk": {"word": "veselo", "gender": null}},
     {"ru": {"word": "грустно", "gender": null}, "sk": {"word": "smutno", "gender": null}},
     {"ru": {"word": "интересно", "gender": null}, "sk": {"word": "zaujímavo", "gender": null}},
     {"ru": {"word": "приятно", "gender": null}, "sk": {"word": "príjemne", "gender": null}},
-
     {"ru": {"word": "улыбка", "gender": "F"}, "sk": {"word": "úsmev", "gender": "M"}},
     {"ru": {"word": "смех", "gender": "M"}, "sk": {"word": "smiech", "gender": "M"}},
     {"ru": {"word": "слеза", "gender": "F"}, "sk": {"word": "slza", "gender": "F"}},

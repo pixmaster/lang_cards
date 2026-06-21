@@ -13,7 +13,6 @@
     {"ru": {"word": "скидка", "gender": "F"}, "sk": {"word": "zľava", "gender": "F"}},
     {"ru": {"word": "распродажа", "gender": "F"}, "sk": {"word": "výpredaj", "gender": "M"}},
     {"ru": {"word": "деньги", "gender": "P"}, "sk": {"word": "peniaze", "gender": "P"}},
-
     {"ru": {"word": "касса", "gender": "F"}, "sk": {"word": "pokladňa", "gender": "F"}},
     {"ru": {"word": "продавец", "gender": "M"}, "sk": {"word": "predavač", "gender": "M"}},
     {"ru": {"word": "покупатель", "gender": "M"}, "sk": {"word": "zákazník", "gender": "M"}},
@@ -22,7 +21,6 @@
     {"ru": {"word": "пакет", "gender": "M"}, "sk": {"word": "taška", "gender": "F"}},
     {"ru": {"word": "тележка (для покупок)", "gender": "F"}, "sk": {"word": "nákupný vozík", "gender": "M"}},
     {"ru": {"word": "корзина", "gender": "F"}, "sk": {"word": "nákupný košík", "gender": "M"}},
-
     {"ru": {"word": "наличные", "gender": "P"}, "sk": {"word": "hotovosť", "gender": "F"}},
     {"ru": {"word": "платежная карта", "gender": "F"}, "sk": {"word": "platobná karta", "gender": "F"}},
     {"ru": {"word": "сдача", "gender": "F"}, "sk": {"word": "výdavok", "gender": "M"}},
@@ -30,7 +28,6 @@
     {"ru": {"word": "примерочная", "gender": "F"}, "sk": {"word": "skúšobná kabínka", "gender": "F"}},
     {"ru": {"word": "дешевый", "gender": null}, "sk": {"word": "lacný", "gender": null}},
     {"ru": {"word": "дорогой", "gender": null}, "sk": {"word": "drahý", "gender": null}},
-
     {"ru": {"word": "Я просто смотрю", "gender": null}, "sk": {"word": "Len sa pozerám", "gender": null}},
     {"ru": {"word": "Где я могу это примерить?", "gender": null}, "sk": {"word": "Kde si to môžem vyskúšať?", "gender": null}},
     {"ru": {"word": "У вас есть другой размер?", "gender": null}, "sk": {"word": "Máte inú veľkosť?", "gender": null}},

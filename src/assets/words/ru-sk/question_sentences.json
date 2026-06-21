@@ -13,7 +13,6 @@
     {"ru": {"word": "Где здесь туалет?", "gender": null}, "sk": {"word": "Kde je tu toaleta?", "gender": null}},
     {"ru": {"word": "Где находится магазин?", "gender": null}, "sk": {"word": "Kde sa nachádza obchod?", "gender": null}},
     {"ru": {"word": "Вы говорите по-английски?", "gender": null}, "sk": {"word": "Hovoríte po anglicky?", "gender": null}},
-
     {"ru": {"word": "Вы понимаете?", "gender": null}, "sk": {"word": "Rozumiete?", "gender": null}},
     {"ru": {"word": "Что это значит?", "gender": null}, "sk": {"word": "Čo to znamená?", "gender": null}},
     {"ru": {"word": "Можете мне помочь?", "gender": null}, "sk": {"word": "Môžete mi pomôcť?", "gender": null}},
@@ -24,7 +23,6 @@
     {"ru": {"word": "Который час?", "gender": null}, "sk": {"word": "Koľko je hodín?", "gender": null}},
     {"ru": {"word": "Что вы хотите?", "gender": null}, "sk": {"word": "Čo chcete?", "gender": null}},
     {"ru": {"word": "Всё в порядке?", "gender": null}, "sk": {"word": "Je všetko v poriadku?", "gender": null}},
-
     {"ru": {"word": "Сколько это займет времени?", "gender": null}, "sk": {"word": "Ako dlho to bude trvať?", "gender": null}},
     {"ru": {"word": "Можно заплатить картой?", "gender": null}, "sk": {"word": "Dá sa platiť kartou?", "gender": null}},
     {"ru": {"word": "Где здесь остановка автобуса?", "gender": null}, "sk": {"word": "Kde je tu zastávka autobusu?", "gender": null}},
