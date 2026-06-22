@@ -1,0 +1,224 @@
+import { genders } from '@assets/settings.json';
+
+import { copyTable, readClipboardRows } from '../clipboard.js';
+
+// Gender codes shared by every language in settings.json (M / F / N / P).
+const GENDER_CODES = ['', ...Object.keys(genders.ru ?? { M: 1, F: 1, N: 1, P: 1 })];
+
+export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) => {
+	const { langs, title, words } = doc;
+
+	const notify = (msg, ok = true) => onStatus?.(msg, ok ? 'ok' : 'err');
+
+	const setType = value => onChange({ ...doc, type: value });
+
+	const setTitle = (lang, value) =>
+		onChange({ ...doc, title: { ...title, [lang]: value } });
+
+	// Replace the word column for `lang` with `list`, extending the words
+	// array when the pasted list is longer and preserving other languages.
+	const applyWords = (lang, list) => {
+		if (!list.length) {
+			notify('Clipboard had no words to paste', false);
+
+			return;
+		}
+
+		const next = list.map((word, i) => {
+			const base =
+				words[i] ||
+				Object.fromEntries(langs.map(l => [l, { word: '', gender: '' }]));
+
+			return { ...base, [lang]: { ...(base[lang] || {}), word } };
+		});
+
+		if (words.length > list.length) {
+			next.push(...words.slice(list.length));
+		}
+
+		onChange({ ...doc, words: next });
+		notify(`Pasted ${list.length} ${lang} word(s)`);
+	};
+
+	const copyRow = async (lang) => {
+		const ok = await copyTable([words.map(entry => entry[lang]?.word || '')]);
+
+		notify(ok ? `Copied ${lang} words as a row` : 'Copy failed', ok);
+	};
+
+	const copyColumn = async (lang) => {
+		const ok = await copyTable(words.map(entry => [entry[lang]?.word || '']));
+
+		notify(ok ? `Copied ${lang} words as a column` : 'Copy failed', ok);
+	};
+
+	const pasteRow = async (lang) => {
+		const rows = await readClipboardRows();
+		const list = (rows[0] || []).map(s => s.trim()).filter(Boolean);
+
+		applyWords(lang, list);
+	};
+
+	const pasteColumn = async (lang) => {
+		const rows = await readClipboardRows();
+		const list = rows.map(row => (row[0] || '').trim()).filter(Boolean);
+
+		applyWords(lang, list);
+	};
+
+	const setWord = (index, lang, field, value) => {
+		const nextWords = words.map((entry, i) => {
+			if (i !== index) {
+				return entry;
+			}
+			const item = { ...(entry[lang] || {}) };
+
+			if (field === 'gender' && !value) {
+				delete item.gender;
+			} else {
+				item[field] = value;
+			}
+
+			return { ...entry, [lang]: item };
+		});
+
+		onChange({ ...doc, words: nextWords });
+	};
+
+	const addWord = () => {
+		const blank = Object.fromEntries(
+			langs.map(lang => [lang, { word: '', gender: '' }])
+		);
+
+		onChange({ ...doc, words: [...words, blank] });
+	};
+
+	const removeWord = index =>
+		onChange({ ...doc, words: words.filter((_, i) => i !== index) });
+
+	return (
+		<div>
+			<div class="editor-head">
+				<h2>{file}</h2>
+				<div class="spacer" />
+				<button class="btn btn-danger" onClick={onDelete}>
+					Delete file
+				</button>
+				<button class="btn btn-primary" onClick={onSave}>
+					Save
+				</button>
+			</div>
+
+			<div class="meta-grid">
+				<label>Type</label>
+				<input
+					value={doc.type}
+					onInput={event => setType(event.target.value)}
+				/>
+				{langs.map(lang => (
+					<>
+						<label class="title-label">
+							<span>Title ({lang})</span>
+							<span class="title-tools">
+								<button
+									class="btn-icon tool"
+									title={`Copy ${lang} words as a row (horizontal)`}
+									onClick={() => copyRow(lang)}
+								>
+									↦
+								</button>
+								<button
+									class="btn-icon tool"
+									title={`Copy ${lang} words as a column (vertical)`}
+									onClick={() => copyColumn(lang)}
+								>
+									↧
+								</button>
+								<button
+									class="btn-icon tool"
+									title={`Paste ${lang} words from a row (horizontal)`}
+									onClick={() => pasteRow(lang)}
+								>
+									↤
+								</button>
+								<button
+									class="btn-icon tool"
+									title={`Paste ${lang} words from a column (vertical)`}
+									onClick={() => pasteColumn(lang)}
+								>
+									↥
+								</button>
+							</span>
+						</label>
+						<input
+							value={title[lang] || ''}
+							onInput={event => setTitle(lang, event.target.value)}
+						/>
+					</>
+				))}
+			</div>
+
+			<table class="words">
+				<thead>
+					<tr>
+						<th class="row-index">#</th>
+						{langs.map(lang => (
+							<th key={lang}>{lang.toUpperCase()} · word / gender</th>
+						))}
+						<th />
+					</tr>
+				</thead>
+				<tbody>
+					{words.map((entry, index) => (
+						<tr key={index}>
+							<td class="row-index">{index + 1}</td>
+							{langs.map((lang) => {
+								const item = entry[lang] || {};
+
+								return (
+									<td key={lang}>
+										<div class="cell-word">
+											<input
+												value={item.word || ''}
+												placeholder="word"
+												onInput={event =>
+													setWord(index, lang, 'word', event.target.value)
+												}
+											/>
+											<select
+												class="gender"
+												value={item.gender || ''}
+												onChange={event =>
+													setWord(index, lang, 'gender', event.target.value)
+												}
+											>
+												{GENDER_CODES.map(code => (
+													<option key={code} value={code}>
+														{code || '—'}
+													</option>
+												))}
+											</select>
+										</div>
+									</td>
+								);
+							})}
+							<td>
+								<button
+									class="btn-icon"
+									title="Remove word"
+									onClick={() => removeWord(index)}
+								>
+									×
+								</button>
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+
+			<button class="btn add-row" onClick={addWord}>
+				+ Add word
+			</button>
+		</div>
+	);
+};
