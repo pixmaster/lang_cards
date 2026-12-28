@@ -12,6 +12,12 @@
   "pair": "Čo sa učíme",
   "uiLang": "Jazyk aplikácie",
   "colors": "Farby",
+  "licenses": "Licencie",
+  "appLicense": "Aplikácia",
+  "appLicenseText": "Aplikáciu môžete voľne používať, meniť a zdieľať, ale nie na komerčné účely.",
+  "wordsLicense": "Slová a preklady",
+  "wordsLicenseText": "Slová a preklady sú úplne voľné: môžete s nimi robiť čokoľvek, aj ich predávať.",
+  "libraries": "Knižnice",
   "groups": {
     "words-a1": "Slová A1",
     "words-a2": "Slová A2",

@@ -1,0 +1,43 @@
+.licenses h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.licenses h3:first-child {
+  margin-top: 0;
+}
+
+.licenses p {
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.licenses .license-name {
+  color: var(--secondary-text);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.licenses details {
+  margin-bottom: 0.5rem;
+  background: var(--surface);
+  border-radius: 0.9rem;
+}
+
+.licenses summary {
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.licenses pre {
+  margin: 0;
+  padding: 0 0.9rem 0.9rem;
+  color: var(--secondary-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -10,6 +10,7 @@ import { useSaved } from '@/useSaved.js';
 import './style.css';
 
 import FlipCards from '@components/FlipCards';
+import Licenses from '@components/Licenses';
 import Settings from '@components/Settings';
 import TopBar from '@components/TopBar';
 import TopicPicker from '@components/TopicPicker';
@@ -137,9 +138,11 @@ const App = () => {
 					setUiLang={setUiLang}
 					theme={theme}
 					setTheme={setTheme}
+					openLicenses={() => setPanel('licenses')}
 					onClose={closePanel}
 				/>
 			)}
+			{panel === 'licenses' && <Licenses onClose={() => setPanel('settings')} />}
 		</TranslationContext.Provider>
 	);
 };

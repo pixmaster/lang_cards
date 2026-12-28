@@ -12,6 +12,12 @@
   "pair": "What to learn",
   "uiLang": "App language",
   "colors": "Colors",
+  "licenses": "Licenses",
+  "appLicense": "The app",
+  "appLicenseText": "You are free to use, change and share the app, but not for commercial purposes.",
+  "wordsLicense": "Words and translations",
+  "wordsLicenseText": "Words and translations are completely free: do anything you like with them, even sell them.",
+  "libraries": "Libraries",
   "groups": {
     "words-a1": "Words A1",
     "words-a2": "Words A2",

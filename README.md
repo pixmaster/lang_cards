@@ -54,3 +54,9 @@ To build the application to an Android device or emulator:
 ```bash
 npm run android:build
 ```
+
+## License
+
+- **The app:** [PolyForm Noncommercial 1.0.0](LICENSE). Use it, change it and share it for any noncommercial purpose, with the notice at the top of the license.
+- **The words and translations** in `src/assets/words`: [CC0 1.0](LICENSE-WORDS). Do anything you like with them, also for money.
+- **The libraries** have their own licenses. The app shows them in the settings.

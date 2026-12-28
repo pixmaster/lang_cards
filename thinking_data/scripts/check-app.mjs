@@ -331,6 +331,22 @@ const checks = {
 	}],
 	'cards fit on a phone, upright and sideways': [longWords, fitsOnPhone],
 	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, fitsOnPhone],
+	'the licenses name every library, and closing them returns to the settings': [{}, async (app) => {
+		await app.click('.settings-button');
+		await app.click('.licenses-button');
+		const texts = await waitFor('the licenses', () => app.run(`(() => {
+			const items = [...document.querySelectorAll('.licenses details')];
+			return items.length && Object.fromEntries(items.map(item => [item.querySelector('summary').innerText, item.querySelector('pre').textContent.length]));
+		})()`));
+		const { dependencies } = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+		const missing = Object.keys(dependencies).filter(name => !(texts[name] > 500));
+
+		await app.key('Escape');
+		await sleep(200);
+		const settings = await app.run(`!!document.querySelector('.settings')`);
+
+		return [!missing.length && settings, { missing, texts, settings }];
+	}],
 	'an English word has no gender, a Russian one has': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
 		const front = await app.gender();
 

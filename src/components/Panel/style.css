@@ -49,6 +49,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-color: var(--raised) transparent;
   margin: 0 -0.3rem;
   padding: 0.3rem 0.3rem calc(1rem + env(safe-area-inset-bottom, 0px));
 }

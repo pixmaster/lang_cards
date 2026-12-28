@@ -20,6 +20,12 @@ This file describes the present: when a decision changes, correct it here instea
 - **The key was replaced on 2026-12-28**, because the old one was in the public repository. Do not sign anything with the old one. An app signed with it has to be uninstalled once before the new version can be installed.
 - **An empty `release.key.password` means the same password as `release.store.password`**, as in the author's project `voice_dictation`: a PKCS12 file has one password for both. The passwords are only in `android/local.properties`, which is not in git.
 
+## Licenses
+
+- **The app is under PolyForm Noncommercial 1.0.0** (`LICENSE`): the author wants it to be free for personal use and not for business. It is written for programs, unlike the Creative Commons "NC" licenses. It allows schools and charities too. It does not limit the author, who can sell the app or give another license. Until 2026-12-28 `package.json` said MIT, so somebody who took a version from that time may refer to it.
+- **The words are under CC0** (`LICENSE-WORDS`): anybody can take them for anything, and that cannot be taken back. The author made the sets, partly with AI, so they may be given away. Only add words that may be given away: not copied from a textbook or another app.
+- **The app shows the licenses of its libraries** (`src/components/Licenses`), because MIT and Apache 2.0 ask to keep them in every copy. A new library in `dependencies` has to be added there; `check-app.mjs` checks it. The Windows version also has the files that electron-builder adds.
+
 ## Words
 
 - **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word.

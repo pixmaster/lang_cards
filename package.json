@@ -1,7 +1,7 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.23",
+  "version": "0.0.24",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
@@ -10,9 +10,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/pixmaster/lang-cards.git"
+    "url": "https://github.com/pixmaster/lang_cards.git"
   },
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "start": "vite",
     "build": "vite build",

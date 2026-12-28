@@ -42,3 +42,11 @@
   border-radius: 0.6rem;
   font-size: 1.3rem;
 }
+
+.licenses-button {
+  width: 100%;
+  min-height: 2.9rem;
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}

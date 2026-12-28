@@ -10,13 +10,6 @@ Requirements as of December 2026; check them again before publishing.
 
 - **A closed test,** if the developer account is personal and was created after November 13, 2023: [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465).
 
-## Questions for the author
-
-- **The license.** `package.json` says MIT, but the public repository has no `LICENSE` file, so nobody can see on what terms the code can be used. To decide:
-  - Is it MIT? It lets anybody publish a copy of the app, also for money.
-  - Do the words get the same license as the code? Texts often have their own, such as CC BY-SA.
-  - Then add `LICENSE`, and to the app a page with the licenses of the libraries it contains: MIT asks to keep their notices.
-
 ## Later
 
 - **Check the translation of the new cards.** About 1000 of the 1896 cards came from sets that were made in advance; a Slovak speaker has to look through them, the phrases first. The tables for that are in `src/assets/words/ru-sk/csv/`. Doubtful:

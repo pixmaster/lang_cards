@@ -6,7 +6,7 @@ import Panel from '@components/Panel';
 
 import './style.css';
 
-const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, onClose }) => {
+const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, openLicenses, onClose }) => {
 	const translations = useTranslations();
 	const pairName = pair => pair.split('-').map(code => translations.langs[code]).join(' – ');
 
@@ -39,6 +39,8 @@ const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, o
 						</button>
 					))}
 				</div>
+
+				<button type="button" class="licenses-button" onClick={openLicenses}>{translations.licenses}</button>
 			</div>
 		</Panel>
 	);
