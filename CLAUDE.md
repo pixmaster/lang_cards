@@ -16,12 +16,12 @@ Write documentation and comments in English. What the user sees is translated: `
 
 ```bash
 npm start                  # the app on http://localhost:3005
-npm run build              # into dist/, which Electron and Android copy and GitHub Pages publishes; commit it
+npm run build              # into dist/, which Electron and Android copy
 npm run editor             # the word editor on http://localhost:4317
 npm run topics:generate    # topics.json of ru-sk; for another pair, add: -- src/assets/words/ru-en
 npm run json2csv           # words of ru-sk to csv/, for editing in a spreadsheet
 npm run csv2json           # and back
-npm run release            # empties release/, then the web version, exe, APK and AAB in turn; stops at the first failure
+npm run release            # empties release/, then the web version, exe, APK and AAB in turn, and site/ at the end; stops at the first failure
 npm run electron:build     # portable exe
 npm run android:build      # signed APK and AAB; needs the key and android/local.properties, see DECISIONS.md
 npx eslint src scripts src_editor thinking_data
@@ -32,7 +32,7 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 ```
 
 - The version is in `package.json`. `.husky/pre-commit` raises the patch number on every commit and runs `npx cap sync android`. Gradle and electron-builder read `package.json` themselves, so do not raise the version by hand, except for minor and major.
-- The builds put their results in `release/`, with the version in the name (`scripts/to-release.js`); the build of the web version alone, `npm run build`, does not. Capacitor versions of `cli`, `core` and `android` go up together. `dist/`, `electron/dist/` and `android/app/build/` are working folders.
+- The builds put their results in `release/`, with the version in the name (`scripts/to-release.js`); the build of the web version alone, `npm run build`, does not. Capacitor versions of `cli`, `core` and `android` go up together. `site/` is what GitHub Pages publishes: commit it after a release, do not change it by hand. `dist/`, `electron/dist/` and `android/app/build/` are working folders.
 - ESLint also formats the code: tabs in JS, two spaces in JSON.
 
 ## Architecture

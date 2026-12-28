@@ -28,5 +28,6 @@ Requirements as of December 2026; check them again before publishing.
 
 ## Decided not to do
 
+- Building the site in GitHub Actions on every push: commits can be unstable, see [DECISIONS.md](DECISIONS.md#platforms-and-releases).
 - Moving the Android key out of the project folder.
 - A separate `id` field for words: see "Words" in [DECISIONS.md](DECISIONS.md#words).
