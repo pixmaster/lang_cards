@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 
 export default defineConfig({
+	base: './', // GitHub Pages serves the app from a subfolder, /lang_cards/
 	plugins: [preact()],
 	server: {
 		host: 'localhost',

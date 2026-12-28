@@ -293,7 +293,8 @@ process.chdir(root); // the aliases in vite.config.js start from here
 if (!process.env.DIST) {
 	await build({ logLevel: 'error', build: { outDir: dist, emptyOutDir: true } });
 }
-const server = await preview({ logLevel: 'error', build: { outDir: dist }, preview: { host: '127.0.0.1', port: 5199 } });
+// From a subfolder, as on GitHub Pages.
+const server = await preview({ base: '/lang_cards/', logLevel: 'error', build: { outDir: dist }, preview: { host: '127.0.0.1', port: 5199 } });
 const child = spawn(browserPath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const closed = new Promise(resolve => child.once('exit', resolve));
 let browser;

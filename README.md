@@ -2,6 +2,8 @@
 
 A cross-platform flashcard application designed for learning foreign languages and memorizing vocabulary. Built on a modern JavaScript stack, it supports Web, Desktop (Electron), and Mobile (Android via Capacitor) environments from a single codebase.
 
+Try it in the browser: https://pixmaster.github.io/lang_cards/
+
 ## Features
 
 - **Cross-Platform:** Single codebase running seamlessly on Web, Desktop, and Mobile.

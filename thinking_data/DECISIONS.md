@@ -7,6 +7,8 @@ This file describes the present: when a decision changes, correct it here instea
 ## Platforms and releases
 
 - **One codebase for the web, desktop and Android.**
+- **The web version is on GitHub Pages:** https://pixmaster.github.io/lang_cards/. `dist/` is in git for it, and `.github/workflows/static.yml` publishes that folder on every push to `master`. It publishes what is committed and does not build, so run `npm run build` before the commit.
+- **Links in the build are relative** (`base` in `vite.config.js`), because Pages serves the app from a subfolder. Android and Electron work with them too.
 - **The app is going to be published on Google Play.** What is left for that is in [TASKS.md](TASKS.md#for-google-play).
 - **The application id is `io.github.pixmaster.langcards`,** the same for Android and Windows: it is built from the author's GitHub account, so nobody else has a claim to it. After the first upload to Google Play it cannot be changed. Until 2026-12-28 it was `com.lang_cards.app`, which Android treats as another app.
 - **`npm run release` makes both an APK and an AAB:** the APK to install by hand, the AAB because Google Play takes new apps only in this format.

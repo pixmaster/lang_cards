@@ -16,7 +16,7 @@ Write documentation and comments in English. What the user sees is translated: `
 
 ```bash
 npm start                  # the app on http://localhost:3005
-npm run build              # into dist/, which Electron and Android copy
+npm run build              # into dist/, which Electron and Android copy and GitHub Pages publishes; commit it
 npm run editor             # the word editor on http://localhost:4317
 npm run topics:generate    # topics.json of ru-sk; for another pair, add: -- src/assets/words/ru-en
 npm run json2csv           # words of ru-sk to csv/, for editing in a spreadsheet
