@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerCard, dayNumber, nextRound, roundResult, startRound, topicProgress, updateRecord, wordKey } from './progress.js';
+import { answerCard, dayNumber, nextRound, roundResult, startedWords, startRound, topicProgress, updateRecord, wordKey } from './progress.js';
 
 const TODAY = 20000;
 
@@ -139,4 +139,17 @@ test('topicProgress counts new, due and learned words', () => {
 	const { recordOf } = recordsOf(words, { 0: { level: 4, due: TODAY + 20 }, 1: { level: 0, due: TODAY }, 2: { level: 2, due: TODAY + 1 } });
 
 	assert.deepEqual(topicProgress(words, recordOf, TODAY), { total: 4, fresh: 1, due: 1, learned: 1, done: 6 / 16 });
+});
+
+test('a review takes the words that are due from all topics, then goes on with the other started ones, never with new ones', () => {
+	const words = makeWords(12);
+	const { map, recordOf } = recordsOf(words, { 1: { level: 1, due: TODAY }, 2: { level: 2, due: TODAY + 1 }, 7: { level: 0, due: TODAY - 1 } });
+	const started = startedWords([{ words: words.slice(0, 6) }, { words: words.slice(6) }], recordOf);
+
+	assert.deepEqual(started, [words[1], words[2], words[7]]);
+
+	const round = startRound(started, recordOf, TODAY);
+
+	assert.deepEqual(shown(round), [words[1], words[7]]);
+	assert.deepEqual(shown(nextRound(play(round, map, [true, true]), recordOf, TODAY)), [words[2], words[1], words[7]]);
 });

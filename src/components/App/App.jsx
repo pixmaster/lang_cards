@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 
 import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
 
 import { getJSON, getTranslations, groupOf, resolveLang, topicTitle } from '@/helpers.js';
 import { TranslationContext } from '@/i18n.js';
 import { shuffle, translationLang } from '@/learning.js';
+import { startedWords } from '@/progress.js';
+import { useAllSets } from '@/useAllSets.js';
 import { useProgress } from '@/useProgress.js';
 import { useSaved } from '@/useSaved.js';
 
@@ -30,6 +32,7 @@ const App = () => {
 	const progress = useProgress(pairLang);
 
 	const [panel, setPanel] = useState(null);
+	const [reviewing, setReviewing] = useState(false); // the words to review, from all topics, instead of one topic
 	const [wordSet, setWordSet] = useState(null);
 	const [topicsData, setTopicsData] = useState({ pairLang: null, topics: [] });
 	const [translations, setTranslations] = useState(null);
@@ -38,6 +41,14 @@ const App = () => {
 	const lang = resolveLang(savedLang, pairLang);
 	const topic = topics.find(item => item.file === savedTopic) ?? topics[0]; // the saved one may not exist in this pair
 	const file = topicsData.pairLang === pairLang ? topic?.file : undefined; // the old topics stay until the new ones load
+	const recordOf = word => progress.recordOf(word, lang);
+	const allSets = useAllSets(pairLang, topics, topicsData.pairLang === pairLang && !progress.isEmpty);
+
+	// Does not depend on the answers: they must not change the list while it is reviewed.
+	const review = useMemo(() => reviewing && allSets && {
+		words: shuffle(startedWords(allSets, recordOf)),
+		setOf: new Map(allSets.flatMap(set => set.words.map(word => [word, set])))
+	}, [reviewing, allSets, lang]);
 
 	useEffect(() => {
 		document.body.className = `theme-${theme}`;
@@ -106,33 +117,65 @@ const App = () => {
 
 	const to = translationLang(pairLang.split('-'), lang);
 	const ready = wordSet?.id === `${pairLang}/${file}`;
-	const recordOf = word => progress.recordOf(word, lang);
 	const closePanel = () => setPanel(null);
 	const chooseTopic = (file) => {
 		setTopic(file);
+		setReviewing(false);
 		closePanel();
 	};
+	const startReview = () => {
+		setReviewing(true);
+		closePanel();
+	};
+	const choosePair = (pair) => {
+		setPairLang(pair);
+		setReviewing(false);
+	};
+	const resetProgress = () => {
+		progress.reset();
+		setReviewing(false);
+	};
+	const swapLangs = () => {
+		setLang(to);
+		// The other direction has progress of its own, and there may be nothing to review.
+		setReviewing(Boolean(review) && startedWords(allSets, word => progress.recordOf(word, to)).length > 0);
+	};
+
+	const material = review ?
+		{
+			key: 'review',
+			words: review.words,
+			setOf: (word) => {
+				const { topic, words } = review.setOf.get(word);
+
+				return { title: topicTitle(topic, uiLang), words };
+			},
+			doneText: translations.reviewDone
+		} :
+		{ key: wordSet?.id, words: wordSet?.words, doneText: translations.topicDone };
 
 	return (
 		<TranslationContext.Provider value={translations}>
 			<div class="app-holder">
 				<TopBar
-					title={topicTitle(topic, uiLang)}
-					group={groupOf(topic)}
+					title={review ? translations.reviewTitle : topicTitle(topic, uiLang)}
+					group={review ? translations.allTopics : translations.groups[groupOf(topic)]}
 					learnType={learnType}
 					setLearnType={setLearnType}
 					from={lang}
 					to={to}
-					swapLangs={() => setLang(to)}
+					swapLangs={swapLangs}
 					openTopics={() => setPanel('topics')}
 					openSettings={() => setPanel('settings')}
 				/>
-				{ready && (
+				{(review || ready) && (
 					// The key starts a new round when the set or the language changes. Another mode goes on with the same round.
 					<Round
-						key={`${wordSet.id} ${lang} ${progress.resets}`}
+						key={`${material.key} ${lang} ${progress.resets}`}
 						mode={[FlipCards, TranslationQuiz][learnType]}
-						words={wordSet.words}
+						words={material.words}
+						setOf={material.setOf}
+						doneText={material.doneText}
 						from={lang}
 						to={to}
 						recordOf={recordOf}
@@ -142,25 +185,27 @@ const App = () => {
 			</div>
 			{panel === 'topics' && (
 				<TopicPicker
-					pairLang={pairLang}
 					topics={topics}
 					topic={topic}
+					reviewing={Boolean(review)}
+					sets={allSets}
 					uiLang={uiLang}
 					recordOf={recordOf}
 					onChoose={chooseTopic}
+					onReview={startReview}
 					onClose={closePanel}
 				/>
 			)}
 			{panel === 'settings' && (
 				<Settings
 					pairLang={pairLang}
-					setPairLang={setPairLang}
+					setPairLang={choosePair}
 					uiLang={uiLang}
 					setUiLang={setUiLang}
 					theme={theme}
 					setTheme={setTheme}
 					hasProgress={!progress.isEmpty}
-					resetProgress={progress.reset}
+					resetProgress={resetProgress}
 					openLicenses={() => setPanel('licenses')}
 					onClose={closePanel}
 				/>

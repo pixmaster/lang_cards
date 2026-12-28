@@ -1,1 +1,0 @@
-var e=`Темы`,t=`Цвета`,n=`Назад`,r=`Дальше`,i={topics:e,colors:t,back:n,next:r};export{n as back,t as colors,i as default,r as next,e as topics};

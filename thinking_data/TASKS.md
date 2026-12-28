@@ -17,7 +17,6 @@ Requirements as of December 2026; check them again before publishing.
   - `hobbies`: «turistika» as «туризм» (or «походы»?).
   - `b1_conditions`: «Radšej by si mi to povedal skôr» as «Лучше бы ты сказал мне раньше» (or «Radšej si mi to mal povedať skôr»?).
   - `b1_descriptions`: «Počasie je také, že je od obeda akoby noc».
-- **"Review today" for all topics at once,** agreed with the author as the second step of progress: words that are due, from every topic of the pair. An offer, not a duty: it must not stand in the way of choosing a topic.
 - **New features,** proposed and not decided: saving progress to a file to move it to another device, control from the keyboard on the desktop, pronunciation of Slovak words.
 
 ## Decided not to do

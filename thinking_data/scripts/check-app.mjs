@@ -23,6 +23,7 @@ const readSet = file => JSON.parse(readFileSync(path.join(root, 'src/assets/word
 const readSetTitle = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).title.ru;
 const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
+const phrases = readSet('ru-sk/ph_polite.json');
 const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
 
@@ -215,6 +216,10 @@ const openApp = async (browser, url, saved) => {
 		})`)
 	};
 };
+
+/** Two words to review, in two topics, and one that has been started but is not due. */
+const startedCards = [animals[0], phrases[0], animals[1]];
+const reviewed = progressOf(startedCards, [today, today - 3, today + 1].map(due => ({ ru: { level: 1, due } })));
 
 // The topic with the longest texts.
 const longWords = { 'app-topic': 'b1_descriptions.json' };
@@ -458,6 +463,80 @@ const checks = {
 		const counted = before.length === 1 && before[0] === `Выучено: 1 из ${animals.length} Повторить: 1`;
 
 		return [counted && notYet && disabled && !after.length, { before, asked, notYet, disabled, after }];
+	}],
+	'the words to review come from all topics, and then one can go on': [reviewed, async (app) => {
+		const seen = {};
+
+		await app.click('.topic-button');
+		await app.click('.review-button', 'Повторить сегодня: 2');
+		await sleep(400);
+		const topBar = await app.topBar();
+
+		for (let i = 0; i < 2; i++) {
+			seen[await app.card()] = await app.run(`document.querySelector('.front .wordcard-foot').innerText`);
+			await app.answer(true);
+		}
+		const result = await app.run(`document.querySelector('.round-end').innerText.replace(/\\s+/g, ' ')`);
+
+		await app.click('.change-word-button', 'Ещё слова');
+		await sleep(100);
+		const more = await app.card();
+
+		await app.click('.topic-button');
+		const offered = await app.run(`!!document.querySelector('.review-button')`);
+
+		await app.click('.topic', 'Животные');
+		await sleep(400);
+		const title = (await app.topBar())['.topic-button-title'];
+		const words = seen[animals[0].ru.word] === 'Животные' && seen[phrases[0].ru.word] === readSetTitle('ru-sk/ph_polite.json');
+		const texts = topBar['.topic-button-title'] === 'Повторение' && result.includes('Повторять больше нечего');
+
+		return [words && texts && startedCards.some(word => word.ru.word === more) && !offered && title === 'Животные', { topBar, seen, result, more, offered, title }];
+	}],
+	'the variants of a review are from the topic of the word': [{ ...reviewed, 'app-learn-type': '1' }, async (app) => {
+		const wrong = [];
+
+		await app.click('.topic-button');
+		await app.click('.review-button');
+		await sleep(400);
+		for (let i = 0; i < 2; i++) {
+			const word = await app.card();
+			const set = [animals, phrases].find(words => translate(words, 'ru', 'sk', word));
+			const variants = await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText)`);
+
+			(variants.length !== 4 || variants.some(variant => !translate(set, 'sk', 'ru', variant))) && wrong.push({ word, variants });
+			await app.next();
+			await sleep(60);
+		}
+
+		return [!wrong.length, wrong];
+	}],
+	'a review ends when the other direction has nothing to review, and after a reset': [reviewed, async (app) => {
+		const titles = [];
+		const review = async () => {
+			await app.click('.topic-button');
+			await app.click('.review-button');
+			await sleep(300);
+			titles.push((await app.topBar())['.topic-button-title']);
+		};
+		const back = async () => {
+			await sleep(300);
+			titles.push((await app.topBar())['.topic-button-title'], await app.card() ? 'a card' : 'empty');
+		};
+
+		await review();
+		await app.click('.direction-button');
+		await back();
+		await app.click('.direction-button');
+		await review();
+		await app.click('.settings-button');
+		await app.click('.reset-button');
+		await waitFor('the question', () => app.run(`!!document.querySelector('.reset-button.asked')`));
+		await app.click('.reset-button');
+		await app.click('.panel-close');
+		await back();
+
+		return [titles.join() === 'Повторение,Животные,a card,Повторение,Животные,a card', titles];
 	}],
 	'damaged progress does not keep the app from starting': [{ 'app-progress-ru-sk': '{"кот' }, async (app) => {
 		await app.answer(true);

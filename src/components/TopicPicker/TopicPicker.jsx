@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 
 import { groups } from '@assets/settings.json';
-import { fill, getJSON, groupOf, topicTitle } from '@/helpers.js';
+import { fill, groupOf, topicTitle } from '@/helpers.js';
 import { useTranslations } from '@/i18n.js';
-import { dayNumber, topicProgress } from '@/progress.js';
+import { dayNumber, startedWords, topicProgress } from '@/progress.js';
 
 import Choice from '@components/Choice';
 import Icon from '@components/Icon';
@@ -30,55 +30,47 @@ const TopicProgress = ({ progress }) => {
 	);
 };
 
-const TopicPicker = ({ pairLang, topics, topic, uiLang, recordOf, onChoose, onClose }) => {
+const TopicPicker = ({ topics, topic, reviewing, sets, uiLang, recordOf, onChoose, onReview, onClose }) => {
 	const [group, setGroup] = useState(groupOf(topic));
-	const [wordsOf, setWordsOf] = useState({}); // by the file of the topic
 	const translations = useTranslations();
 
+	const isCurrent = file => !reviewing && file === topic.file;
 	const present = groups.filter(name => topics.some(item => groupOf(item) === name));
 	const shown = topics
 		.filter(item => groupOf(item) === group)
 		.map(item => ({ ...item, name: topicTitle(item, uiLang) }))
 		.sort((a, b) => a.name.localeCompare(b.name, uiLang));
 
-	useEffect(() => {
-		let cancelled = false;
-
-		const fetchWords = async () => {
-			const files = topics.filter(item => groupOf(item) === group).map(item => item.file);
-			const sets = await Promise.all(files.map(async file => [file, (await getJSON({ pairLang, file })).words]));
-
-			if (!cancelled) {
-				setWordsOf(loaded => ({ ...loaded, ...Object.fromEntries(sets) }));
-			}
-		};
-
-		fetchWords();
-
-		return () => {
-			cancelled = true;
-		};
-	}, [pairLang, topics, group]);
+	const wordsOf = Object.fromEntries((sets ?? []).map(({ topic: { file }, words }) => [file, words]));
+	const { due } = topicProgress(startedWords(sets ?? [], recordOf), recordOf, dayNumber());
 
 	return (
 		<Panel title={translations.topics} onClose={onClose}>
-			{present.length > 1 && (
-				<Choice
-					label={translations.topics}
-					options={present.map(name => ({ value: name, label: translations.groups[name] }))}
-					value={group}
-					onChange={setGroup}
-				/>
-			)}
+			<div class={`topics-head ${due ? 'with-review' : ''}`}>
+				{due > 0 && (
+					<button type="button" class="review-button" aria-current={reviewing} onClick={onReview}>
+						{fill(translations.review, { due })}
+						<Icon name={reviewing ? 'check' : 'arrowRight'} />
+					</button>
+				)}
+				{present.length > 1 && (
+					<Choice
+						label={translations.topics}
+						options={present.map(name => ({ value: name, label: translations.groups[name] }))}
+						value={group}
+						onChange={setGroup}
+					/>
+				)}
+			</div>
 			<div class="panel-body">
 				<div class="topics">
 					{shown.map(({ file, name }) => (
-						<button type="button" key={file} class="topic" aria-current={file === topic.file} onClick={() => onChoose(file)}>
+						<button type="button" key={file} class="topic" aria-current={isCurrent(file)} onClick={() => onChoose(file)}>
 							<span class="topic-text">
 								<span class="topic-name">{name}</span>
 								{wordsOf[file] && <TopicProgress progress={topicProgress(wordsOf[file], recordOf, dayNumber())} />}
 							</span>
-							{file === topic.file && <Icon name="check" />}
+							{isCurrent(file) && <Icon name="check" />}
 						</button>
 					))}
 				</div>

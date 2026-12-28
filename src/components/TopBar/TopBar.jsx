@@ -13,7 +13,7 @@ const TopBar = ({ title, group, learnType, setLearnType, from, to, swapLangs, op
 	return (
 		<header class="topbar">
 			<button type="button" class="topic-button" onClick={openTopics} aria-haspopup="dialog">
-				<span class="topic-button-group">{translations.groups[group]}</span>
+				<span class="topic-button-group">{group}</span>
 				<span class="topic-button-title">{title}</span>
 				<Icon name="chevronDown" />
 			</button>

@@ -6,8 +6,11 @@ import { answerCard, dayNumber, nextRound, roundResult, startRound, topicProgres
 import RoundEnd from '@components/RoundEnd';
 import WordNav from '@components/WordNav';
 
-/** Goes through the words of a topic in rounds and remembers the answers. `Mode` shows one card and asks. */
-const Round = ({ mode: Mode, words, from, to, recordOf, saveRecord }) => {
+/**
+ * Goes through the words in rounds and remembers the answers. `Mode` shows one card and asks. If the words are from
+ * several topics, `setOf` gives the topic of a word: its name, and its words for the variants.
+ */
+const Round = ({ mode: Mode, words, setOf, doneText, from, to, recordOf, saveRecord }) => {
 	const [round, setRound] = useState(() => startRound(words, recordOf, dayNumber()));
 	// A number of its own for every card shown, even if it is the same word again, and the direction it comes from.
 	const [{ turn, step }, setTurn] = useState({ turn: 0, step: 0 });
@@ -34,13 +37,16 @@ const Round = ({ mode: Mode, words, from, to, recordOf, saveRecord }) => {
 	const nav = <WordNav position={position} count={cards.length} nextLabel={card ? translations.next : translations.more} onChange={move} />;
 
 	if (!card) {
-		return <RoundEnd result={roundResult(round)} progress={topicProgress(words, recordOf, dayNumber())}>{nav}</RoundEnd>;
+		return <RoundEnd result={roundResult(round)} progress={topicProgress(words, recordOf, dayNumber())} doneText={doneText}>{nav}</RoundEnd>;
 	}
+
+	const set = setOf?.(card.word);
 
 	return (
 		<Mode
 			word={card.word}
-			words={words}
+			words={set?.words ?? words}
+			note={set?.title}
 			from={from}
 			to={to}
 			turn={turn}

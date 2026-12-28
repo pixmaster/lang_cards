@@ -49,6 +49,9 @@ This file describes the present: when a decision changes, correct it here instea
 - **Rounds of 15 words,** because a round is easier to finish than a topic of 44. If fewer than 5 words would be left, they join the round. First the words that are due, then the new ones, then any others.
 - **A word is learned after four right answers in a row,** which bring it back in 1, 3 and 7 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
 - **A right answer ahead of time changes nothing:** remembering a word five minutes later does not show that it is learned. A wrong one always counts.
+- **"Review today" takes the words that are due from all topics.** It is an offer in the list of topics, quieter than a chosen topic, and it is not there when nothing is due. The main screen does not remind of it. After the words that are due, "More words" goes on with other words already started; new words come only from a topic.
+- **In a review the card names the topic of the word,** because the same word may have another translation in another topic: «izba» is «комната» and «номер». The variants of the quiz are from the topic of the word, so that a phrase does not stand among single words.
+- **A review is not kept after a restart:** the app opens with the last topic.
 - **Both modes share the progress.** Guessing one of four variants right four times in a row is rare enough.
 - **The directions have separate progress:** to recognize a Slovak word is easier than to recall it.
 - **"Next" without turning the card over saves nothing:** this way a topic can simply be looked through.
@@ -63,6 +66,7 @@ This file describes the present: when a decision changes, correct it here instea
 - **The second mode is called «Варианты», not «Тест»:** it is a way to memorize, not an exam.
 - **A gender has its color,** the same everywhere: it helps to remember the gender together with the word.
 - **"Back" on Android closes an open panel; otherwise it works as the system wants.** The app takes the button over only while a panel is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
+- **"Back" leaves the app in the background and never closes it** (`MainActivity.java`). Android 12 and later does so by itself, but only if the app was opened by its icon, not from Google Play. A closed app gets a new WebView at the next start, and WebView 145 crashed on every second such start.
 - **The app works upright and sideways.** Sideways, the quiz has the question on the left and the variants on the right. The sentences of level B1, up to 62 characters, have to fit too.
 - **No new CSS without a fallback:** an old phone may have an old WebView. For example, `stretch` is known only since version 138, and before `100dvh` stands `100vh`.
 - **Learning logic is apart from the components,** in `src/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.

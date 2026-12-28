@@ -42,6 +42,9 @@ export const topicProgress = (words, recordOf, today) => {
 	};
 };
 
+/** The words of all the topics that have been answered at least once. The words to review are among them. */
+export const startedWords = (sets, recordOf) => sets.flatMap(({ words }) => words).filter(word => recordOf(word));
+
 /** First the words that are due, then the new ones. When there are none, any others: learning never has to stop. */
 const pickWords = (queue, recordOf, today) => {
 	const due = queue.filter(word => recordOf(word)?.due <= today);

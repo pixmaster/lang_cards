@@ -1,0 +1,1 @@
+var e=[{title:{ru:`Общие 1`,en:`General 1`},group:`words-a1`,file:`general.json`}];export{e as default};

@@ -1,5 +1,5 @@
 // Checks the release APK in the emulator: start, an answer, "Back" with and without an open list of topics, a phone held sideways, the
-// system bars. Takes about a minute and a half, a third of it to start the emulator.
+// system bars. Takes about two minutes, a third of it to start the emulator.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
 // APK=file checks another build.
@@ -86,13 +86,13 @@ try {
 	check('the app starts', isOnTop());
 
 	tap(await find('Нажмите'));
-	const answer = (await waitFor('the answers', 15, () => texts().filter(item => item.text.endsWith('омню')).at(-1)));
+	const unknown = await find('Не помню');
 
 	screenshot('answers');
-	tap(answer);
+	tap(unknown);
 	await find('2 / ');
 	tap(await find('Прилагательные: основные'));
-	check('an answer is remembered', await find('Выучено: 0 из'));
+	check('an answer is remembered, and the word is offered for review', await find('Повторить сегодня: 1'));
 	await back();
 
 	tap(await find('Прилагательные: основные'));
@@ -104,7 +104,18 @@ try {
 	await back();
 	check('"Back" without an open list leaves the app', !isOnTop());
 
+	// Opened by a command, not by the icon, the app would be closed by "Back", and WebView crashed on every second start.
 	start();
+	const reopened = [];
+
+	for (let i = 0; i < 4; i++) {
+		await sleep(2500);
+		reopened.push(isOnTop());
+		await back();
+		start();
+	}
+	check('the app opens again after "Back", several times', !reopened.includes(false), reopened);
+
 	shell('settings', 'put', 'system', 'accelerometer_rotation', '0');
 	shell('settings', 'put', 'system', 'user_rotation', '1');
 	await sleep(3000);

@@ -1,3 +1,27 @@
+.topics-head {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Quieter than a chosen topic: it is an offer. */
+.review-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.4rem 0.9rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.review-button[aria-current='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
 .topics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -52,6 +76,15 @@
 }
 
 @media (orientation: landscape) and (max-height: 30rem) {
+  .topics-head.with-review {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .review-button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
   .topics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
