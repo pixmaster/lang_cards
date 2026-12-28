@@ -22,7 +22,6 @@ const browserPath = [
 const readSet = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).words;
 const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
-const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
 
 let failed = 0;
@@ -179,7 +178,7 @@ const openApp = async (browser, url, saved) => {
 };
 
 // The topic with the longest texts.
-const longWords = { 'app-topic': String(topics.findIndex(topic => topic.file === 'question_sentences.json')) };
+const longWords = { 'app-topic': 'question_sentences.json' };
 
 /** Goes through the words on the screens of a common phone and of a small one, without the system bars. */
 const fitsOnPhone = async (app, pause) => {
@@ -231,7 +230,16 @@ const checks = {
 
 		return [seen.length === 1 && seen[0] !== old, { old, seen }];
 	}],
-	'changing the pair opens its first topic': [{ 'app-topic': '15' }, async (app) => {
+	'the chosen topic is kept after a restart': [{}, async (app) => {
+		await app.click('.menubar-trigger', 'Темы');
+		await app.click('.menubar-item', 'Транспорт');
+		await app.reload();
+		const card = await app.card();
+		const menu = await app.menu();
+
+		return [translate(readSet('ru-sk/transport.json'), 'ru', 'sk', card) && menu[0].includes('Транспорт'), { card, menu }];
+	}],
+	'a pair without the chosen topic opens its first one': [{ 'app-topic': 'kitchen_and_cooking.json' }, async (app) => {
 		await app.choosePair('ru-sk', 'ru-en');
 		const card = await app.card();
 		const menu = await app.menu();

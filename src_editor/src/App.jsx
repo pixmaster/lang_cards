@@ -12,7 +12,6 @@ const normalizeDoc = (content, pair) => {
 			pair.split('-');
 
 	return {
-		type: content.type || 'single',
 		langs,
 		title:
 			content.title && typeof content.title === 'object' ?

@@ -16,7 +16,7 @@ export default defineConfig({
 		host: 'localhost',
 		port: 4317,
 		proxy: {
-			'/api': 'http://localhost:4318'
+			'/api': 'http://127.0.0.1:4318'
 		}
 	}
 });

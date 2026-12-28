@@ -1,6 +1,4 @@
 {
-  "defaultLang": "ru",
-  "defaultPair": "ru-sk",
   "langs": ["ru", "sk", "en"],
   "pairLangs": ["ru-sk", "ru-en"],
   "themes": ["slate", "charcoal", "nordic"],

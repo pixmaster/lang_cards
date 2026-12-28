@@ -25,7 +25,7 @@ npm run release            # empties release/, then the web version, exe, APK an
 npm run electron:build     # portable exe
 npm run android:build      # signed APK and AAB; needs the key and android/local.properties, see DECISIONS.md
 npx eslint src scripts src_editor thinking_data
-npm test                   # the learning logic
+npm test                   # the learning logic, and what the scripts do with words
 node thinking_data/scripts/check-words.mjs    # after changing words
 node thinking_data/scripts/check-app.mjs      # after changing the app
 node thinking_data/scripts/check-android.mjs  # after npm run android:build, in its own emulator
@@ -44,10 +44,11 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 - `SmartFitText` picks a font size with which the text fits the card.
 - `src/assets/settings.json`: languages, pairs, themes, modes and names of genders, for the languages that have them.
 - The UI is Preact. Radix is a React library and works through the `preact/compat` aliases of `@preact/preset-vite`.
+- `scripts/lib/`: what the scripts share with the word editor: the format of a set, the list of topics, genders for pasted words. Tests are next to it.
 - `src_editor/` is a separate local program: a Vite page and a Node server that writes the word files.
 
 ### Words
 
 - A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`.
-- The app shows only the sets listed in `topics.json`. The editor regenerates that file on every save; after adding a file by hand, run `topics:generate`. A set without `title` gets no name in the menu.
+- The app shows only the sets listed in `topics.json`. The editor regenerates that file on every save; after adding a file by hand, run `topics:generate`. A set without `title` is called by the name of its file.
 - To add a pair: a folder in `words/`, the pair in `pairLangs`, and for a new language also `langs`, `intl_<lang>.json` and, if it has genders, `genders`.

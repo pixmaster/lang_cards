@@ -24,7 +24,8 @@ This file describes the present: when a decision changes, correct it here instea
 
 - **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word.
 - **CSV is for a person who checks the translation:** they get a table, correct it and send it back, without the editor or JSON.
-- **CSV has no genders.** `csv2json` takes a gender from the existing JSON by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`.
+- **A set has one format, a word per line,** whoever writes it: the editor and `csv2json` use the same `scripts/lib/sets.js`. This way git shows which words have changed.
+- **CSV has no genders.** `csv2json` and pasting in the editor take a gender from the existing set by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`. A corrected word keeps the gender, and both programs name it, because another word may have another gender.
 - **English words have no gender,** because English has none. A language without an entry in `genders` of `settings.json` has no genders: the editor does not offer them and `check-words.mjs` does not accept them.
 
 ## Behavior
@@ -34,5 +35,5 @@ This file describes the present: when a decision changes, correct it here instea
 - **No `stretch` in the styles:** WebView knows it only since version 138, and an old phone may have an older one.
 - **Learning logic is apart from the components,** in `src/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.
 - **The quiz has exactly one right answer.** Words with the same question or the same answer are not offered together: «Сколько времени?» and «Который час?» are both «Koľko je hodín?».
-- **Changing the pair opens its first topic.** The topic is saved by its number, which means nothing in another pair.
+- **The topic is saved by the file name of its set,** so new sets do not move the choice. If the other pair has no such set, its first topic opens; back in the first pair, the choice is as it was.
 - **If the chosen language is not in the new pair, the first language of the pair is used.** A saved state that does not fit is corrected at startup: it used to leave an empty card even after a restart.

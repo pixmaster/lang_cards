@@ -10,11 +10,10 @@ import './style.css';
 
 import MenuItem from './MenuItem';
 
-const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState, topics }) => {
+const Menu = ({ themeState, langState, pairLangState, learnTypeState, topics, topic, setTopic }) => {
 	const [currentTheme, setCurrentTheme] = themeState;
 	const [currentLang, setLang] = langState;
 	const [currentPairLang, setPairLang] = pairLangState;
-	const [topicIndex, setTopicIndex] = topicState;
 	const [learnTypeIndex, setLearnTypeIndex] = learnTypeState;
 
 	const [themeIndex, setThemeIndex] = useState(themes.indexOf(currentTheme));
@@ -67,7 +66,6 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 
 		setLang(lang);
 		localStorage.setItem('app-lang', lang);
-		changeTopic(0);
 	};
 
 	const learnTypeHandler = (index) => {
@@ -76,8 +74,8 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 	};
 
 	const changeTopic = (index) => {
-		setTopicIndex(index);
-		localStorage.setItem('app-topic', index);
+		setTopic(topics[index].file);
+		localStorage.setItem('app-topic', topics[index].file);
 	};
 
 	if (!topics.length) {
@@ -85,6 +83,7 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 	}
 
 	const topicTitles = topics.map(topic => topic.title[currentLang]);
+	const topicIndex = topics.indexOf(topic);
 
 	return (
 		<Menubar.Root class="menubar-root" value={openMenu} onValueChange={setOpenMenu}>

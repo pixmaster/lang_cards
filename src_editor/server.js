@@ -14,8 +14,12 @@ import {
 } from 'node:fs/promises';
 import path from 'node:path';
 
+import { serializeSet } from '../scripts/lib/sets.js';
+import { generateTopics, listSets } from '../scripts/lib/topics.js';
+
 const PROJECT_ROOT = process.cwd();
 const WORDS_ROOT = path.join(PROJECT_ROOT, 'src', 'assets', 'words');
+const HOST = '127.0.0.1';
 const PORT = Number(process.env.EDITOR_API_PORT) || 4318;
 
 const PAIR_RE = /^[a-z]{2,3}-[a-z]{2,3}$/;
@@ -79,41 +83,6 @@ const exists = async (target) => {
 	}
 };
 
-// Rebuild topics.json from every *.json title in the folder (mirrors
-// scripts/generate-topics.js so the catalog stays consistent).
-const regenerateTopics = async (pair) => {
-	const dir = pairDir(pair);
-	const entries = await readdir(dir, { withFileTypes: true });
-	const jsonFiles = entries
-		.filter(entry => entry.isFile())
-		.map(entry => entry.name)
-		.filter(name => name.endsWith('.json') && name !== 'topics.json')
-		.sort((a, b) => a.localeCompare(b));
-
-	const topics = [];
-
-	for (const fileName of jsonFiles) {
-		const raw = await readFile(path.join(dir, fileName), 'utf8');
-		const parsed = JSON.parse(raw);
-
-		topics.push({
-			title:
-				parsed && typeof parsed.title === 'object' && parsed.title ?
-					parsed.title :
-					{},
-			file: fileName
-		});
-	}
-
-	await writeFile(
-		path.join(dir, 'topics.json'),
-		`${JSON.stringify(topics, null, 2)}\n`,
-		'utf8'
-	);
-
-	return topics;
-};
-
 // --- API handlers ------------------------------------------------------------
 
 const listPairs = async () => {
@@ -134,13 +103,8 @@ const listFiles = async (pair) => {
 	if (!(await exists(dir))) {
 		return null;
 	}
-	const entries = await readdir(dir, { withFileTypes: true });
 
-	return entries
-		.filter(entry => entry.isFile())
-		.map(entry => entry.name)
-		.filter(name => name.endsWith('.json') && name !== 'topics.json')
-		.sort((a, b) => a.localeCompare(b));
+	return listSets(dir);
 };
 
 const handleApi = async (req, res, url) => {
@@ -206,18 +170,13 @@ const handleApi = async (req, res, url) => {
 				}
 				const langs = pair.split('-');
 				const content = body?.content ?? {
-					type: 'single',
 					langs,
 					title: Object.fromEntries(langs.map(l => [l, ''])),
 					words: []
 				};
 
-				await writeFile(
-					target,
-					`${JSON.stringify(content, null, 2)}\n`,
-					'utf8'
-				);
-				await regenerateTopics(pair);
+				await writeFile(target, serializeSet(content));
+				await generateTopics(pairDir(pair));
 
 				return sendJSON(res, 201, { file, content });
 			}
@@ -247,12 +206,8 @@ const handleApi = async (req, res, url) => {
 				if (!body || typeof body.content !== 'object') {
 					return sendJSON(res, 400, { error: 'Missing content.' });
 				}
-				await writeFile(
-					target,
-					`${JSON.stringify(body.content, null, 2)}\n`,
-					'utf8'
-				);
-				await regenerateTopics(pair);
+				await writeFile(target, serializeSet(body.content));
+				await generateTopics(pairDir(pair));
 
 				return sendJSON(res, 200, { file, content: body.content });
 			}
@@ -262,7 +217,7 @@ const handleApi = async (req, res, url) => {
 					return sendJSON(res, 404, { error: 'File not found.' });
 				}
 				await rm(target);
-				await regenerateTopics(pair);
+				await generateTopics(pairDir(pair));
 
 				return sendJSON(res, 200, { file, deleted: true });
 			}
@@ -289,7 +244,8 @@ const server = createServer(async (req, res) => {
 	}
 });
 
-server.listen(PORT, () => {
-	console.log(`Words editor API on http://localhost:${PORT}`);
+// Only for this computer: the server has no password and can delete files.
+server.listen(PORT, HOST, () => {
+	console.log(`Words editor API on http://${HOST}:${PORT}`);
 	console.log(`Editing words in: ${WORDS_ROOT}`);
 });

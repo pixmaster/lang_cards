@@ -16,7 +16,7 @@ npm run editor
 A single launcher ([dev.js](dev.js)) starts both processes with `concurrently`:
 
 - **UI** — Vite dev server (HMR) at http://localhost:4317
-- **API** — Node server at http://localhost:4318 (Vite proxies `/api` to it)
+- **API** — Node server at http://127.0.0.1:4318, for this computer only (Vite proxies `/api` to it)
 
 Open http://localhost:4317. Press `q` then Enter to stop both.
 
@@ -27,10 +27,11 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 - Add, edit, save and delete word files.
 - Per-word `word` + `gender` (`M` / `F` / `N` / `P`) editing for each language; gender only
   for languages listed in `genders` of `settings.json`.
-- Edit the per-language `title` and `type` metadata.
+- Edit the `title` in each language.
 - Per-language copy/paste icons (next to each title) to move a word list to/from
   the clipboard in a spreadsheet-friendly format (Google Sheets, Excel):
-  `↦` copy as row · `↧` copy as column · `↤` paste from row · `↥` paste from column.
+  `↦` copy as row · `↧` copy as column · `↤` paste from row · `↥` paste from column. Pasted words keep their genders; for
+  corrected ones the editor asks to check them.
 - `topics.json` is regenerated automatically on every save / create / delete.
 
 ## Structure
@@ -47,18 +48,6 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 
 ```json
 {
-  "type": "single",
-  "langs": ["ru", "sk"],
-  "title": { "ru": "Животные", "sk": "Zvieratá" },
-  "words": [
-    { "ru": { "word": "собака", "gender": "F" }, "sk": { "word": "pes", "gender": "M" } }
-  ]
-}
-```
-
-```json
-{
-  "type": "single",
   "langs": ["ru", "sk"],
   "title": { "ru": "Животные", "sk": "Zvieratá" },
   "words": [

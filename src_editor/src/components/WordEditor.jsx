@@ -2,6 +2,7 @@ import { Fragment } from 'preact';
 
 import { genders } from '@assets/settings.json';
 
+import { matchGenders } from '../../../scripts/lib/genders.js';
 import { copyTable, readClipboardRows } from '../clipboard.js';
 
 // Gender codes shared by every language that has genders in settings.json (M / F / N / P).
@@ -12,13 +13,12 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 
 	const notify = (msg, ok = true) => onStatus?.(msg, ok ? 'ok' : 'err');
 
-	const setType = value => onChange({ ...doc, type: value });
-
 	const setTitle = (lang, value) =>
 		onChange({ ...doc, title: { ...title, [lang]: value } });
 
 	// Replace the word column for `lang` with `list`, extending the words
 	// array when the pasted list is longer and preserving other languages.
+	// The words below a shorter list stay as they are.
 	const applyWords = (lang, list) => {
 		if (!list.length) {
 			notify('Clipboard had no words to paste', false);
@@ -26,12 +26,13 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 			return;
 		}
 
+		const matches = matchGenders(words.map(entry => ({ word: '', ...entry[lang] })), list);
 		const next = list.map((word, i) => {
 			const base =
 				words[i] ||
 				Object.fromEntries(langs.map(l => [l, { word: '', gender: '' }]));
 
-			return { ...base, [lang]: { ...(base[lang] || {}), word } };
+			return { ...base, [lang]: { word, gender: matches[i].gender } };
 		});
 
 		if (words.length > list.length) {
@@ -39,7 +40,10 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 		}
 
 		onChange({ ...doc, words: next });
-		notify(`Pasted ${list.length} ${lang} word(s)`);
+
+		const toCheck = list.filter((_, i) => matches[i].replaced);
+
+		notify(`Pasted ${list.length} ${lang} word(s)${toCheck.length ? `. Check the gender of: ${toCheck.join(', ')}` : ''}`, !toCheck.length);
 	};
 
 	const copyRow = async (lang) => {
@@ -112,11 +116,6 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 			</div>
 
 			<div class="meta-grid">
-				<label>Type</label>
-				<input
-					value={doc.type}
-					onInput={event => setType(event.target.value)}
-				/>
 				{langs.map(lang => (
 					<Fragment key={lang}>
 						<label class="title-label">

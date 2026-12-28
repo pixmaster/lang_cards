@@ -17,7 +17,7 @@ const savedPairLang = localStorage.getItem('app-lang-pair');
 const initialAppPairLang = pairLangs.includes(savedPairLang) ? savedPairLang : pairLangs[0];
 const initialAppLang = resolveLang(localStorage.getItem('app-lang') || langs[0], initialAppPairLang);
 const initialAppLearnType = JSON.parse(localStorage.getItem('app-learn-type')) || 0;
-const initialAppTopic = JSON.parse(localStorage.getItem('app-topic')) || 0;
+const initialAppTopic = localStorage.getItem('app-topic'); // the file of the set
 
 const App = () => {
 	const themeState = useState(initialAppTheme);
@@ -33,7 +33,8 @@ const App = () => {
 	const { topics } = topicsData;
 	const [lang] = langState;
 	const [pairLang] = pairLangState;
-	const file = topicsData.pairLang === pairLang ? topics[topicState[0]]?.file : undefined; // the old topics stay until the new ones load
+	const topic = topics.find(item => item.file === topicState[0]) ?? topics[0]; // the saved one may not exist in this pair
+	const file = topicsData.pairLang === pairLang ? topic?.file : undefined; // the old topics stay until the new ones load
 
 	useEffect(() => {
 		document.body.classList.add(`theme-${themeState[0]}`);
@@ -73,17 +74,9 @@ const App = () => {
 		const fetchData = async () => {
 			const topics = await getJSON({ pairLang, file: 'topics.json' });
 
-			if (cancelled) {
-				return;
+			if (!cancelled) {
+				setTopicsData({ pairLang, topics });
 			}
-
-			// The saved topic may not exist in this pair.
-			if (!topics[topicState[0]]) {
-				topicState[1](0);
-				localStorage.setItem('app-topic', 0);
-			}
-
-			setTopicsData({ pairLang, topics });
 		};
 
 		fetchData();
@@ -93,7 +86,7 @@ const App = () => {
 		};
 	}, [pairLang]);
 
-	const menuProps = { themeState, langState, pairLangState, topicState, learnTypeState, topics };
+	const menuProps = { themeState, langState, pairLangState, learnTypeState, topics, topic, setTopic: topicState[1] };
 	const ready = wordSet?.id === `${pairLang}/${file}` && wordSet.langs.includes(lang);
 	const LearnType = [FlipCards, TranslationQuiz][learnTypeState[0]];
 
