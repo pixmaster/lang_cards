@@ -1,48 +1,30 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 
-import { genders } from '@assets/settings.json';
 import { useTranslations } from '@/i18n.js';
 import { movePosition } from '@/learning.js';
 
-import SmartFitText from '@components/SmartFitText';
+import WordCard from '@components/WordCard';
+import WordNav from '@components/WordNav';
 
 import './style.css';
 
-const FLIP_DELAY = 400;
-
 const FlipCards = ({ words, from, to }) => {
-	const [card, setCard] = useState({ position: 0, flipped: false });
-	const [shown, setShown] = useState(card); // while the card turns over, it still shows the old side
+	const [{ position, flipped, step }, setCard] = useState({ position: 0, flipped: false, step: 0 });
 	const translations = useTranslations();
 
-	useEffect(() => {
-		const timer = setTimeout(() => setShown(card), FLIP_DELAY);
-
-		return () => clearTimeout(timer);
-	}, [card]);
-
-	const flipCard = () => setCard({ ...card, flipped: !card.flipped });
-
-	const changeWord = (step) => {
-		const next = { position: movePosition(card.position, step, words.length), flipped: false };
-
-		setCard(next);
-		setShown(next);
-	};
-
-	const lang = shown.flipped ? to : from;
-	const { word, gender } = words[shown.position][lang];
+	const flipCard = () => setCard({ position, flipped: !flipped, step });
+	const changeWord = step => setCard({ position: movePosition(position, step, words.length), flipped: false, step });
 
 	return (
-		<div class="flipcards-holder">
-			<SmartFitText onClick={flipCard} className={`flipcard ${card.flipped ? 'back' : 'front'}`} text={word}>
-				{gender && <div class="gender">({genders[lang]?.[gender]})</div>}
-			</SmartFitText>
-
-			<div class="button-holder">
-				<button onClick={() => changeWord(-1)} class="change-word-button">{translations.back}</button>
-				<button onClick={() => changeWord(1)} class="change-word-button">{translations.next}</button>
+		<div class="learn flipcards">
+			<div class="deck">
+				{/* The key makes a new card for every word: a card that turned back would show the translation of the next word. */}
+				<button type="button" key={position} class={`flipcard ${flipped ? 'flipped' : ''} ${step < 0 ? 'from-left' : ''}`} onClick={flipCard}>
+					<WordCard item={words[position]} lang={from} showLang className="front" hint={translations.flipHint} hidden={flipped} />
+					<WordCard item={words[position]} lang={to} showLang className="back" hidden={!flipped} />
+				</button>
 			</div>
+			<WordNav position={position} count={words.length} onChange={changeWord} />
 		</div>
 	);
 };

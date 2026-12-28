@@ -1,12 +1,13 @@
 {
   "langs":["ru", "sk"],
   "title": {"ru": "Развлечения", "sk": "Zábava"},
+  "group": "words-a2",
   "words": [
     {"ru": {"word": "развлечение / досуг", "gender": "N"}, "sk": {"word": "zábava", "gender": "F"}},
     {"ru": {"word": "кинотеатр", "gender": "M"}, "sk": {"word": "kino", "gender": "N"}},
     {"ru": {"word": "фильм", "gender": "M"}, "sk": {"word": "film", "gender": "M"}},
     {"ru": {"word": "театр", "gender": "M"}, "sk": {"word": "divadlo", "gender": "N"}},
-    {"ru": {"word": "спектакль / представление", "gender": "N"}, "sk": {"word": "predstavenie", "gender": "N"}},
+    {"ru": {"word": "спектакль / представление", "gender": "M"}, "sk": {"word": "predstavenie", "gender": "N"}},
     {"ru": {"word": "музей", "gender": "M"}, "sk": {"word": "múzeum", "gender": "N"}},
     {"ru": {"word": "галерея", "gender": "F"}, "sk": {"word": "galéria", "gender": "F"}},
     {"ru": {"word": "выставка", "gender": "F"}, "sk": {"word": "výstava", "gender": "F"}},
@@ -23,8 +24,6 @@
     {"ru": {"word": "экран", "gender": "M"}, "sk": {"word": "obrazovka", "gender": "F"}},
     {"ru": {"word": "ряд", "gender": "M"}, "sk": {"word": "rad", "gender": "M"}},
     {"ru": {"word": "место (в зале)", "gender": "N"}, "sk": {"word": "sedadlo", "gender": "N"}},
-    {"ru": {"word": "актер", "gender": "M"}, "sk": {"word": "herec", "gender": "M"}},
-    {"ru": {"word": "певец", "gender": "M"}, "sk": {"word": "spevák", "gender": "M"}},
     {"ru": {"word": "музыка", "gender": "F"}, "sk": {"word": "hudba", "gender": "F"}},
     {"ru": {"word": "танец", "gender": "M"}, "sk": {"word": "tanec", "gender": "M"}},
     {"ru": {"word": "программа / репертуар", "gender": "F"}, "sk": {"word": "program", "gender": "M"}},
@@ -34,13 +33,6 @@
     {"ru": {"word": "бесплатно", "gender": null}, "sk": {"word": "zadarmo", "gender": null}},
     {"ru": {"word": "распроданный", "gender": null}, "sk": {"word": "vypredaný", "gender": null}},
     {"ru": {"word": "интересный", "gender": null}, "sk": {"word": "zaujímavý", "gender": null}},
-    {"ru": {"word": "скучный", "gender": null}, "sk": {"word": "nudný", "gender": null}},
-    {"ru": {"word": "Что сегодня идет в кино?", "gender": null}, "sk": {"word": "Čo dnes dávajú v kine?", "gender": null}},
-    {"ru": {"word": "Два билета на вечерний сеанс, пожалуйста", "gender": null}, "sk": {"word": "Dve vstupenky na večerné predstavenie, prosím", "gender": null}},
-    {"ru": {"word": "Этот фильм с субтитрами или с дубляжом?", "gender": null}, "sk": {"word": "Je tento film s titulkami alebo s dabingom?", "gender": null}},
-    {"ru": {"word": "Где можно купить билеты?", "gender": null}, "sk": {"word": "Kde sa dajú kúpiť lístky?", "gender": null}},
-    {"ru": {"word": "Все билеты уже распроданы", "gender": null}, "sk": {"word": "Všetky lístky sú už vypredané", "gender": null}},
-    {"ru": {"word": "Куда мы пойдем сегодня вечером?", "gender": null}, "sk": {"word": "Kam pôjdeme dnes večer?", "gender": null}},
-    {"ru": {"word": "Мне очень понравился этот спектакль", "gender": null}, "sk": {"word": "Veľmi sa mi páčilo toto predstavenie", "gender": null}}
+    {"ru": {"word": "скучный", "gender": null}, "sk": {"word": "nudný", "gender": null}}
   ]
 }

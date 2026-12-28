@@ -1,6 +1,7 @@
 {
   "langs":["ru", "sk"],
   "title": {"ru": "Вопросительные слова", "sk": "Otázkové slová"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "кто", "gender": null}, "sk": {"word": "kto", "gender": null}},
     {"ru": {"word": "что", "gender": null}, "sk": {"word": "čo", "gender": null}},

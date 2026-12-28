@@ -1,5 +1,5 @@
-// Checks the app in Edge or Chrome without a window: cards, the quiz, changing the pair, a saved state that does not
-// fit, fast clicks, a phone held sideways. Takes about 5 seconds.
+// Checks the app in Edge or Chrome without a window: cards, the quiz, topics and settings, a saved state that does
+// not fit, fast clicks, small and sideways screens. Takes about 10 seconds.
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
 // DIST=folder checks another build, to compare with. BROWSER=path sets the browser.
@@ -20,8 +20,10 @@ const browserPath = [
 	'/usr/bin/chromium'
 ].find(file => file && existsSync(file));
 const readSet = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).words;
+const readSetTitle = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).title.ru;
 const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
+const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
 
 let failed = 0;
@@ -103,12 +105,14 @@ const openApp = async (browser, url, saved) => {
 
 		return result.value;
 	};
-	const card = () => run(`document.querySelector('.smartfittext-text')?.innerText`);
-	const menu = () => run(`[...document.querySelectorAll('.menubar-trigger')].map(item => item.innerText.replace(/\\s+/g, ' '))`);
+	const card = () => run(`visibleSide()?.querySelector('.smartfittext-text').innerText`);
+	const gender = () => run(`visibleSide().querySelector('.gender')?.innerText ?? null`);
+	const topBar = () => run(`Object.fromEntries(['.topic-button-title', '.topic-button-group', '.direction-button', '.choice-item[aria-pressed=true]']
+		.map(name => [name, document.querySelector('.topbar ' + name).innerText.replace(/\\s+/g, ' ')]))`);
 	const click = async (selector, text = '') => {
 		const find = `[...document.querySelectorAll('${selector}')].find(item => item.innerText.includes(${JSON.stringify(text)}))`;
 
-		await waitFor(`${selector} ${text}`, () => run(`!!${find}`));
+		await waitFor(`${selector} ${text}`, () => run(`${find}?.getBoundingClientRect().width > 0`));
 		const point = await run(`(() => {
 			const item = ${find};
 			item.scrollIntoView({ block: 'nearest' });
@@ -121,36 +125,51 @@ const openApp = async (browser, url, saved) => {
 		}
 	};
 
+	const key = async (name) => {
+		for (const type of ['keyDown', 'keyUp']) {
+			await send('Input.dispatchKeyEvent', { type, key: name, code: name, windowsVirtualKeyCode: { Escape: 27 }[name] });
+		}
+	};
+
 	await send('Runtime.enable');
 	await send('Page.enable');
 	await send('Emulation.setFocusEmulationEnabled', { enabled: true });
 	await send('Page.addScriptToEvaluateOnNewDocument', {
 		source: `if (!sessionStorage.seeded) {
-			Object.entries(${JSON.stringify(saved)}).forEach(([key, value]) => localStorage.setItem(key, value));
+			Object.entries(${JSON.stringify({ 'app-ui-lang': 'ru', 'app-topic': 'animals.json', ...saved })}).forEach(([key, value]) => localStorage.setItem(key, value));
 			sessionStorage.seeded = 1;
-		}`
+		}
+		// The side of the card that is seen: the other one is in the page too.
+		window.visibleSide = () => {
+			const box = document.querySelector('.deck, .question')?.getBoundingClientRect();
+			return box && document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)?.closest('.wordcard');
+		};`
 	});
 	await send('Page.navigate', { url });
-	await waitFor('the menu', () => run(`document.querySelectorAll('.menubar-trigger').length > 0`));
+	await waitFor('a card', card);
 	await sleep(600);
 
 	return {
-		errors, run, card, menu, click,
+		errors, run, card, gender, topBar, click, key,
 		/** Turns the page into the screen of a phone. */
 		phone: async (width, height) => {
 			await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
 			await sleep(400);
 		},
-		/** What does not fit: elements beyond the edge of the screen and a word larger than the card. */
+		stopAnimation: () => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }),
+		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
+		 * read. The title of the topic is cut on purpose. */
 		misfits: () => run(`(() => {
-			const outside = [...document.querySelectorAll('.menubar-root, .flipcard, .card, .variant, .change-word-button')].filter((item) => {
+			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button')].filter((item) => {
 				const box = item.getBoundingClientRect();
 				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
 			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
-			const text = document.querySelector('.smartfittext-hidden-text');
-			if (text.offsetHeight > text.parentElement.clientHeight) {
-				outside.push('word "' + text.innerText + '"');
+			for (const text of document.querySelectorAll('.smartfittext-text')) {
+				const small = parseFloat(getComputedStyle(text).fontSize) < 15;
+				if (small || text.offsetHeight > text.parentElement.clientHeight || text.scrollWidth > text.parentElement.clientWidth) {
+					outside.push('word "' + text.innerText + '"' + (small ? ' is too small' : ''));
+				}
 			}
 			return outside;
 		})()`),
@@ -159,9 +178,10 @@ const openApp = async (browser, url, saved) => {
 			await send('Page.reload');
 			await sleep(1000);
 		},
-		choosePair: async (from, to) => {
-			await click('.menubar-trigger', from);
-			await click('.menubar-item', to);
+		choosePair: async (name) => {
+			await click('.settings-button');
+			await click('.settings .choice-item', name);
+			await click('.panel-close');
 			await sleep(800);
 		},
 		/** Every text the card shows during the given time. */
@@ -169,7 +189,8 @@ const openApp = async (browser, url, saved) => {
 			const seen = new Set();
 			const end = performance.now() + ${ms};
 			const look = () => {
-				seen.add(document.querySelector('.smartfittext-text').innerText);
+				const word = visibleSide()?.querySelector('.smartfittext-text').innerText;
+				word && seen.add(word);
 				performance.now() < end ? requestAnimationFrame(look) : resolve([...seen]);
 			};
 			look();
@@ -178,20 +199,23 @@ const openApp = async (browser, url, saved) => {
 };
 
 // The topic with the longest texts.
-const longWords = { 'app-topic': 'question_sentences.json' };
+const longWords = { 'app-topic': 'b1_descriptions.json' };
 
-/** Goes through the words on the screens of a common phone and of a small one, without the system bars. */
-const fitsOnPhone = async (app, pause) => {
+/** Goes through all the words of the topic on the screens of a common phone and of a small one, without the system bars. */
+const fitsOnPhone = async (app) => {
+	const { length } = readSet(`ru-sk/${longWords['app-topic']}`);
 	const wrong = [];
+
+	await app.stopAnimation(); // a card that is still moving in is beyond the edge
 
 	for (const [width, height] of [[411, 850], [360, 590], [860, 363], [640, 312]]) {
 		await app.phone(width, height);
-		for (let i = 0; i < 6; i++) {
+		for (let i = 0; i < length; i++) {
 			const misfits = await app.misfits();
 
 			misfits.length && wrong.push({ screen: `${width}x${height}`, misfits });
-			await app.next();
-			await sleep(pause);
+			await app.run(`document.querySelector('.change-word-button.next').click()`);
+			await sleep(30);
 		}
 	}
 
@@ -231,23 +255,26 @@ const checks = {
 		return [seen.length === 1 && seen[0] !== old, { old, seen }];
 	}],
 	'the chosen topic is kept after a restart': [{}, async (app) => {
-		await app.click('.menubar-trigger', 'Темы');
-		await app.click('.menubar-item', 'Транспорт');
+		await app.click('.topic-button');
+		await app.click('.panel .choice-item', 'Слова A2');
+		await app.click('.topic', 'Погода');
 		await app.reload();
 		const card = await app.card();
-		const menu = await app.menu();
+		const topBar = await app.topBar();
 
-		return [translate(readSet('ru-sk/transport.json'), 'ru', 'sk', card) && menu[0].includes('Транспорт'), { card, menu }];
+		const chosen = topBar['.topic-button-title'] === readSetTitle('ru-sk/weather.json') && topBar['.topic-button-group'] === 'Слова A2';
+
+		return [translate(readSet('ru-sk/weather.json'), 'ru', 'sk', card) && chosen, { card, topBar }];
 	}],
-	'a pair without the chosen topic opens its first one': [{ 'app-topic': 'kitchen_and_cooking.json' }, async (app) => {
-		await app.choosePair('ru-sk', 'ru-en');
+	'a pair without the chosen topic opens its first one': [{ 'app-topic': 'kitchen.json' }, async (app) => {
+		await app.choosePair('английский');
 		const card = await app.card();
-		const menu = await app.menu();
+		const topBar = await app.topBar();
 
-		return [translate(general, 'ru', 'en', card) && menu[0].includes('Общие 1'), { card, menu }];
+		return [translate(general, 'ru', 'en', card) && topBar['.topic-button-title'].includes('Общие 1'), { card, topBar }];
 	}],
 	'a language that is not in the new pair is replaced': [{ 'app-lang': 'sk' }, async (app) => {
-		await app.choosePair('ru-sk', 'ru-en');
+		await app.choosePair('английский');
 		const before = await app.card();
 
 		await app.reload();
@@ -258,17 +285,58 @@ const checks = {
 	'a saved state that does not fit is corrected': [{ 'app-lang': 'sk', 'app-lang-pair': 'ru-en', 'app-topic': '15' }, async (app) => {
 		const card = await app.card();
 
-		return [translate(general, 'ru', 'en', card), { card, menu: await app.menu() }];
+		return [translate(general, 'ru', 'en', card), { card, topBar: await app.topBar() }];
 	}],
-	'cards fit on a phone, upright and sideways': [longWords, async app => fitsOnPhone(app, 200)],
-	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, async app => fitsOnPhone(app, 200)],
+	'the direction turns the words around, not the interface': [{}, async (app) => {
+		await app.click('.direction-button');
+		await sleep(400);
+		const card = await app.card();
+		const topBar = await app.topBar();
+
+		await app.reload();
+		const after = await app.topBar();
+
+		const turned = item => item['.direction-button'].toLowerCase() === 'sk ru' && item['.topic-button-title'] === 'Животные';
+
+		return [translate(animals, 'sk', 'ru', card) && turned(topBar) && turned(after), { card, topBar, after }];
+	}],
+	'every topic is in a group, and Esc closes the list': [{}, async (app) => {
+		await app.click('.topic-button');
+		const groups = await waitFor('the groups', () => app.run(`[...document.querySelectorAll('.panel .choice-item')].map(item => item.innerText)`));
+		const shown = [];
+
+		for (const group of groups) {
+			await app.click('.panel .choice-item', group);
+			await sleep(60);
+			shown.push(...await app.run(`[...document.querySelectorAll('.topic')].map(item => item.innerText.trim())`));
+		}
+		await app.key('Escape');
+		await sleep(200);
+		const open = await app.run(`!!document.querySelector('.panel')`);
+		const missing = topics.map(topic => topic.title.ru).filter(title => !shown.includes(title));
+
+		return [!open && groups.length > 1 && !missing.length && shown.length === topics.length, { groups, open, missing }];
+	}],
+	'the settings are kept after a restart': [{}, async (app) => {
+		await app.click('.settings-button');
+		await app.click('.settings .choice-item', 'словацкий');
+		await app.run(`[...document.querySelectorAll('.settings .choice:not(.list) .choice-item')][1].click()`);
+		await waitFor('the Slovak interface', () => app.run(`document.querySelector('.panel h2').innerText === 'Nastavenia'`));
+		await app.click('.theme-nordic');
+		await app.reload();
+		const { next, theme } = await app.run(`({ next: document.querySelector('.change-word-button.next').innerText, theme: document.body.className })`);
+		const { '.topic-button-title': title } = await app.topBar();
+
+		return [next === 'Ďalej' && theme === 'theme-nordic' && title === 'Zvieratá', { next, theme, title }];
+	}],
+	'cards fit on a phone, upright and sideways': [longWords, fitsOnPhone],
+	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, fitsOnPhone],
 	'an English word has no gender, a Russian one has': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
-		const gender = () => app.run(`document.querySelector('.gender')?.innerText ?? null`);
-		const front = await gender();
+		const front = await app.gender();
 
 		await app.click('.flipcard');
 		await sleep(700);
-		const back = await gender();
+		const back = await app.gender();
 
 		return [front && back === null, { front, back }];
 	}],

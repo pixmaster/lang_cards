@@ -1,12 +1,12 @@
 {
   "langs":["ru", "sk"],
-  "title": {"ru": "Погода и природа", "sk": "Počasie a príroda"},
+  "title": {"ru": "Погода", "sk": "Počasie"},
+  "group": "words-a2",
   "words": [
-    {"ru": {"word": "природа", "gender": "F"}, "sk": {"word": "príroda", "gender": "F"}},
     {"ru": {"word": "погода", "gender": "F"}, "sk": {"word": "počasie", "gender": "N"}},
     {"ru": {"word": "солнце", "gender": "N"}, "sk": {"word": "slnko", "gender": "N"}},
     {"ru": {"word": "луна", "gender": "F"}, "sk": {"word": "mesiac", "gender": "M"}},
-    {"ru": {"word": "небо", "gender": "N"}, "sk": {"word": "nebo", "gender": "N"}},
+    {"ru": {"word": "небо", "gender": "N"}, "sk": {"word": "nebo / obloha", "gender": "N"}},
     {"ru": {"word": "звезда", "gender": "F"}, "sk": {"word": "hviezda", "gender": "F"}},
     {"ru": {"word": "облако", "gender": "N"}, "sk": {"word": "oblak", "gender": "M"}},
     {"ru": {"word": "дождь", "gender": "M"}, "sk": {"word": "dážď", "gender": "M"}},
@@ -15,22 +15,11 @@
     {"ru": {"word": "гроза", "gender": "F"}, "sk": {"word": "búrka", "gender": "F"}},
     {"ru": {"word": "молния", "gender": "F"}, "sk": {"word": "blesk", "gender": "M"}},
     {"ru": {"word": "туман", "gender": "M"}, "sk": {"word": "hmla", "gender": "F"}},
-    {"ru": {"word": "лед", "gender": "M"}, "sk": {"word": "ľad", "gender": "M"}},
+    {"ru": {"word": "лёд", "gender": "M"}, "sk": {"word": "ľad", "gender": "M"}},
     {"ru": {"word": "тепло", "gender": null}, "sk": {"word": "teplo", "gender": null}},
     {"ru": {"word": "холодно", "gender": null}, "sk": {"word": "chladno", "gender": null}},
     {"ru": {"word": "жара", "gender": "F"}, "sk": {"word": "horúčava", "gender": "F"}},
     {"ru": {"word": "мороз", "gender": "M"}, "sk": {"word": "mráz", "gender": "M"}},
-    {"ru": {"word": "земля", "gender": "F"}, "sk": {"word": "zem", "gender": "F"}},
-    {"ru": {"word": "гора", "gender": "F"}, "sk": {"word": "hora", "gender": "F"}},
-    {"ru": {"word": "лес", "gender": "M"}, "sk": {"word": "les", "gender": "M"}},
-    {"ru": {"word": "дерево", "gender": "N"}, "sk": {"word": "strom", "gender": "M"}},
-    {"ru": {"word": "трава", "gender": "F"}, "sk": {"word": "tráva", "gender": "F"}},
-    {"ru": {"word": "цветок", "gender": "M"}, "sk": {"word": "kvet", "gender": "M"}},
-    {"ru": {"word": "река", "gender": "F"}, "sk": {"word": "rieka", "gender": "F"}},
-    {"ru": {"word": "озеро", "gender": "N"}, "sk": {"word": "jazero", "gender": "N"}},
-    {"ru": {"word": "море", "gender": "N"}, "sk": {"word": "more", "gender": "N"}},
-    {"ru": {"word": "океан", "gender": "M"}, "sk": {"word": "oceán", "gender": "M"}},
-    {"ru": {"word": "пляж", "gender": "M"}, "sk": {"word": "pláž", "gender": "F"}},
-    {"ru": {"word": "остров", "gender": "M"}, "sk": {"word": "ostrov", "gender": "M"}}
+    {"ru": {"word": "радуга", "gender": "F"}, "sk": {"word": "dúha", "gender": "F"}}
   ]
 }

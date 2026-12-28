@@ -1,7 +1,8 @@
-// Checks the release APK in the emulator: start, "Back" with and without an open menu, a phone held sideways, the
+// Checks the release APK in the emulator: start, "Back" with and without an open list of topics, a phone held sideways, the
 // system bars. Takes about a minute and a half, a third of it to start the emulator.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
+// APK=file checks another build.
 // Starts its own emulator without a window and with -read-only: nothing is left in the AVD, and a connected phone is
 // not touched. Screenshots: dist-check/android-*.png; the color of the icons in the status bar is seen only there.
 /* eslint-disable no-console */
@@ -14,7 +15,7 @@ const root = path.join(import.meta.dirname, '../..');
 const read = file => readFileSync(path.join(root, file), 'utf8');
 const { name, version } = JSON.parse(read('package.json'));
 const { appId } = JSON.parse(read('capacitor.config.json'));
-const apk = path.join(root, `release/${name}_release_v${version}.apk`);
+const apk = process.env.APK ?? path.join(root, `release/${name}_release_v${version}.apk`);
 const out = path.join(root, 'dist-check');
 const sdk = process.env.ANDROID_HOME ?? read('android/local.properties').match(/^sdk\.dir=(.*)$/m)[1].trim().replace(/\\(.)/g, '$1');
 const PORT = 5584; // not the usual 5554, so as not to meet an emulator that is already open
@@ -84,31 +85,29 @@ try {
 	screenshot('upright');
 	check('the app starts', isOnTop());
 
-	tap(await find('Темы'));
-	await find('Квартира и жильё');
+	tap(await find('Прилагательные: основные'));
+	await find('Дом и квартира');
+	screenshot('topics');
 	await back();
-	check('"Back" closes an open menu and the app stays', isOnTop() && !isShown('Квартира и жильё'), { onTop: isOnTop() });
+	check('"Back" closes the list of topics and the app stays', isOnTop() && !isShown('Дом и квартира'), { onTop: isOnTop() });
 
 	await back();
-	check('"Back" without a menu leaves the app', !isOnTop());
+	check('"Back" without an open list leaves the app', !isOnTop());
 
 	start();
 	shell('settings', 'put', 'system', 'accelerometer_rotation', '0');
 	shell('settings', 'put', 'system', 'user_rotation', '1');
 	await sleep(3000);
-	for (const mode of ['Flipcards', 'Quiz']) {
-		if (mode === 'Quiz') {
-			tap(await find('Flipcards'));
-			tap(await find('Quiz'));
-			await sleep(1000);
-		}
+	for (const [mode, name] of [['cards', 'Карточки'], ['quiz', 'Варианты']]) {
+		tap(await find(name));
+		await sleep(1000);
 		const [width, height] = shell('wm', 'size').match(/\d+/g).map(Number).sort((a, b) => b - a);
 		const button = await find('Дальше');
 		// The system bar at the bottom is 24dp high.
 		const limit = height - 24 * Number(shell('wm', 'density').match(/\d+/)[0]) / 160;
 
-		screenshot(`sideways-${mode.toLowerCase()}`);
-		check(`${mode} fit on a phone held sideways`, button.bottom <= limit && button.right <= width, { button, width, limit });
+		screenshot(`sideways-${mode}`);
+		check(`the ${mode} fit on a phone held sideways`, button.bottom <= limit && button.right <= width, { button, width, limit });
 	}
 
 	const crashes = adb('logcat', '-d', '-b', 'crash').toString().split('\n').filter(line => line.includes(appId));
@@ -116,6 +115,12 @@ try {
 	check('no crashes', !crashes.length, crashes.slice(0, 3));
 } catch (error) {
 	check('the check itself', false, error.message);
+	try {
+		screenshot('error');
+		console.log(`     on the screen, see android-error.png: ${texts().map(item => item.text).join(' | ')}`);
+	} catch {
+		// the emulator did not start
+	}
 } finally {
 	try {
 		adb('emu', 'kill');

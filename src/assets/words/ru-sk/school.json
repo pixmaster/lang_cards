@@ -1,0 +1,26 @@
+{
+  "langs":["ru", "sk"],
+  "title": {"ru": "Учёба", "sk": "Štúdium"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "школа", "gender": "F"}, "sk": {"word": "škola", "gender": "F"}},
+    {"ru": {"word": "студент", "gender": "M"}, "sk": {"word": "študent", "gender": "M"}},
+    {"ru": {"word": "класс", "gender": "M"}, "sk": {"word": "trieda", "gender": "F"}},
+    {"ru": {"word": "урок", "gender": "M"}, "sk": {"word": "lekcia", "gender": "F"}},
+    {"ru": {"word": "домашнее задание", "gender": "N"}, "sk": {"word": "domáca úloha", "gender": "F"}},
+    {"ru": {"word": "экзамен", "gender": "M"}, "sk": {"word": "skúška", "gender": "F"}},
+    {"ru": {"word": "тест", "gender": "M"}, "sk": {"word": "test", "gender": "M"}},
+    {"ru": {"word": "оценка", "gender": "F"}, "sk": {"word": "známka", "gender": "F"}},
+    {"ru": {"word": "тетрадь", "gender": "F"}, "sk": {"word": "zošit", "gender": "M"}},
+    {"ru": {"word": "книга", "gender": "F"}, "sk": {"word": "kniha", "gender": "F"}},
+    {"ru": {"word": "ручка", "gender": "F"}, "sk": {"word": "pero", "gender": "N"}},
+    {"ru": {"word": "карандаш", "gender": "M"}, "sk": {"word": "ceruzka", "gender": "F"}},
+    {"ru": {"word": "доска", "gender": "F"}, "sk": {"word": "tabuľa", "gender": "F"}},
+    {"ru": {"word": "словарь", "gender": "M"}, "sk": {"word": "slovník", "gender": "M"}},
+    {"ru": {"word": "вопрос", "gender": "M"}, "sk": {"word": "otázka", "gender": "F"}},
+    {"ru": {"word": "ответ", "gender": "M"}, "sk": {"word": "odpoveď", "gender": "F"}},
+    {"ru": {"word": "ошибка", "gender": "F"}, "sk": {"word": "chyba", "gender": "F"}},
+    {"ru": {"word": "перемена", "gender": "F"}, "sk": {"word": "prestávka", "gender": "F"}},
+    {"ru": {"word": "университет", "gender": "M"}, "sk": {"word": "univerzita", "gender": "F"}}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "langs":["ru", "sk"],
+  "title": {"ru": "Вежливые выражения", "sk": "Zdvorilé výrazy"},
+  "group": "phrases",
+  "words": [
+    {"ru": {"word": "Здравствуйте! (официально)", "gender": null}, "sk": {"word": "Dobrý deň!", "gender": null}},
+    {"ru": {"word": "Привет!", "gender": null}, "sk": {"word": "Ahoj!", "gender": null}},
+    {"ru": {"word": "Доброе утро!", "gender": null}, "sk": {"word": "Dobré ráno!", "gender": null}},
+    {"ru": {"word": "Добрый вечер!", "gender": null}, "sk": {"word": "Dobrý večer!", "gender": null}},
+    {"ru": {"word": "До свидания!", "gender": null}, "sk": {"word": "Dovidenia!", "gender": null}},
+    {"ru": {"word": "Пока!", "gender": null}, "sk": {"word": "Čau!", "gender": null}},
+    {"ru": {"word": "Спокойной ночи!", "gender": null}, "sk": {"word": "Dobrú noc!", "gender": null}},
+    {"ru": {"word": "Спасибо!", "gender": null}, "sk": {"word": "Ďakujem!", "gender": null}},
+    {"ru": {"word": "Большое спасибо!", "gender": null}, "sk": {"word": "Veľmi pekne ďakujem!", "gender": null}},
+    {"ru": {"word": "Пожалуйста (в ответ на спасибо)", "gender": null}, "sk": {"word": "Prosím!", "gender": null}},
+    {"ru": {"word": "Не за что!", "gender": null}, "sk": {"word": "Nie je za čo!", "gender": null}},
+    {"ru": {"word": "Пожалуйста (как просьба, например: дай, пожалуйста)", "gender": null}, "sk": {"word": "Prosím si", "gender": null}},
+    {"ru": {"word": "Будьте добры", "gender": null}, "sk": {"word": "Buďte taký láskavý", "gender": null}},
+    {"ru": {"word": "Извините! (для привлечения внимания)", "gender": null}, "sk": {"word": "Prepáčte!", "gender": null}},
+    {"ru": {"word": "Прости! (другу)", "gender": null}, "sk": {"word": "Prepáč!", "gender": null}},
+    {"ru": {"word": "Мне очень жаль", "gender": null}, "sk": {"word": "To mi je ľúto", "gender": null}},
+    {"ru": {"word": "Ничего страшного (в ответ на извинение)", "gender": null}, "sk": {"word": "To nič", "gender": null}},
+    {"ru": {"word": "Всё в порядке", "gender": null}, "sk": {"word": "To je v poriadku", "gender": null}},
+    {"ru": {"word": "Приятного аппетита!", "gender": null}, "sk": {"word": "Dobrú chuť!", "gender": null}},
+    {"ru": {"word": "Будьте здоровы! (при чихании)", "gender": null}, "sk": {"word": "Na zdravie!", "gender": null}},
+    {"ru": {"word": "Удачи!", "gender": null}, "sk": {"word": "Veľa šťastia!", "gender": null}},
+    {"ru": {"word": "Хорошего дня!", "gender": null}, "sk": {"word": "Pekný deň!", "gender": null}},
+    {"ru": {"word": "Добро пожаловать!", "gender": null}, "sk": {"word": "Vitajte!", "gender": null}},
+    {"ru": {"word": "Рад вас видеть", "gender": null}, "sk": {"word": "Rád vás vidím", "gender": null}},
+    {"ru": {"word": "Взаимно", "gender": null}, "sk": {"word": "Podobne", "gender": null}}
+  ]
+}

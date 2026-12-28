@@ -8,6 +8,7 @@ import { serializeSet } from './sets.js';
 const set = {
 	langs: ['ru', 'sk'],
 	title: { ru: 'Животные', sk: 'Zvieratá' },
+	group: 'words-a1',
 	words: [{ ru: { word: 'собака', gender: 'F' }, sk: { word: 'pes', gender: 'M' } }]
 };
 
@@ -15,6 +16,7 @@ test('a word takes one line', () => {
 	assert.equal(serializeSet(set), `{
   "langs":["ru", "sk"],
   "title": {"ru": "Животные", "sk": "Zvieratá"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "собака", "gender": "F"}, "sk": {"word": "pes", "gender": "M"}}
   ]
@@ -34,8 +36,8 @@ test('quotes and other special characters are kept', () => {
 	assert.deepEqual(JSON.parse(serializeSet({ ...set, words })).words, words);
 });
 
-test('a new set without words and titles is valid', () => {
-	assert.deepEqual(JSON.parse(serializeSet({ langs: ['ru', 'sk'], words: [] })), { langs: ['ru', 'sk'], title: { ru: '', sk: '' }, words: [] });
+test('a new set without words, titles and a group is valid', () => {
+	assert.deepEqual(JSON.parse(serializeSet({ langs: ['ru', 'sk'], words: [] })), { langs: ['ru', 'sk'], title: { ru: '', sk: '' }, group: '', words: [] });
 });
 
 test('writing the present sets again does not change them', () => {

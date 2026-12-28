@@ -1,0 +1,29 @@
+{
+  "langs":["ru", "sk"],
+  "title": {"ru": "Время", "sk": "Čas"},
+  "group": "words-a1",
+  "words": [
+    {"ru": {"word": "день", "gender": "M"}, "sk": {"word": "deň", "gender": "M"}},
+    {"ru": {"word": "неделя", "gender": "F"}, "sk": {"word": "týždeň", "gender": "M"}},
+    {"ru": {"word": "месяц", "gender": "M"}, "sk": {"word": "mesiac", "gender": "M"}},
+    {"ru": {"word": "год", "gender": "M"}, "sk": {"word": "rok", "gender": "M"}},
+    {"ru": {"word": "час", "gender": "M"}, "sk": {"word": "hodina", "gender": "F"}},
+    {"ru": {"word": "минута", "gender": "F"}, "sk": {"word": "minúta", "gender": "F"}},
+    {"ru": {"word": "утро", "gender": "N"}, "sk": {"word": "ráno", "gender": "N"}},
+    {"ru": {"word": "вечер", "gender": "M"}, "sk": {"word": "večer", "gender": "M"}},
+    {"ru": {"word": "ночь", "gender": "F"}, "sk": {"word": "noc", "gender": "F"}},
+    {"ru": {"word": "сегодня", "gender": null}, "sk": {"word": "dnes", "gender": null}},
+    {"ru": {"word": "завтра", "gender": null}, "sk": {"word": "zajtra", "gender": null}},
+    {"ru": {"word": "вчера", "gender": null}, "sk": {"word": "včera", "gender": null}},
+    {"ru": {"word": "сейчас", "gender": null}, "sk": {"word": "teraz", "gender": null}},
+    {"ru": {"word": "всегда", "gender": null}, "sk": {"word": "vždy", "gender": null}},
+    {"ru": {"word": "иногда", "gender": null}, "sk": {"word": "niekedy", "gender": null}},
+    {"ru": {"word": "никогда", "gender": null}, "sk": {"word": "nikdy", "gender": null}},
+    {"ru": {"word": "часто", "gender": null}, "sk": {"word": "často", "gender": null}},
+    {"ru": {"word": "уже", "gender": null}, "sk": {"word": "už", "gender": null}},
+    {"ru": {"word": "ещё", "gender": null}, "sk": {"word": "ešte", "gender": null}},
+    {"ru": {"word": "сразу", "gender": null}, "sk": {"word": "hneď", "gender": null}},
+    {"ru": {"word": "раньше", "gender": null}, "sk": {"word": "predtým", "gender": null}},
+    {"ru": {"word": "позже", "gender": null}, "sk": {"word": "neskôr", "gender": null}}
+  ]
+}

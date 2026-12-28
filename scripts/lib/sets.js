@@ -3,7 +3,7 @@
 const toLine = fields => `{${fields.map(([key, value]) => `${JSON.stringify(key)}: ${value}`).join(', ')}}`;
 
 /** A set as text, a word per line: this way git shows which words have changed. */
-export const serializeSet = ({ langs, title, words }) => {
+export const serializeSet = ({ langs, title, group, words }) => {
 	const lines = words.map((item) => {
 		const translations = langs.map((lang) => {
 			const { word = '', gender } = item[lang] ?? {};
@@ -18,6 +18,7 @@ export const serializeSet = ({ langs, title, words }) => {
 		'{',
 		`  "langs":[${langs.map(lang => JSON.stringify(lang)).join(', ')}],`,
 		`  "title": ${toLine(langs.map(lang => [lang, JSON.stringify(title?.[lang] ?? '')]))},`,
+		`  "group": ${JSON.stringify(group ?? '')},`,
 		...(lines.length ? ['  "words": [', lines.join(',\n'), '  ]'] : ['  "words": []']),
 		'}',
 		''

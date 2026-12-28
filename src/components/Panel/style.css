@@ -1,0 +1,79 @@
+.panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  color: var(--primary-text);
+  background: var(--background);
+  border: 0;
+  animation: panel-in 0.2s ease-out;
+}
+
+.panel::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.panel-content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  height: 100%;
+  padding: calc(0.8rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px)) 0 calc(1rem + env(safe-area-inset-left, 0px));
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  outline: none;
+}
+
+.panel-close {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: 1.1rem;
+}
+
+/* The part that scrolls when the screen is low. */
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -0.3rem;
+  padding: 0.3rem 0.3rem calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* desktop: a window, not the whole screen */
+@media (pointer: fine) {
+  .panel {
+    height: auto;
+    max-height: min(44rem, 90vh);
+    border-radius: 1.4rem;
+  }
+
+  .panel[open] {
+    display: flex;
+  }
+
+  .panel-content {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

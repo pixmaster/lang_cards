@@ -1,21 +1,22 @@
 import { useMemo, useState } from 'preact/hooks';
 
-import { genders } from '@assets/settings.json';
-import { useTranslations } from '@/i18n.js';
 import { movePosition, pickVariants } from '@/learning.js';
 
-import SmartFitText from '@components/SmartFitText';
+import Icon from '@components/Icon';
+import WordCard from '@components/WordCard';
+import WordNav from '@components/WordNav';
 
 import './style.css';
+
+const LONG_VARIANT = 16; // longer variants do not fit side by side
 
 const TranslationQuiz = ({ words, from, to }) => {
 	const [position, setPosition] = useState(0);
 	const [selected, setSelected] = useState(null);
-	const translations = useTranslations();
 
 	const current = words[position];
 	const variants = useMemo(() => pickVariants(words, current, { from, to }), [current, from, to]);
-	const { word, gender } = current[from];
+	const long = variants.some(variant => variant[to].word.length > LONG_VARIANT);
 
 	const changeWord = (step) => {
 		setPosition(movePosition(position, step, words.length));
@@ -31,21 +32,19 @@ const TranslationQuiz = ({ words, from, to }) => {
 	};
 
 	return (
-		<div class="translationquiz-holder">
-			<SmartFitText className="card" text={word}>
-				{gender && <div class="gender">({genders[from]?.[gender]})</div>}
-			</SmartFitText>
-			<div class="variants">
+		<div class="learn quiz">
+			<div class="question">
+				<WordCard item={current} lang={from} />
+			</div>
+			<div class={`variants ${long ? 'long' : ''}`}>
 				{variants.map(variant => (
-					<button key={variant[to].word} onClick={() => setSelected(variant)} class={`variant ${calcButtonClass(variant)}`}>
+					<button type="button" key={variant[to].word} lang={to} onClick={() => setSelected(variant)} class={`variant ${calcButtonClass(variant)}`}>
 						{variant[to].word}
+						{variant === selected && <Icon name={variant === current ? 'check' : 'close'} />}
 					</button>
 				))}
 			</div>
-			<div class="button-holder">
-				<button onClick={() => changeWord(-1)} class="change-word-button">{translations.back}</button>
-				<button onClick={() => changeWord(1)} class="change-word-button">{translations.next}</button>
-			</div>
+			<WordNav position={position} count={words.length} onChange={changeWord} />
 		</div>
 	);
 };

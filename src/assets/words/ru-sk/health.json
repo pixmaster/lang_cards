@@ -1,13 +1,11 @@
 {
   "langs":["ru", "sk"],
   "title": {"ru": "Здоровье", "sk": "Zdravie"},
+  "group": "words-a2",
   "words": [
     {"ru": {"word": "здоровье", "gender": "N"}, "sk": {"word": "zdravie", "gender": "N"}},
     {"ru": {"word": "болезнь", "gender": "F"}, "sk": {"word": "choroba", "gender": "F"}},
-    {"ru": {"word": "больница", "gender": "F"}, "sk": {"word": "nemocnica", "gender": "F"}},
-    {"ru": {"word": "аптека", "gender": "F"}, "sk": {"word": "lekáreň", "gender": "F"}},
-    {"ru": {"word": "врач", "gender": "M"}, "sk": {"word": "lekár", "gender": "M"}},
-    {"ru": {"word": "медсестра", "gender": "F"}, "sk": {"word": "sestrička", "gender": "F"}},
+    {"ru": {"word": "медсестра", "gender": "F"}, "sk": {"word": "sestrička / zdravotná sestra", "gender": "F"}},
     {"ru": {"word": "пациент", "gender": "M"}, "sk": {"word": "pacient", "gender": "M"}},
     {"ru": {"word": "рецепт (медицинский)", "gender": "M"}, "sk": {"word": "recept", "gender": "M"}},
     {"ru": {"word": "осмотр", "gender": "M"}, "sk": {"word": "prehliadka", "gender": "F"}},
@@ -31,6 +29,20 @@
     {"ru": {"word": "синяк", "gender": "M"}, "sk": {"word": "modrina", "gender": "F"}},
     {"ru": {"word": "перелом", "gender": "M"}, "sk": {"word": "zlomenina", "gender": "F"}},
     {"ru": {"word": "давление", "gender": "N"}, "sk": {"word": "tlak", "gender": "M"}},
-    {"ru": {"word": "скорая помощь", "gender": "F"}, "sk": {"word": "záchranka", "gender": "F"}}
+    {"ru": {"word": "скорая помощь", "gender": "F"}, "sk": {"word": "záchranka", "gender": "F"}},
+    {"ru": {"word": "жар", "gender": "M"}, "sk": {"word": "horúčka", "gender": "F"}},
+    {"ru": {"word": "ангина", "gender": "F"}, "sk": {"word": "angína", "gender": "F"}},
+    {"ru": {"word": "травма", "gender": "F"}, "sk": {"word": "zranenie", "gender": "N"}},
+    {"ru": {"word": "операция", "gender": "F"}, "sk": {"word": "operácia", "gender": "F"}},
+    {"ru": {"word": "рентген", "gender": "M"}, "sk": {"word": "röntgen", "gender": "M"}},
+    {"ru": {"word": "кабинет врача", "gender": "M"}, "sk": {"word": "ordinácia", "gender": "F"}},
+    {"ru": {"word": "диагноз", "gender": "M"}, "sk": {"word": "diagnóza", "gender": "F"}},
+    {"ru": {"word": "обследование", "gender": "N"}, "sk": {"word": "vyšetrenie", "gender": "N"}},
+    {"ru": {"word": "болеть", "gender": null}, "sk": {"word": "bolieť", "gender": null}},
+    {"ru": {"word": "лечить", "gender": null}, "sk": {"word": "liečiť", "gender": null}},
+    {"ru": {"word": "чихать", "gender": null}, "sk": {"word": "kýchať", "gender": null}},
+    {"ru": {"word": "кашлять", "gender": null}, "sk": {"word": "kašlať", "gender": null}},
+    {"ru": {"word": "выздороветь", "gender": null}, "sk": {"word": "vyzdravieť", "gender": null}},
+    {"ru": {"word": "отдыхать", "gender": null}, "sk": {"word": "odpočívať", "gender": null}}
   ]
 }

@@ -1,0 +1,100 @@
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'topic topic settings'
+    'modes direction direction';
+  gap: 0.6rem;
+}
+
+.topic-button {
+  grid-area: topic;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-items: start;
+  column-gap: 0.4rem;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.2rem 0.5rem;
+  margin-left: -0.5rem;
+  background: none;
+  text-align: left;
+}
+
+.topic-button-group {
+  grid-column: 1 / -1;
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}
+
+.topic-button-title {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-button .icon {
+  color: var(--accent);
+}
+
+.modes {
+  grid-area: modes;
+}
+
+.direction-button {
+  grid-area: direction;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.direction-button .icon {
+  color: var(--accent);
+}
+
+.settings-button {
+  grid-area: settings;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  font-size: 1.1rem;
+}
+
+/* a phone held sideways: everything in one row */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: 'topic modes direction settings';
+    gap: 0.5rem;
+  }
+
+  .topic-button {
+    min-height: 2.4rem;
+  }
+
+  .topic-button-group {
+    display: none;
+  }
+
+  .topic-button-title {
+    font-size: 1rem;
+  }
+
+  .topbar .choice-item {
+    flex: 1 1 auto;
+    min-height: 2rem;
+  }
+
+  .settings-button {
+    width: 2.4rem;
+  }
+}

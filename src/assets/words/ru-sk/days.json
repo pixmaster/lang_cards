@@ -1,6 +1,7 @@
 {
   "langs":["ru", "sk"],
-  "title": {"ru": "Дни и месяцы", "sk": "Dni a mesiace"},
+  "title": {"ru": "Дни, месяцы, времена года", "sk": "Dni, mesiace, ročné obdobia"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "время года", "gender": "N"}, "sk": {"word": "ročné obdobie", "gender": "N"}},
     {"ru": {"word": "весна", "gender": "F"}, "sk": {"word": "jar", "gender": "F"}},

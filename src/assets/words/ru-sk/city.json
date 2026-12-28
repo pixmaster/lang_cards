@@ -1,0 +1,30 @@
+{
+  "langs":["ru", "sk"],
+  "title": {"ru": "Город", "sk": "Mesto"},
+  "group": "words-a1",
+  "words": [
+    {"ru": {"word": "город", "gender": "M"}, "sk": {"word": "mesto", "gender": "N"}},
+    {"ru": {"word": "улица", "gender": "F"}, "sk": {"word": "ulica", "gender": "F"}},
+    {"ru": {"word": "площадь", "gender": "F"}, "sk": {"word": "námestie", "gender": "N"}},
+    {"ru": {"word": "отель", "gender": "M"}, "sk": {"word": "hotel", "gender": "M"}},
+    {"ru": {"word": "магазин", "gender": "M"}, "sk": {"word": "obchod", "gender": "M"}},
+    {"ru": {"word": "аптека", "gender": "F"}, "sk": {"word": "lekáreň", "gender": "F"}},
+    {"ru": {"word": "больница", "gender": "F"}, "sk": {"word": "nemocnica", "gender": "F"}},
+    {"ru": {"word": "банк", "gender": "M"}, "sk": {"word": "banka", "gender": "F"}},
+    {"ru": {"word": "почта", "gender": "F"}, "sk": {"word": "pošta", "gender": "F"}},
+    {"ru": {"word": "ресторан", "gender": "M"}, "sk": {"word": "reštaurácia", "gender": "F"}},
+    {"ru": {"word": "кафе", "gender": "N"}, "sk": {"word": "kaviareň", "gender": "F"}},
+    {"ru": {"word": "парк", "gender": "M"}, "sk": {"word": "park", "gender": "M"}},
+    {"ru": {"word": "центр", "gender": "M"}, "sk": {"word": "centrum", "gender": "N"}},
+    {"ru": {"word": "мост", "gender": "M"}, "sk": {"word": "most", "gender": "M"}},
+    {"ru": {"word": "вход", "gender": "M"}, "sk": {"word": "vchod", "gender": "M"}},
+    {"ru": {"word": "выход", "gender": "M"}, "sk": {"word": "východ", "gender": "M"}},
+    {"ru": {"word": "карта", "gender": "F"}, "sk": {"word": "mapa", "gender": "F"}},
+    {"ru": {"word": "адрес", "gender": "M"}, "sk": {"word": "adresa", "gender": "F"}},
+    {"ru": {"word": "полиция", "gender": "F"}, "sk": {"word": "polícia", "gender": "F"}},
+    {"ru": {"word": "дорога / путь", "gender": "F"}, "sk": {"word": "cesta", "gender": "F"}},
+    {"ru": {"word": "здание / постройка", "gender": "N"}, "sk": {"word": "budova", "gender": "F"}},
+    {"ru": {"word": "угол (здания, улицы)", "gender": "M"}, "sk": {"word": "roh", "gender": "M"}},
+    {"ru": {"word": "церковь", "gender": "F"}, "sk": {"word": "kostol", "gender": "M"}}
+  ]
+}

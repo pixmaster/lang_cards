@@ -1,6 +1,7 @@
 {
   "langs":["ru", "sk"],
   "title": {"ru": "Животные", "sk": "Zvieratá"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "животное", "gender": "N"}, "sk": {"word": "zviera", "gender": "N"}},
     {"ru": {"word": "собака", "gender": "F"}, "sk": {"word": "pes", "gender": "M"}},
@@ -17,7 +18,7 @@
     {"ru": {"word": "лиса", "gender": "F"}, "sk": {"word": "líška", "gender": "F"}},
     {"ru": {"word": "заяц", "gender": "M"}, "sk": {"word": "zajac", "gender": "M"}},
     {"ru": {"word": "олень", "gender": "M"}, "sk": {"word": "jeleň", "gender": "M"}},
-    {"ru": {"word": "еж", "gender": "M"}, "sk": {"word": "jež", "gender": "M"}},
+    {"ru": {"word": "ёж", "gender": "M"}, "sk": {"word": "jež", "gender": "M"}},
     {"ru": {"word": "белка", "gender": "F"}, "sk": {"word": "veverica", "gender": "F"}},
     {"ru": {"word": "мышь", "gender": "F"}, "sk": {"word": "myš", "gender": "F"}},
     {"ru": {"word": "лев", "gender": "M"}, "sk": {"word": "lev", "gender": "M"}},
@@ -31,6 +32,14 @@
     {"ru": {"word": "насекомое", "gender": "N"}, "sk": {"word": "hmyz", "gender": "M"}},
     {"ru": {"word": "муха", "gender": "F"}, "sk": {"word": "mucha", "gender": "F"}},
     {"ru": {"word": "комар", "gender": "M"}, "sk": {"word": "komár", "gender": "M"}},
-    {"ru": {"word": "пчела", "gender": "F"}, "sk": {"word": "včela", "gender": "F"}}
+    {"ru": {"word": "пчела", "gender": "F"}, "sk": {"word": "včela", "gender": "F"}},
+    {"ru": {"word": "коза", "gender": "F"}, "sk": {"word": "koza", "gender": "F"}},
+    {"ru": {"word": "кролик", "gender": "M"}, "sk": {"word": "králik", "gender": "M"}},
+    {"ru": {"word": "гусь", "gender": "M"}, "sk": {"word": "hus", "gender": "F"}},
+    {"ru": {"word": "утка", "gender": "F"}, "sk": {"word": "kačica", "gender": "F"}},
+    {"ru": {"word": "бегемот", "gender": "M"}, "sk": {"word": "hroch", "gender": "M"}},
+    {"ru": {"word": "осёл", "gender": "M"}, "sk": {"word": "somár", "gender": "M"}},
+    {"ru": {"word": "бабочка", "gender": "F"}, "sk": {"word": "motýľ", "gender": "M"}},
+    {"ru": {"word": "паук", "gender": "M"}, "sk": {"word": "pavúk", "gender": "M"}}
   ]
 }

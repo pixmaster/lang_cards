@@ -1,6 +1,7 @@
 {
   "langs":["ru", "en"],
   "title": {"ru": "Общие 1", "en": "General 1"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "книга", "gender": "F"}, "en": {"word": "book", "gender": null}},
     {"ru": {"word": "ручка", "gender": "F"}, "en": {"word": "pen", "gender": null}},

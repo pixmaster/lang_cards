@@ -2,7 +2,7 @@
 
 Only what is open: remove a task when it is done. Decisions and their reasons are in [DECISIONS.md](DECISIONS.md).
 
-Tidying up is done. Next is rearranging the sets, new features come after it.
+Tidying up, the new interface and the new sets are done. New features come next.
 
 ## For Google Play
 
@@ -10,12 +10,20 @@ Requirements as of December 2026; check them again before publishing.
 
 - **A closed test,** if the developer account is personal and was created after November 13, 2023: [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465).
 
+## Questions for the author
+
+- **The license.** `package.json` says MIT, but the public repository has no `LICENSE` file, so nobody can see on what terms the code can be used. To decide:
+  - Is it MIT? It lets anybody publish a copy of the app, also for money.
+  - Do the words get the same license as the code? Texts often have their own, such as CC BY-SA.
+  - Then add `LICENSE`, and to the app a page with the licenses of the libraries it contains: MIT asks to keep their notices.
+
 ## Later
 
-- **Rearrange the sets,** old and new together, and remove what is not needed. The new ones were made in advance and are not in git: `animals2.json` and five archives with 41 sets in `src/assets/words/ru-sk/`. About 1000 of the 1490 entries in the archives are not in the app; the A1–A2 archive overlaps the most (399 of 743). To settle along the way:
-  - 55 pairs of words are repeated in several of the present sets.
-  - `vocabulary.csv` is another translation of the set `work`: 45 words, 16 of them differ, some only by a space. It has no JSON, so `csv2json` makes a set without a title from it.
-  - Topics have to be grouped by level: with 41 more sets, one list is too long.
+- **Check the translation of the new cards.** About 1000 of the 1896 cards came from sets that were made in advance; a Slovak speaker has to look through them, the phrases first. The tables for that are in `src/assets/words/ru-sk/csv/`. Doubtful:
+  - `ph_shop`: «Na odnos, prosím» (or «So sebou»?), «Ostatné nechajte» as «Сдачи не нужно».
+  - `hobbies`: «turistika» as «туризм» (or «походы»?).
+  - `b1_conditions`: «Radšej by si mi to povedal skôr» as «Лучше бы ты сказал мне раньше» (or «Radšej si mi to mal povedať skôr»?).
+  - `b1_descriptions`: «Počasie je také, že je od obeda akoby noc».
 - **New features,** proposed and not decided: progress ("know" and "don't know", difficult words come back more often), control from the keyboard on the desktop, pronunciation of Slovak words.
 
 ## Decided not to do

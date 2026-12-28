@@ -17,6 +17,7 @@ const normalizeDoc = (content, pair) => {
 			content.title && typeof content.title === 'object' ?
 				{ ...content.title } :
 				Object.fromEntries(langs.map(l => [l, ''])),
+		group: content.group ?? '',
 		words: Array.isArray(content.words) ? content.words : []
 	};
 };

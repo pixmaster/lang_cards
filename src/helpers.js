@@ -1,3 +1,5 @@
+import { groups } from '@assets/settings.json';
+
 const modules = import.meta.glob('./assets/words/*/*.json');
 const intlModules = import.meta.glob('./assets/intl_*.json');
 
@@ -8,13 +10,7 @@ export const getJSON = async ({ pairLang, file }) => {
 };
 
 export const getTranslations = async (lang) => {
-	const loader = intlModules[`./assets/intl_${lang}.json`];
-
-	if (!loader) {
-		return {};
-	}
-
-	const module = await loader();
+	const module = await intlModules[`./assets/intl_${lang}.json`]();
 
 	return module.default;
 };
@@ -25,3 +21,9 @@ export const resolveLang = (lang, pairLang) => {
 
 	return codes.includes(lang) ? lang : codes[0];
 };
+
+/** The group of a topic. A set without a known one is shown in the first group, not lost. */
+export const groupOf = topic => (groups.includes(topic.group) ? topic.group : groups[0]);
+
+/** The title in the language of the interface. A pair has titles only in its own two languages. */
+export const topicTitle = (topic, lang) => topic.title[lang] ?? Object.values(topic.title)[0];

@@ -1,0 +1,37 @@
+.choice {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background: var(--sunken);
+  border-radius: 0.9rem;
+}
+
+.choice-item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--secondary-text);
+  background: none;
+  border-radius: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.choice-item[aria-pressed='true'] {
+  color: var(--primary-text);
+  background: var(--raised);
+}
+
+/* options one under another */
+.choice.list {
+  flex-direction: column;
+}
+
+.choice.list .choice-item {
+  flex: none;
+  min-height: 2.6rem;
+  text-align: left;
+  padding-left: 0.9rem;
+}

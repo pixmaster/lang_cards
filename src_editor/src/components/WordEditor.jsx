@@ -1,6 +1,6 @@
 import { Fragment } from 'preact';
 
-import { genders } from '@assets/settings.json';
+import { genders, groups } from '@assets/settings.json';
 
 import { matchGenders } from '../../../scripts/lib/genders.js';
 import { copyTable, readClipboardRows } from '../clipboard.js';
@@ -9,7 +9,7 @@ import { copyTable, readClipboardRows } from '../clipboard.js';
 const GENDER_CODES = ['', ...Object.keys(genders.ru ?? { M: 1, F: 1, N: 1, P: 1 })];
 
 export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) => {
-	const { langs, title, words } = doc;
+	const { langs, title, group, words } = doc;
 
 	const notify = (msg, ok = true) => onStatus?.(msg, ok ? 'ok' : 'err');
 
@@ -157,6 +157,11 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 						/>
 					</Fragment>
 				))}
+				<label class="title-label" for="group">Group</label>
+				<select id="group" value={group} onChange={event => onChange({ ...doc, group: event.target.value })}>
+					<option value="">— choose —</option>
+					{groups.map(name => <option key={name} value={name}>{name}</option>)}
+				</select>
 			</div>
 
 			<table class="words">

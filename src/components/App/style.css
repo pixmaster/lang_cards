@@ -1,20 +1,39 @@
 .app-holder {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 6px);
-  margin: 3px;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 32rem;
+  height: 100%;
+  padding: 0.7rem 1rem 1rem;
 }
 
-/* mobile */
-@media (pointer: coarse) {
-  .app-holder {
-    width: 95vw;
+/* A mode takes the space under the top bar. */
+.learn {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 1rem;
+  min-height: 0;
+}
+
+/* desktop: not taller than a comfortable card */
+@media (pointer: fine) {
+  .learn {
+    flex: 0 1 34rem;
   }
 }
 
-/* desktop */
-@media (pointer: fine) {
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
   .app-holder {
-    width: 490px;
+    max-width: none;
+    gap: 0.6rem;
+    padding: 0.4rem 0.8rem 0.5rem;
+  }
+
+  .learn {
+    gap: 0.6rem;
   }
 }

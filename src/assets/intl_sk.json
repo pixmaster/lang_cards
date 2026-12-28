@@ -1,6 +1,31 @@
 {
   "topics": "Témy",
-  "colors": "Farby",
+  "settings": "Nastavenia",
+  "close": "Zavrieť",
   "back": "Späť",
-  "next": "Ďalej"
+  "next": "Ďalej",
+  "mode": "Režim",
+  "cards": "Kartičky",
+  "quiz": "Možnosti",
+  "direction": "Zmeniť smer prekladu",
+  "flipHint": "Ťuknite a uvidíte preklad",
+  "pair": "Čo sa učíme",
+  "uiLang": "Jazyk aplikácie",
+  "colors": "Farby",
+  "groups": {
+    "words-a1": "Slová A1",
+    "words-a2": "Slová A2",
+    "phrases": "Frázy",
+    "phrases-b1": "Frázy B1"
+  },
+  "langs": {
+    "ru": "ruština",
+    "sk": "slovenčina",
+    "en": "angličtina"
+  },
+  "themes": {
+    "slate": "Bridlica",
+    "charcoal": "Uhlie",
+    "nordic": "Sever"
+  }
 }

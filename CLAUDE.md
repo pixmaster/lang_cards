@@ -37,18 +37,19 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 
 ## Architecture
 
-- `src/components/App` owns the state: theme, language, pair, topic, mode. It loads the list of topics and the words, and shuffles the words. `Menu` changes the state and saves it to `localStorage` (`app-theme`, `app-lang`, `app-lang-pair`, `app-topic`, `app-learn-type`).
-- `FlipCards` and `TranslationQuiz` are the two learning modes. Both get `words`, already shuffled, and the languages `from` and `to`; a new mode gets the same and is added to the list in `App` and to `learnTypes`.
+- `src/components/App` owns the state: theme, pair, language of the questions, language of the interface, topic, mode. It loads the list of topics and the words, and shuffles the words. `useSaved` keeps the state in `localStorage` (`app-theme`, `app-lang-pair`, `app-lang`, `app-ui-lang`, `app-topic`, `app-learn-type`).
+- `TopBar` has what is changed all the time: topic, mode, direction. `TopicPicker` and `Settings` open over the cards in a `Panel`, which is a `<dialog>`.
+- `FlipCards` and `TranslationQuiz` are the two learning modes. Both get `words`, already shuffled, and the languages `from` and `to`, and are built of `WordCard` and `WordNav`. A new mode gets the same and is added to the list in `App`, to `learnTypes` and, with its name, to `intl_<lang>.json`.
 - `src/backButton.js`: the Android "Back". It needs the plugin `@capacitor/app`, so Android is built after `cap sync`, not `cap copy`: only `sync` adds plugins.
 - `src/learning.js`: the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
 - `SmartFitText` picks a font size with which the text fits the card.
-- `src/assets/settings.json`: languages, pairs, themes, modes and names of genders, for the languages that have them.
-- The UI is Preact. Radix is a React library and works through the `preact/compat` aliases of `@preact/preset-vite`.
+- `src/assets/settings.json`: languages, pairs, themes, modes, groups of topics and names of genders, for the languages that have them.
+- The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`.
 - `scripts/lib/`: what the scripts share with the word editor: the format of a set, the list of topics, genders for pasted words. Tests are next to it.
 - `src_editor/` is a separate local program: a Vite page and a Node server that writes the word files.
 
 ### Words
 
-- A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`.
+- A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`, `group` is one of `groups` in `settings.json`.
 - The app shows only the sets listed in `topics.json`. The editor regenerates that file on every save; after adding a file by hand, run `topics:generate`. A set without `title` is called by the name of its file.
 - To add a pair: a folder in `words/`, the pair in `pairLangs`, and for a new language also `langs`, `intl_<lang>.json` and, if it has genders, `genders`.

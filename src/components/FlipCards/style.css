@@ -1,94 +1,98 @@
-.flipcards-holder {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-  min-height: 0;
-}
-
-.flipcards-holder .flipcard {
+/* A stack: the edges of two more cards are seen under the top one. */
+.deck {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 2.5rem;
-  background-color: var(--surface);
-  color: var(--primary-text);
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px var(--overlay);
-  padding: 0.5rem;
-  box-sizing: border-box;
-  width: 100%;
-  flex: 0 1 15rem; /* lower when the screen is low */
-  min-height: 3rem;
-  overflow: hidden;
-  text-align: center;
-
-  transition: background 0.2s, color 0.2s;
+  flex: 1 1 0;
+  min-height: 5rem;
+  margin-bottom: 1rem;
+  perspective: 70rem;
 }
 
-.flipcards-holder .flipcard:active {
-  background: var(--surface-hover);
-  color: var(--color-hover);
-}
-
-.flipcards-holder .button-holder {
-  display: flex;
-  gap: 2rem;
-  margin: 0.8rem;
-}
-
-.flipcards-holder .change-word-button {
-  font-size: 1.2rem;
-  border-radius: 8px;
-  width: 7rem;
-}
-
-.flipcards-holder .gender {
+.deck::before,
+.deck::after {
+  content: '';
   position: absolute;
-  top: 10px;
+  left: 4%;
+  right: 4%;
+  bottom: -0.5rem;
+  height: 4rem;
+  background: var(--surface);
+  border-radius: 1.4rem;
+  opacity: 0.6;
+}
+
+.deck::after {
+  left: 8%;
+  right: 8%;
+  bottom: -1rem;
+  opacity: 0.3;
+}
+
+.flipcard {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border-radius: 1.4rem;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.1, 0.2, 1);
+  animation: card-in 0.22s ease-out;
+}
+
+/* A filter, which other buttons get under the mouse, would make the card flat, and it would not turn over. */
+.flipcard:hover,
+.flipcard:active {
+  filter: none;
+}
+
+.flipcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flipcard .wordcard {
+  position: absolute;
+  top: 0;
   left: 0;
-  font-size: 0.8rem;
-  margin-left: 0.8rem;
-  color: var(--accent2);
+  box-shadow: 0 0.5rem 1.2rem var(--overlay);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
-/* Two equal animations: a new name is what starts the animation again. */
-.flipcards-holder .front {
-  animation: card-flip2 0.5s ease-in-out;
+.flipcard .back {
+  background: var(--raised);
+  transform: rotateY(180deg);
 }
 
-.flipcards-holder .back {
-  animation: card-flip 0.5s ease-in-out;
+.flipcard.from-left {
+  animation-name: card-in-left;
 }
 
-@keyframes card-flip {
-  0% {
-    transform: scaleX(1);
-  }
-
-  50% {
-    transform: scaleX(0);
-    opacity: 0.5;
-  }
-
-  100% {
-    transform: scaleX(1);
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
   }
 }
 
-@keyframes card-flip2 {
-  0% {
-    transform: scaleX(1);
+@keyframes card-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
+  .deck {
+    margin-bottom: 0.4rem;
   }
 
-  50% {
-    transform: scaleX(0);
-    opacity: 0.5;
+  .deck::before {
+    bottom: -0.3rem;
   }
 
-  100% {
-    transform: scaleX(1);
+  .deck::after {
+    bottom: -0.6rem;
   }
 }

@@ -1,0 +1,47 @@
+import { langs, pairLangs, themes } from '@assets/settings.json';
+import { useTranslations } from '@/i18n.js';
+
+import Choice from '@components/Choice';
+import Panel from '@components/Panel';
+
+import './style.css';
+
+const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, onClose }) => {
+	const translations = useTranslations();
+	const pairName = pair => pair.split('-').map(code => translations.langs[code]).join(' – ');
+
+	return (
+		<Panel title={translations.settings} onClose={onClose}>
+			<div class="panel-body settings">
+				<h3>{translations.pair}</h3>
+				<Choice
+					className="list"
+					label={translations.pair}
+					options={pairLangs.map(pair => ({ value: pair, label: pairName(pair) }))}
+					value={pairLang}
+					onChange={setPairLang}
+				/>
+
+				<h3>{translations.uiLang}</h3>
+				<Choice
+					label={translations.uiLang}
+					options={langs.map(code => ({ value: code, label: translations.langs[code] }))}
+					value={uiLang}
+					onChange={setUiLang}
+				/>
+
+				<h3>{translations.colors}</h3>
+				<div class="themes" role="group" aria-label={translations.colors}>
+					{themes.map(name => (
+						<button type="button" key={name} class={`theme theme-${name}`} aria-pressed={name === theme} onClick={() => setTheme(name)}>
+							<span class="theme-card">Aa</span>
+							<span>{translations.themes[name]}</span>
+						</button>
+					))}
+				</div>
+			</div>
+		</Panel>
+	);
+};
+
+export default Settings;

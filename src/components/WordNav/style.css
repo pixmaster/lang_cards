@@ -1,0 +1,35 @@
+.wordnav {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr minmax(8.5rem, 45%);
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.wordnav .change-word-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 1.1rem;
+}
+
+.wordnav .next {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.wordnav-position {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
+  .wordnav .change-word-button {
+    min-height: 2.4rem;
+  }
+}

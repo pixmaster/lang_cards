@@ -37,6 +37,7 @@ paths.forEach((csvPath) => {
 	const data = {
 		langs: langCodes,
 		title: existing?.title ?? {},
+		group: existing?.group,
 		words
 	};
 

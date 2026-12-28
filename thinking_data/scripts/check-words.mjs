@@ -1,14 +1,15 @@
-// Checks the word files: format, empty words, genders, titles, and that topics.json lists every set. Takes a second.
+// Checks the word files: format, empty words, genders, titles, groups, repeated words, and that topics.json lists every
+// set. Takes a second.
 //   node thinking_data/scripts/check-words.mjs [folder with sets ...]
 // Without arguments it checks every pair in src/assets/words. A folder without topics.json is checked without it,
-// so new sets can be checked before they are added. A repeated word is only a note: it can be right.
+// so new sets can be checked before they are added.
 /* eslint-disable no-console */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = path.join(import.meta.dirname, '../..');
 const wordsRoot = path.join(root, 'src/assets/words');
-const { genders } = JSON.parse(readFileSync(path.join(root, 'src/assets/settings.json'), 'utf8'));
+const { genders, groups } = JSON.parse(readFileSync(path.join(root, 'src/assets/settings.json'), 'utf8'));
 const folders = process.argv.length > 2 ?
 	process.argv.slice(2) :
 	readdirSync(wordsRoot).map(pair => path.join(wordsRoot, pair));
@@ -22,6 +23,10 @@ const fail = (file, text) => {
 const checkSet = (file, set) => {
 	if (!Array.isArray(set.langs) || set.langs.length !== 2 || !Array.isArray(set.words) || !set.words.length) {
 		return fail(file, 'needs two languages in "langs" and a list of "words"');
+	}
+
+	if (!groups.includes(set.group)) {
+		fail(file, `unknown group "${set.group ?? ''}", settings.json has ${groups.join(', ')}`);
 	}
 
 	for (const lang of set.langs) {
@@ -41,17 +46,33 @@ const checkSet = (file, set) => {
 				fail(file, `"${word}" has an unknown gender ${gender}`);
 			}
 			if (seen.has(word.toLowerCase())) {
-				console.log(`note ${file}: "${word}" is repeated`);
+				fail(file, `"${word}" is twice in the set: put the synonyms on one card or add which one is meant`);
 			}
 			seen.add(word.toLowerCase());
 		});
 	}
 };
 
+/** A word with its translation has one card in the whole pair. Case and punctuation do not make another card. */
+const checkRepeats = (sets) => {
+	const seen = new Map();
+
+	for (const { file, langs, words } of sets) {
+		for (const item of words) {
+			const card = langs.map(lang => item[lang]?.word?.toLowerCase().replace(/[?!.…,]/g, '').trim()).join(' = ');
+
+			if (seen.has(card)) {
+				fail(file, `"${card}" is also in ${seen.get(card)}`);
+			}
+			seen.set(card, file);
+		}
+	}
+};
+
 for (const folder of folders) {
 	const files = readdirSync(folder).filter(name => name.endsWith('.json') && name !== 'topics.json');
 	const topicsFile = path.join(folder, 'topics.json');
-	let count = 0;
+	const sets = [];
 
 	for (const name of files) {
 		const file = `${path.basename(folder)}/${name}`;
@@ -60,11 +81,13 @@ for (const folder of folders) {
 			const set = JSON.parse(readFileSync(path.join(folder, name), 'utf8'));
 
 			checkSet(file, set);
-			count += set.words?.length ?? 0;
+			sets.push({ file, ...set });
 		} catch (error) {
 			fail(file, error.message);
 		}
 	}
+
+	checkRepeats(sets.filter(set => set.langs && set.words));
 
 	if (existsSync(topicsFile)) {
 		const listed = JSON.parse(readFileSync(topicsFile, 'utf8')).map(topic => topic.file);
@@ -72,7 +95,7 @@ for (const folder of folders) {
 		files.filter(name => !listed.includes(name)).forEach(name => fail(path.basename(folder), `${name} is not in topics.json`));
 		listed.filter(name => !files.includes(name)).forEach(name => fail(path.basename(folder), `topics.json lists ${name}, which does not exist`));
 	}
-	console.log(`     ${path.basename(folder)}: ${files.length} sets, ${count} words`);
+	console.log(`     ${path.basename(folder)}: ${files.length} sets, ${sets.reduce((sum, set) => sum + (set.words?.length ?? 0), 0)} words`);
 }
 
 console.log(failed ? `${failed} failed` : 'ok');

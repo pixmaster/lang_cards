@@ -1,6 +1,31 @@
 {
   "topics": "Topics",
-  "colors": "Colors",
+  "settings": "Settings",
+  "close": "Close",
   "back": "Back",
-  "next": "Next"
+  "next": "Next",
+  "mode": "Mode",
+  "cards": "Cards",
+  "quiz": "Quiz",
+  "direction": "Change the direction of translation",
+  "flipHint": "Tap to see the translation",
+  "pair": "What to learn",
+  "uiLang": "App language",
+  "colors": "Colors",
+  "groups": {
+    "words-a1": "Words A1",
+    "words-a2": "Words A2",
+    "phrases": "Phrases",
+    "phrases-b1": "Phrases B1"
+  },
+  "langs": {
+    "ru": "Russian",
+    "sk": "Slovak",
+    "en": "English"
+  },
+  "themes": {
+    "slate": "Slate",
+    "charcoal": "Charcoal",
+    "nordic": "Nordic"
+  }
 }

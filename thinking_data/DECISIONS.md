@@ -23,16 +23,30 @@ This file describes the present: when a decision changes, correct it here instea
 ## Words
 
 - **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word.
+- **Words and phrases are in separate sets.** In a mixed set the quiz gives the answer away: one sentence among three words.
+- **A word has one card in the whole pair.** Another meaning is another card: «izba» is «комната» in `home` and «номер» in `hotel`. `check-words.mjs` finds repeats.
+- **One text is not twice in a set.** Either synonyms share a card («sedačka / gauč»), or the translation says which one is meant («жить (в доме, в городе)» is «bývať»).
+- **Other forms of a word are left out:** «ponožka» next to «ponožky», «učiteľka» next to «učiteľ». Exceptions are words of their own, such as «priateľka».
+- **A set has 15 to 45 cards.**
+- **«ё» is written everywhere** in Russian words: a learner needs to see it.
+- **The sentences of level B1 are a group of their own,** last in the list. The author misses live phrases when learning, and they show grammar too.
+- **The levels are an estimate** by how common a word is, not taken from an official list.
 - **CSV is for a person who checks the translation:** they get a table, correct it and send it back, without the editor or JSON.
 - **A set has one format, a word per line,** whoever writes it: the editor and `csv2json` use the same `scripts/lib/sets.js`. This way git shows which words have changed.
 - **CSV has no genders.** `csv2json` and pasting in the editor take a gender from the existing set by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`. A corrected word keeps the gender, and both programs name it, because another word may have another gender.
+- **A set has a group,** one of `groups` in `settings.json`. A set without a known group is shown in the first one, so that it is not lost, and `check-words.mjs` reports it.
 - **English words have no gender,** because English has none. A language without an entry in `genders` of `settings.json` has no genders: the editor does not offer them and `check-words.mjs` does not accept them.
 
 ## Behavior
 
-- **"Back" on Android closes an open menu; otherwise it works as the system wants.** The app takes the button over only while a menu is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
-- **The app works upright and sideways.** On a low screen the card gets lower, and the variants of the quiz stand in one row.
-- **No `stretch` in the styles:** WebView knows it only since version 138, and an old phone may have an older one.
+- **On the main screen is only what is changed all the time:** topic, mode, direction. The pair, the language of the interface and the colors are in the settings. Until 2026-12-28 all of them were equal buttons in one row.
+- **Topics are in groups,** by level and by words or phrases, and one group is shown at a time: a list of all of them does not fit on a phone. The group is written in the set.
+- **The language of the interface is separate from the direction of translation:** the direction is changed often, and the whole app must not change its language with it. The first time it is the language of the device, if the pair has it, otherwise the first language of the pair.
+- **The second mode is called «Варианты», not «Тест»:** it is a way to memorize, not an exam.
+- **A gender has its color,** the same everywhere: it helps to remember the gender together with the word.
+- **"Back" on Android closes an open panel; otherwise it works as the system wants.** The app takes the button over only while a panel is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
+- **The app works upright and sideways.** Sideways, the quiz has the question on the left and the variants on the right. The sentences of level B1, up to 62 characters, have to fit too.
+- **No new CSS without a fallback:** an old phone may have an old WebView. For example, `stretch` is known only since version 138, and before `100dvh` stands `100vh`.
 - **Learning logic is apart from the components,** in `src/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.
 - **The quiz has exactly one right answer.** Words with the same question or the same answer are not offered together: «Сколько времени?» and «Который час?» are both «Koľko je hodín?».
 - **The topic is saved by the file name of its set,** so new sets do not move the choice. If the other pair has no such set, its first topic opens; back in the first pair, the choice is as it was.

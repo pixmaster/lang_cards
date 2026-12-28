@@ -1,10 +1,11 @@
 {
   "langs":["ru", "sk"],
   "title": {"ru": "Части тела", "sk": "Časti tela"},
+  "group": "words-a1",
   "words": [
     {"ru": {"word": "тело", "gender": "N"}, "sk": {"word": "telo", "gender": "N"}},
     {"ru": {"word": "голова", "gender": "F"}, "sk": {"word": "hlava", "gender": "F"}},
-    {"ru": {"word": "волосы", "gender": "P"}, "sk": {"word": "vlasy", "gender": "M"}},
+    {"ru": {"word": "волосы", "gender": "P"}, "sk": {"word": "vlasy", "gender": "P"}},
     {"ru": {"word": "лицо", "gender": "N"}, "sk": {"word": "tvár", "gender": "F"}},
     {"ru": {"word": "лоб", "gender": "M"}, "sk": {"word": "čelo", "gender": "N"}},
     {"ru": {"word": "глаз", "gender": "M"}, "sk": {"word": "oko", "gender": "N"}},
@@ -31,6 +32,11 @@
     {"ru": {"word": "кровь", "gender": "F"}, "sk": {"word": "krv", "gender": "F"}},
     {"ru": {"word": "кожа", "gender": "F"}, "sk": {"word": "koža", "gender": "F"}},
     {"ru": {"word": "кость", "gender": "F"}, "sk": {"word": "kosť", "gender": "F"}},
-    {"ru": {"word": "мозг", "gender": "M"}, "sk": {"word": "mozog", "gender": "M"}}
+    {"ru": {"word": "мозг", "gender": "M"}, "sk": {"word": "mozog", "gender": "M"}},
+    {"ru": {"word": "горло", "gender": "N"}, "sk": {"word": "hrdlo", "gender": "N"}},
+    {"ru": {"word": "пятка", "gender": "F"}, "sk": {"word": "päta", "gender": "F"}},
+    {"ru": {"word": "мышца", "gender": "F"}, "sk": {"word": "sval", "gender": "M"}},
+    {"ru": {"word": "щека", "gender": "F"}, "sk": {"word": "líce", "gender": "N"}},
+    {"ru": {"word": "подбородок", "gender": "M"}, "sk": {"word": "brada", "gender": "F"}}
   ]
 }

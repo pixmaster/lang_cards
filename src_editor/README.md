@@ -27,7 +27,7 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 - Add, edit, save and delete word files.
 - Per-word `word` + `gender` (`M` / `F` / `N` / `P`) editing for each language; gender only
   for languages listed in `genders` of `settings.json`.
-- Edit the `title` in each language.
+- Edit the `title` in each language and choose the `group`, under which the app lists the set.
 - Per-language copy/paste icons (next to each title) to move a word list to/from
   the clipboard in a spreadsheet-friendly format (Google Sheets, Excel):
   `↦` copy as row · `↧` copy as column · `↤` paste from row · `↥` paste from column. Pasted words keep their genders; for
@@ -50,6 +50,7 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 {
   "langs": ["ru", "sk"],
   "title": { "ru": "Животные", "sk": "Zvieratá" },
+  "group": "words-a1",
   "words": [
     { "ru": { "word": "собака", "gender": "F" }, "sk": { "word": "pes", "gender": "M" } }
   ]

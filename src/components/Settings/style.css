@@ -1,0 +1,44 @@
+.settings h3 {
+  margin: 1.4rem 0 0.5rem;
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.settings h3:first-child {
+  margin-top: 0;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* Each button has the colors of its own theme. */
+.theme {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  padding: 0.6rem;
+  color: var(--primary-text);
+  background: var(--background);
+  border: 2px solid var(--raised);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.theme[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.theme-card {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 3.2rem;
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
+}
