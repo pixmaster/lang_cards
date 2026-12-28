@@ -1,11 +1,11 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.10",
+  "version": "0.0.11",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
-    "name": "Ehor Shumov",
+    "name": "Egor Shumov",
     "email": "pixmaster.vin@gmail.com"
   },
   "repository": {
