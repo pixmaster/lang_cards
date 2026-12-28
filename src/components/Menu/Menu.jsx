@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import * as Menubar from '@radix-ui/react-menubar';
 
 import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
+import { resolveLang } from '@/helpers.js';
 import { useTranslations } from '@/i18n.js';
 
 import './style.css';
@@ -24,7 +25,7 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 		return menuLangs;
 	}, [pairLangIndex]);
 
-	const [langIndex, setLangIndex] = useState(menuLangs.indexOf(currentLang));
+	const langIndex = menuLangs.indexOf(currentLang);
 
 	const transaltions = useTranslations();
 
@@ -45,15 +46,24 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 
 	const langHandler = (index) => {
 		setLang(menuLangs[index]);
-		setLangIndex(index);
 
 		localStorage.setItem('app-lang', menuLangs[index]);
 	};
 
 	const pairLangHandler = (index) => {
+		if (index === pairLangIndex) {
+			return;
+		}
+
+		const lang = resolveLang(currentLang, pairLangs[index]);
+
 		setPairLang(pairLangs[index]);
 		setPairLangIndex(index);
 		localStorage.setItem('app-lang-pair', pairLangs[index]);
+
+		setLang(lang);
+		localStorage.setItem('app-lang', lang);
+		changeTopic(0);
 	};
 
 	const learnTypeHandler = (index) => {

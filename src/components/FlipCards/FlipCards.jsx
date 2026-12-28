@@ -19,10 +19,12 @@ const FlipCards = ({ langs, words, wordIndexes, lang }) => {
 	}, [words, lang]);
 
 	useEffect(() => {
-		setTimeout(() => {
+		const timer = setTimeout(() => {
 			setWordItem(words[wordIndexes[wordIndex]][langs[langIndex]]);
 		}, 400);
-	}, [langIndex]);
+
+		return () => clearTimeout(timer);
+	}, [langIndex, wordIndex]);
 
 	useEffect(() => {
 		setWordItem(words[wordIndexes[wordIndex]][langs[langIndex]]);

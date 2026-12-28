@@ -36,12 +36,20 @@ paths.forEach((csvPath) => {
 	const existing = existsSync(jsonPath) ? JSON.parse(readFileSync(jsonPath, 'utf8')) : null;
 	const langCodes = existing?.langs ?? langs[0].split('-');
 
+	// Genders are not stored in CSV, so take them from the existing JSON by word, not by position.
+	const findGender = (lang, word, rowWords) => {
+		const matches = (existing?.words ?? []).filter(item => item[lang]?.word === word);
+		const exact = matches.find(item => langCodes.every((code, index) => item[code]?.word === rowWords[index]));
+
+		return (exact ?? matches[0])?.[lang]?.gender ?? null;
+	};
+
 	const words = rows[0].map((_, wordIndex) =>
 		langCodes.reduce((wordItem, lang, langIndex) => {
-			wordItem[lang] = {
-				word: rows[langIndex][wordIndex].trim(),
-				gender: existing?.words?.[wordIndex]?.[lang]?.gender ?? null
-			};
+			const rowWords = langCodes.map((_, index) => rows[index][wordIndex].trim());
+			const word = rowWords[langIndex];
+
+			wordItem[lang] = { word, gender: findGender(lang, word, rowWords) };
 
 			return wordItem;
 		}, {})

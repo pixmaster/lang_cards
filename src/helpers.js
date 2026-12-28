@@ -19,6 +19,13 @@ export const getTranslations = async (lang) => {
 	return module.default;
 };
 
+// Falls back to the first language of the pair when the chosen one is not part of it.
+export const resolveLang = (lang, pairLang) => {
+	const codes = pairLang.split('-');
+
+	return codes.includes(lang) ? lang : codes[0];
+};
+
 export const shuffle = (array) => {
 	const shuffled = [...array];
 
