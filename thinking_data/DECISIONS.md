@@ -1,0 +1,22 @@
+# Decisions
+
+What has been decided and why. How the code works is in [CLAUDE.md](../CLAUDE.md), open questions are in [TASKS.md](TASKS.md).
+
+This file describes the present: when a decision changes, correct it here instead of adding a new entry below. The history is in git.
+
+## Platforms and releases
+
+- **One codebase for the web, desktop and Android.**
+- **Every commit raises the patch version**, the same for all platforms.
+- **The Android key is in the project folder and in `.gitignore`**, not outside the project: the author sees no point in moving it. Keep a copy elsewhere: `git clean -fdx` deletes ignored files too, and without the key users have to uninstall the app to get an update.
+- **The key was replaced on 2026-12-28**, because the old one was in the public repository. Do not sign anything with the old one. An app signed with it has to be uninstalled once before the new version can be installed.
+- **An empty `release.key.password` means the same password as `release.store.password`**, as in the author's project `voice_dictation`: a PKCS12 file has one password for both. The passwords are only in `android/local.properties`, which is not in git.
+
+## Words
+
+- **CSV holds only the words, without genders.** `csv2json` takes a gender from the existing JSON by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`.
+
+## Behavior
+
+- **Changing the pair opens its first topic.** The topic is saved by its number, which means nothing in another pair.
+- **If the chosen language is not in the new pair, the first language of the pair is used.** A saved state that does not fit is corrected at startup: it used to leave an empty card even after a restart.

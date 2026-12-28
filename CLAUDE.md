@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Flashcards for learning words: the web version, a desktop program (Electron) and an Android app (Capacitor) from one codebase. Setup and requirements are in [README.md](README.md), the word editor is described in [src_editor/README.md](src_editor/README.md).
+
+`thinking_data/` holds what the code does not show. Read it before changing behavior, and keep it up to date without being reminded: correct entries in place, do not add history.
+
+- [thinking_data/DECISIONS.md](thinking_data/DECISIONS.md): decisions with their reasons.
+- [thinking_data/TASKS.md](thinking_data/TASKS.md): open tasks, questions for the author, proposals, and what was decided against.
+- `thinking_data/scripts/`: checks and other working scripts. The purpose and the command are at the top of each one.
+
+Write documentation and comments in English. What the user sees is translated: `src/assets/intl_<lang>.json`.
+
+## Commands
+
+```bash
+npm start                  # the app on http://localhost:3005
+npm run build              # into dist/, which Electron and Android copy
+npm run editor             # the word editor on http://localhost:4317
+npm run topics:generate    # topics.json of ru-sk; for another pair, add: -- src/assets/words/ru-en
+npm run json2csv           # words of ru-sk to csv/, for editing in a spreadsheet
+npm run csv2json           # and back
+npm run electron:build     # portable exe
+npm run android:build      # signed APK; needs the key and android/local.properties, see DECISIONS.md
+npx eslint src scripts src_editor thinking_data
+node thinking_data/scripts/check-words.mjs    # after changing words
+node thinking_data/scripts/check-app.mjs      # after changing the app
+```
+
+- The version is in `package.json`. `.husky/pre-commit` raises the patch number on every commit and runs `npx cap sync android`. Gradle and electron-builder read `package.json` themselves, so do not raise the version by hand, except for minor and major.
+- ESLint also formats the code: tabs in JS, two spaces in JSON.
+
+## Architecture
+
+- `src/components/App` owns the state: theme, language, pair, topic, mode. It loads the list of topics and the words, and shuffles them. `Menu` changes the state and saves it to `localStorage` (`app-theme`, `app-lang`, `app-lang-pair`, `app-topic`, `app-learn-type`).
+- `FlipCards` and `TranslationQuiz` are the two learning modes. Both get `words` and `wordIndexes`, the shuffled order; a position in `wordIndexes` is not an index in `words`.
+- `SmartFitText` picks a font size with which the text fits the card.
+- `src/assets/settings.json`: languages, pairs, themes, modes and names of genders.
+- The UI is Preact. Radix is a React library and works through the `preact/compat` aliases of `@preact/preset-vite`.
+- `src_editor/` is a separate local program: a Vite page and a Node server that writes the word files.
+
+### Words
+
+- A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`.
+- The app shows only the sets listed in `topics.json`. The editor regenerates that file on every save; after adding a file by hand, run `topics:generate`. A set without `title` gets no name in the menu.
+- To add a pair: a folder in `words/`, the pair in `pairLangs`, and for a new language also `langs`, `genders` and `intl_<lang>.json`.

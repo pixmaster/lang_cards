@@ -33,7 +33,7 @@ android {
     signingConfigs {
         release {
             storePassword localProperties.getProperty('release.store.password')
-            keyPassword localProperties.getProperty('release.key.password')
+            keyPassword localProperties.getProperty('release.key.password') ?: localProperties.getProperty('release.store.password')
             keyAlias "preact-lang_cards"
             storeFile file("langcard-android-release-key.p12")
         }
