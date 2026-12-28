@@ -2,56 +2,46 @@ import { useEffect, useState } from 'preact/hooks';
 
 import { genders } from '@assets/settings.json';
 import { useTranslations } from '@/i18n.js';
+import { movePosition } from '@/learning.js';
 
 import SmartFitText from '@components/SmartFitText';
 
 import './style.css';
 
-const FlipCards = ({ langs, words, wordIndexes, lang }) => {
-	const [wordIndex, setWordIndex] = useState(0);
-	const [langIndex, setLangIndex] = useState(langs.indexOf(lang));
-	const [wordItem, setWordItem] = useState({});
+const FLIP_DELAY = 400;
+
+const FlipCards = ({ words, from, to }) => {
+	const [card, setCard] = useState({ position: 0, flipped: false });
+	const [shown, setShown] = useState(card); // while the card turns over, it still shows the old side
+	const translations = useTranslations();
 
 	useEffect(() => {
-		setWordIndex(0);
-		setLangIndex(langs.indexOf(lang));
-		setWordItem(words[wordIndexes[0]][langs[langs.indexOf(lang)]]);
-	}, [words, lang]);
-
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			setWordItem(words[wordIndexes[wordIndex]][langs[langIndex]]);
-		}, 400);
+		const timer = setTimeout(() => setShown(card), FLIP_DELAY);
 
 		return () => clearTimeout(timer);
-	}, [langIndex, wordIndex]);
+	}, [card]);
 
-	useEffect(() => {
-		setWordItem(words[wordIndexes[wordIndex]][langs[langIndex]]);
-	}, [wordIndex]);
+	const flipCard = () => setCard({ ...card, flipped: !card.flipped });
 
-	const transaltions = useTranslations();
+	const changeWord = (step) => {
+		const next = { position: movePosition(card.position, step, words.length), flipped: false };
 
-	const flipCard = () => {
-		setLangIndex(currentIndex => (currentIndex === 0 ? 1 : 0));
+		setCard(next);
+		setShown(next);
 	};
 
-	const changeWord = (e) => {
-		const newIndex = parseInt(e.target.dataset.index, 10);
-
-		setLangIndex(langs.indexOf(lang));
-		setWordIndex((newIndex + words.length) % words.length);
-	};
+	const lang = shown.flipped ? to : from;
+	const { word, gender } = words[shown.position][lang];
 
 	return (
 		<div class="flipcards-holder">
-			<SmartFitText onClick={flipCard} className={`flipcard lang${ langIndex + 1}`} text={wordItem.word}>
-				{wordItem.gender && <div class="gender">({genders[langs[langIndex]][wordItem.gender]})</div>}
+			<SmartFitText onClick={flipCard} className={`flipcard ${card.flipped ? 'back' : 'front'}`} text={word}>
+				{gender && <div class="gender">({genders[lang]?.[gender]})</div>}
 			</SmartFitText>
 
 			<div class="button-holder">
-				<button onClick={changeWord} data-index={wordIndex-1} class="change-word-button">{transaltions.back}</button>
-				<button onClick={changeWord} data-index={wordIndex+1} class="change-word-button">{transaltions.next}</button>
+				<button onClick={() => changeWord(-1)} class="change-word-button">{translations.back}</button>
+				<button onClick={() => changeWord(1)} class="change-word-button">{translations.next}</button>
 			</div>
 		</div>
 	);

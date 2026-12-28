@@ -28,7 +28,7 @@
     {"ru": {"word": "трава", "gender": "F"}, "sk": {"word": "tráva", "gender": "F"}},
     {"ru": {"word": "цветок", "gender": "M"}, "sk": {"word": "kvet", "gender": "M"}},
     {"ru": {"word": "река", "gender": "F"}, "sk": {"word": "rieka", "gender": "F"}},
-    {"ru": {"word": "озеро", "gender": "N"}, "sk": {"word": "jazyko", "gender": "N"}},
+    {"ru": {"word": "озеро", "gender": "N"}, "sk": {"word": "jazero", "gender": "N"}},
     {"ru": {"word": "море", "gender": "N"}, "sk": {"word": "more", "gender": "N"}},
     {"ru": {"word": "океан", "gender": "M"}, "sk": {"word": "oceán", "gender": "M"}},
     {"ru": {"word": "пляж", "gender": "M"}, "sk": {"word": "pláž", "gender": "F"}},

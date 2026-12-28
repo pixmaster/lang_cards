@@ -1,8 +1,10 @@
+import { Fragment } from 'preact';
+
 import { genders } from '@assets/settings.json';
 
 import { copyTable, readClipboardRows } from '../clipboard.js';
 
-// Gender codes shared by every language in settings.json (M / F / N / P).
+// Gender codes shared by every language that has genders in settings.json (M / F / N / P).
 const GENDER_CODES = ['', ...Object.keys(genders.ru ?? { M: 1, F: 1, N: 1, P: 1 })];
 
 export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) => {
@@ -116,7 +118,7 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 					onInput={event => setType(event.target.value)}
 				/>
 				{langs.map(lang => (
-					<>
+					<Fragment key={lang}>
 						<label class="title-label">
 							<span>Title ({lang})</span>
 							<span class="title-tools">
@@ -154,7 +156,7 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 							value={title[lang] || ''}
 							onInput={event => setTitle(lang, event.target.value)}
 						/>
-					</>
+					</Fragment>
 				))}
 			</div>
 
@@ -163,7 +165,7 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 					<tr>
 						<th class="row-index">#</th>
 						{langs.map(lang => (
-							<th key={lang}>{lang.toUpperCase()} · word / gender</th>
+							<th key={lang}>{lang.toUpperCase()} · {genders[lang] ? 'word / gender' : 'word'}</th>
 						))}
 						<th />
 					</tr>
@@ -185,19 +187,21 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 													setWord(index, lang, 'word', event.target.value)
 												}
 											/>
-											<select
-												class="gender"
-												value={item.gender || ''}
-												onChange={event =>
-													setWord(index, lang, 'gender', event.target.value)
-												}
-											>
-												{GENDER_CODES.map(code => (
-													<option key={code} value={code}>
-														{code || '—'}
-													</option>
-												))}
-											</select>
+											{genders[lang] && (
+												<select
+													class="gender"
+													value={item.gender || ''}
+													onChange={event =>
+														setWord(index, lang, 'gender', event.target.value)
+													}
+												>
+													{GENDER_CODES.map(code => (
+														<option key={code} value={code}>
+															{code || '—'}
+														</option>
+													))}
+												</select>
+											)}
 										</div>
 									</td>
 								);

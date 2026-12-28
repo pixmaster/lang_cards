@@ -1,73 +1,50 @@
-import { useEffect, useState } from 'preact/hooks';
-
-import { generateVariants } from '@/helpers';
-import { useTranslations } from '@/i18n.js';
+import { useMemo, useState } from 'preact/hooks';
 
 import { genders } from '@assets/settings.json';
+import { useTranslations } from '@/i18n.js';
+import { movePosition, pickVariants } from '@/learning.js';
 
 import SmartFitText from '@components/SmartFitText';
 
 import './style.css';
 
-const TranslationQuiz = ({ langs, words, wordIndexes, lang }) => {
-	const [wordIndex, setWordIndex] = useState(0);
-	const [wordItem, setWordItem] = useState({});
-	const [variantIndexes, setVariantIndexes] = useState([]);
-	const [selectedIndex, setSelectedIndex] = useState(null);
+const TranslationQuiz = ({ words, from, to }) => {
+	const [position, setPosition] = useState(0);
+	const [selected, setSelected] = useState(null);
 	const translations = useTranslations();
 
-	useEffect(() => {
-		setWordIndex(0);
-		updateWordItem(0);
-	}, [words, lang]);
+	const current = words[position];
+	const variants = useMemo(() => pickVariants(words, current, { from, to }), [current, from, to]);
+	const { word, gender } = current[from];
 
-	const updateWordItem = (wordIndex) => {
-		setVariantIndexes(generateVariants(4, wordIndexes.length, wordIndex));
-		setWordItem(words[wordIndexes[wordIndex]][lang]);
-		setWordIndex(wordIndex);
-		setSelectedIndex(null);
+	const changeWord = (step) => {
+		setPosition(movePosition(position, step, words.length));
+		setSelected(null);
 	};
 
-	const changeWord = (e) => {
-		const newIndex = parseInt(e.target.dataset.index, 10);
-
-		updateWordItem((newIndex + words.length) % words.length);
-	};
-
-	const selectWord = (e) => {
-		setSelectedIndex(parseInt(e.target.dataset.index, 10));
-	};
-
-	const calcButtonClass = (variantIndex) => {
-		if (selectedIndex === null || selectedIndex !== variantIndex) {
+	const calcButtonClass = (variant) => {
+		if (variant !== selected) {
 			return '';
 		}
-		if (variantIndex === wordIndex) {
-			return 'correct';
-		}
 
-		return 'incorrect';
+		return variant === current ? 'correct' : 'incorrect';
 	};
 
 	return (
 		<div class="translationquiz-holder">
-			<SmartFitText className="card" text={wordItem.word}>
-				{wordItem.gender && <div class="gender">({genders[lang][wordItem.gender]})</div>}
+			<SmartFitText className="card" text={word}>
+				{gender && <div class="gender">({genders[from]?.[gender]})</div>}
 			</SmartFitText>
 			<div class="variants">
-				{variantIndexes.map(variantIndex => (
-					<button
-						key={variantIndex}
-						onClick={selectWord}
-						data-index={variantIndex}
-						class={`variant ${calcButtonClass(variantIndex)}`}>
-						{words[wordIndexes[variantIndex]][langs[1 - langs.indexOf(lang)]].word}
+				{variants.map(variant => (
+					<button key={variant[to].word} onClick={() => setSelected(variant)} class={`variant ${calcButtonClass(variant)}`}>
+						{variant[to].word}
 					</button>
 				))}
 			</div>
 			<div class="button-holder">
-				<button onClick={changeWord} data-index={wordIndex-1} class="change-word-button">{translations.back}</button>
-				<button onClick={changeWord} data-index={wordIndex+1} class="change-word-button">{translations.next}</button>
+				<button onClick={() => changeWord(-1)} class="change-word-button">{translations.back}</button>
+				<button onClick={() => changeWord(1)} class="change-word-button">{translations.next}</button>
 			</div>
 		</div>
 	);

@@ -7,7 +7,7 @@
     {"ru": {"word": "карта", "gender": "F"}, "sk": {"word": "mapa", "gender": "F"}},
     {"ru": {"word": "природа", "gender": "F"}, "sk": {"word": "príroda", "gender": "F"}},
     {"ru": {"word": "ландшафт / пейзаж", "gender": "M"}, "sk": {"word": "krajina", "gender": "F"}},
-    {"ru": {"word": "гора", "gender": "F"}, "sk": {"word": "gora", "gender": "F"}},
+    {"ru": {"word": "гора", "gender": "F"}, "sk": {"word": "hora", "gender": "F"}},
     {"ru": {"word": "горы (горный хребет)", "gender": "P"}, "sk": {"word": "pohorie", "gender": "N"}},
     {"ru": {"word": "холм", "gender": "M"}, "sk": {"word": "kopec", "gender": "M"}},
     {"ru": {"word": "скала", "gender": "F"}, "sk": {"word": "skala", "gender": "F"}},

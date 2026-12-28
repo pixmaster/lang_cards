@@ -25,7 +25,8 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 - List language-pair folders and create new ones (e.g. `ru-de`).
 - Browse the `*.json` files in a pair (excluding `topics.json`).
 - Add, edit, save and delete word files.
-- Per-word `word` + `gender` (`M` / `F` / `N` / `P`) editing for each language.
+- Per-word `word` + `gender` (`M` / `F` / `N` / `P`) editing for each language; gender only
+  for languages listed in `genders` of `settings.json`.
 - Edit the per-language `title` and `type` metadata.
 - Per-language copy/paste icons (next to each title) to move a word list to/from
   the clipboard in a spreadsheet-friendly format (Google Sheets, Excel):

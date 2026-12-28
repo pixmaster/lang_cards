@@ -51,11 +51,12 @@
   color: var(--accent2);
 }
 
-.lang1 {
+/* Two equal animations: a new name is what starts the animation again. */
+.flipcards-holder .front {
   animation: card-flip2 0.5s ease-in-out;
 }
 
-.lang2 {
+.flipcards-holder .back {
   animation: card-flip 0.5s ease-in-out;
 }
 

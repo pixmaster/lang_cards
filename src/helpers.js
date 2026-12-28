@@ -25,33 +25,3 @@ export const resolveLang = (lang, pairLang) => {
 
 	return codes.includes(lang) ? lang : codes[0];
 };
-
-export const shuffle = (array) => {
-	const shuffled = [...array];
-
-	for (let i = shuffled.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-
-		[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-	}
-
-	return shuffled;
-};
-
-export const generateVariants = (variantCount, totalCount, currentIndex) => {
-	if (totalCount < variantCount) {
-		return [];
-	}
-
-	const wrongVariants = new Set();
-
-	while (wrongVariants.size < variantCount - 1) {
-		const randIndex = Math.floor(Math.random() * totalCount);
-
-		if (randIndex !== currentIndex) {
-			wrongVariants.add(randIndex);
-		}
-	}
-
-	return [...wrongVariants, currentIndex].sort(() => Math.random() - 0.5);
-};

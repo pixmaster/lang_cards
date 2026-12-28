@@ -2,8 +2,9 @@ import { useEffect, useState } from 'preact/hooks';
 
 import { themes, langs, pairLangs } from '@assets/settings.json';
 
-import { getJSON, getTranslations, resolveLang, shuffle } from '@/helpers.js';
+import { getJSON, getTranslations, resolveLang } from '@/helpers.js';
 import { TranslationContext } from '@/i18n.js';
+import { shuffle, translationLang } from '@/learning.js';
 
 import './style.css';
 
@@ -25,13 +26,14 @@ const App = () => {
 	const learnTypeState = useState(initialAppLearnType);
 	const topicState = useState(initialAppTopic);
 
-	const [libData, setLibData] = useState(null);
-	const [wordIndexes, setWordIndexes] = useState([]);
+	const [wordSet, setWordSet] = useState(null);
 	const [topicsData, setTopicsData] = useState({ pairLang: null, topics: [] });
 	const [translations, setTranslations] = useState({});
-	const [loading, setLoading] = useState(true);
 
 	const { topics } = topicsData;
+	const [lang] = langState;
+	const [pairLang] = pairLangState;
+	const file = topicsData.pairLang === pairLang ? topics[topicState[0]]?.file : undefined; // the old topics stay until the new ones load
 
 	useEffect(() => {
 		document.body.classList.add(`theme-${themeState[0]}`);
@@ -49,33 +51,24 @@ const App = () => {
 		let cancelled = false;
 
 		const fetchData = async () => {
-			const libData = await getJSON({ pairLang: topicsData.pairLang, file: topics[topicState[0]].file });
+			const { langs, words } = await getJSON({ pairLang, file });
 
-			if (cancelled) {
-				return;
+			if (!cancelled) {
+				setWordSet({ id: `${pairLang}/${file}`, langs, words: shuffle(words) });
 			}
-
-			const wordIndexes = libData.words.map((_, index) => index);
-
-			setWordIndexes(shuffle(wordIndexes));
-			setLibData(libData);
-			setLoading(false);
 		};
 
-		// Topics of the previous pair stay in state until the new list is loaded.
-		if (topicsData.pairLang === pairLangState[0] && topics[topicState[0]]?.file) {
-			setLoading(true);
+		if (file) {
 			fetchData();
 		}
 
 		return () => {
 			cancelled = true;
 		};
-	}, [topicsData, topicState[0]]);
+	}, [pairLang, file]);
 
 	useEffect(() => {
 		let cancelled = false;
-		const pairLang = pairLangState[0];
 
 		const fetchData = async () => {
 			const topics = await getJSON({ pairLang, file: 'topics.json' });
@@ -98,18 +91,20 @@ const App = () => {
 		return () => {
 			cancelled = true;
 		};
-	}, [pairLangState[0]]);
+	}, [pairLang]);
 
 	const menuProps = { themeState, langState, pairLangState, topicState, learnTypeState, topics };
-	const ready = !loading && libData?.langs.includes(langState[0]);
-	const cardProps = { langs: libData?.langs, words: libData?.words, wordIndexes, lang: langState[0] };
+	const ready = wordSet?.id === `${pairLang}/${file}` && wordSet.langs.includes(lang);
+	const LearnType = [FlipCards, TranslationQuiz][learnTypeState[0]];
 
 	return (
 		<TranslationContext.Provider value={translations}>
 			<div class="app-holder">
 				<Menu {...menuProps} />
-				{ready && learnTypeState[0] === 0 && <FlipCards {...cardProps} />}
-				{ready && learnTypeState[0] === 1 && <TranslationQuiz {...cardProps} />}
+				{ready && LearnType && (
+					// The key starts a mode from the first word when the set or the language changes.
+					<LearnType key={`${wordSet.id} ${lang}`} words={wordSet.words} from={lang} to={translationLang(wordSet.langs, lang)} />
+				)}
 			</div>
 		</TranslationContext.Provider>
 	);
