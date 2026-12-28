@@ -22,10 +22,10 @@ if (localPropertiesFile.exists()) {
 }
 
 android {
-    namespace="com.lang_cards.app"
+    namespace="io.github.pixmaster.langcards"
     compileSdk=rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId="com.lang_cards.app"
+        applicationId="io.github.pixmaster.langcards"
         minSdkVersion=rootProject.ext.minSdkVersion
         targetSdkVersion=rootProject.ext.targetSdkVersion
         versionCode=getVersionCode(getPackageJson().version)

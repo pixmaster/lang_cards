@@ -1,4 +1,4 @@
-package com.lang_cards.app;
+package io.github.pixmaster.langcards;
 
 import com.getcapacitor.BridgeActivity;
 

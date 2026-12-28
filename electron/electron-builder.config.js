@@ -5,7 +5,7 @@ const rootJsonPath = path.resolve(import.meta.dirname, '../package.json');
 const rootPackage = JSON.parse(fs.readFileSync(rootJsonPath, 'utf8'));
 
 export default {
-	'appId': 'com.yourdoamnin.yourapp',
+	'appId': 'io.github.pixmaster.langcards',
 	'productName': rootPackage.name,
 	extraMetadata: {
 		version: rootPackage.version,

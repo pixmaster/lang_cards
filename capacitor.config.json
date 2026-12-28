@@ -1,5 +1,5 @@
 {
-  "appId": "com.lang_cards.app",
+  "appId": "io.github.pixmaster.langcards",
   "appName": "lang-cards",
   "webDir": "dist",
   "plugins": {

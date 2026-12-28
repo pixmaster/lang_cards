@@ -8,6 +8,7 @@ This file describes the present: when a decision changes, correct it here instea
 
 - **One codebase for the web, desktop and Android.**
 - **The app is going to be published on Google Play.** What is left for that is in [TASKS.md](TASKS.md#for-google-play).
+- **The application id is `io.github.pixmaster.langcards`,** the same for Android and Windows: it is built from the author's GitHub account, so nobody else has a claim to it. After the first upload to Google Play it cannot be changed. Until 2026-12-28 it was `com.lang_cards.app`, which Android treats as another app.
 - **`npm run release` makes both an APK and an AAB:** the APK to install by hand, the AAB because Google Play takes new apps only in this format.
 - **Android 7 is the oldest supported version** (`minSdk` 24): Capacitor 8 needs it, and Google Play needs `targetSdk` 36, which comes with Capacitor 8.
 - **The icons of the system bars are always light** (`SystemBars` in `capacitor.config.json`), because all themes are dark. A light theme would need `SystemBars.setStyle`.
