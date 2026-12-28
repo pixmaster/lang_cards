@@ -15,9 +15,6 @@ export const shuffle = (items) => {
 /** The language a word is translated into. */
 export const translationLang = (langs, lang) => langs.find(code => code !== lang);
 
-/** Moves through the words in a circle: after the last one comes the first. */
-export const movePosition = (position, step, count) => (position + step + count) % count;
-
 /**
  * The right word and several others to choose from, in random order. Leaves out words that would make the question
  * unfair: with the same question ("карта" in two meanings) or with an answer that is already among the variants.

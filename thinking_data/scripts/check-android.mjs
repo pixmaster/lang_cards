@@ -1,4 +1,4 @@
-// Checks the release APK in the emulator: start, "Back" with and without an open list of topics, a phone held sideways, the
+// Checks the release APK in the emulator: start, an answer, "Back" with and without an open list of topics, a phone held sideways, the
 // system bars. Takes about a minute and a half, a third of it to start the emulator.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
@@ -84,6 +84,16 @@ try {
 	await find('Дальше');
 	screenshot('upright');
 	check('the app starts', isOnTop());
+
+	tap(await find('Нажмите'));
+	const answer = (await waitFor('the answers', 15, () => texts().filter(item => item.text.endsWith('омню')).at(-1)));
+
+	screenshot('answers');
+	tap(answer);
+	await find('2 / ');
+	tap(await find('Прилагательные: основные'));
+	check('an answer is remembered', await find('Выучено: 0 из'));
+	await back();
 
 	tap(await find('Прилагательные: основные'));
 	await find('Дом и квартира');

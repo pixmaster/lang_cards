@@ -39,9 +39,10 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 
 - `src/components/App` owns the state: theme, pair, language of the questions, language of the interface, topic, mode. It loads the list of topics and the words, and shuffles the words. `useSaved` keeps the state in `localStorage` (`app-theme`, `app-lang-pair`, `app-lang`, `app-ui-lang`, `app-topic`, `app-learn-type`).
 - `TopBar` has what is changed all the time: topic, mode, direction. `TopicPicker` and `Settings` open over the cards in a `Panel`, which is a `<dialog>`.
-- `FlipCards` and `TranslationQuiz` are the two learning modes. Both get `words`, already shuffled, and the languages `from` and `to`, and are built of `WordCard` and `WordNav`. A new mode gets the same and is added to the list in `App`, to `learnTypes` and, with its name, to `intl_<lang>.json`.
+- `Round` goes through the words of a topic in rounds, saves the answers and shows `RoundEnd` after each round. The learning modes, `FlipCards` and `TranslationQuiz`, show one card of it. A mode gets `word`, all the `words` of the topic, the languages `from` and `to`, `turn` (a new number for every card shown), `onAnswer` or `onAnswerAndNext`, and the navigation as `children`. A new mode is added to the list in `App`, to `learnTypes` and, with its name, to `intl_<lang>.json`.
 - `src/backButton.js`: the Android "Back". It needs the plugin `@capacitor/app`, so Android is built after `cap sync`, not `cap copy`: only `sync` adds plugins.
-- `src/learning.js`: the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
+- `src/learning.js` and `src/progress.js` (when a word comes back, what is in a round): the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
+- `src/useProgress.js`: what is known about the words, in `localStorage` under `app-progress-<pair>`: `{ "кот|kocúr": { "ru": { "level": 1, "due": 20816 } } }`, by the language of the question; `due` is the number of a day since 1970.
 - `SmartFitText` picks a font size with which the text fits the card.
 - `src/assets/settings.json`: languages, pairs, themes, modes, groups of topics and names of genders, for the languages that have them.
 - The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`.

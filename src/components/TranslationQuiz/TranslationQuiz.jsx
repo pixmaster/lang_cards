@@ -1,26 +1,24 @@
 import { useMemo, useState } from 'preact/hooks';
 
-import { movePosition, pickVariants } from '@/learning.js';
+import { pickVariants } from '@/learning.js';
 
 import Icon from '@components/Icon';
 import WordCard from '@components/WordCard';
-import WordNav from '@components/WordNav';
 
 import './style.css';
 
 const LONG_VARIANT = 16; // longer variants do not fit side by side
 
-const TranslationQuiz = ({ words, from, to }) => {
-	const [position, setPosition] = useState(0);
-	const [selected, setSelected] = useState(null);
+const TranslationQuiz = ({ word, words, from, to, turn, answered, onAnswer, children }) => {
+	const [choice, setChoice] = useState({});
 
-	const current = words[position];
-	const variants = useMemo(() => pickVariants(words, current, { from, to }), [current, from, to]);
+	const selected = choice.turn === turn ? choice.variant : null;
+	const variants = useMemo(() => pickVariants(words, word, { from, to }), [turn, words, word, from, to]);
 	const long = variants.some(variant => variant[to].word.length > LONG_VARIANT);
 
-	const changeWord = (step) => {
-		setPosition(movePosition(position, step, words.length));
-		setSelected(null);
+	const choose = (variant) => {
+		setChoice({ turn, variant });
+		!answered && onAnswer(variant === word); // only the first choice counts
 	};
 
 	const calcButtonClass = (variant) => {
@@ -28,23 +26,23 @@ const TranslationQuiz = ({ words, from, to }) => {
 			return '';
 		}
 
-		return variant === current ? 'correct' : 'incorrect';
+		return variant === word ? 'correct' : 'incorrect';
 	};
 
 	return (
 		<div class="learn quiz">
 			<div class="question">
-				<WordCard item={current} lang={from} />
+				<WordCard item={word} lang={from} />
 			</div>
 			<div class={`variants ${long ? 'long' : ''}`}>
 				{variants.map(variant => (
-					<button type="button" key={variant[to].word} lang={to} onClick={() => setSelected(variant)} class={`variant ${calcButtonClass(variant)}`}>
+					<button type="button" key={variant[to].word} lang={to} onClick={() => choose(variant)} class={`variant ${calcButtonClass(variant)}`}>
 						{variant[to].word}
-						{variant === selected && <Icon name={variant === current ? 'check' : 'close'} />}
+						{variant === selected && <Icon name={variant === word ? 'check' : 'close'} />}
 					</button>
 				))}
 			</div>
-			<WordNav position={position} count={words.length} onChange={changeWord} />
+			{children}
 		</div>
 	);
 };

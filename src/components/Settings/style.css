@@ -43,10 +43,19 @@
   font-size: 1.3rem;
 }
 
-.licenses-button {
+.settings-wide {
   width: 100%;
   min-height: 2.9rem;
-  margin-top: 1.6rem;
+  padding: 0.4rem 0.8rem;
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+.reset-button.asked {
+  color: var(--on-accent);
+  background: var(--error);
+}
+
+.licenses-button {
+  margin-top: 1.6rem;
 }

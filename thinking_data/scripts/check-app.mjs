@@ -1,4 +1,4 @@
-// Checks the app in Edge or Chrome without a window: cards, the quiz, topics and settings, a saved state that does
+// Checks the app in Edge or Chrome without a window: cards, the quiz, progress, topics and settings, a saved state that does
 // not fit, fast clicks, small and sideways screens. Takes about 10 seconds.
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
@@ -25,6 +25,12 @@ const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
 const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
+
+const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+/** Progress as the app saves it: `records` are by the number of the word in the set. */
+const progressOf = (words, records) => ({
+	'app-progress-ru-sk': JSON.stringify(Object.fromEntries(Object.entries(records).map(([i, record]) => [`${words[i].ru.word}|${words[i].sk.word}`, record])))
+});
 
 let failed = 0;
 
@@ -112,7 +118,11 @@ const openApp = async (browser, url, saved) => {
 	const click = async (selector, text = '') => {
 		const find = `[...document.querySelectorAll('${selector}')].find(item => item.innerText.includes(${JSON.stringify(text)}))`;
 
-		await waitFor(`${selector} ${text}`, () => run(`${find}?.getBoundingClientRect().width > 0`));
+		// A panel moves when it opens: a click at that time would hit the line next to it.
+		await waitFor(`${selector} ${text}`, () => run(`(() => {
+			const item = ${find};
+			return item?.getBoundingClientRect().width > 0 && !item.closest('.panel')?.getAnimations().some(({ playState }) => playState === 'running');
+		})()`));
 		const point = await run(`(() => {
 			const item = ${find};
 			item.scrollIntoView({ block: 'nearest' });
@@ -161,7 +171,7 @@ const openApp = async (browser, url, saved) => {
 		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
 		 * read. The title of the topic is cut on purpose. */
 		misfits: () => run(`(() => {
-			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button')].filter((item) => {
+			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *')].filter((item) => {
 				const box = item.getBoundingClientRect();
 				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
 			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
@@ -174,6 +184,14 @@ const openApp = async (browser, url, saved) => {
 			return outside;
 		})()`),
 		next: () => click('.change-word-button', 'Дальше'),
+		/** Turns the card over and answers. */
+		answer: async (known) => {
+			await click('.flipcard');
+			await click(known ? '.answer.known' : '.answer:not(.known)');
+			await sleep(60);
+		},
+		/** What is saved about a word, by its Russian text. */
+		record: word => run(`Object.entries(JSON.parse(localStorage.getItem('app-progress-ru-sk')) ?? {}).find(([key]) => key.startsWith(${JSON.stringify(word)} + '|'))?.[1] ?? null`),
 		reload: async () => {
 			await send('Page.reload');
 			await sleep(1000);
@@ -209,14 +227,29 @@ const fitsOnPhone = async (app) => {
 	await app.stopAnimation(); // a card that is still moving in is beyond the edge
 
 	for (const [width, height] of [[411, 850], [360, 590], [860, 363], [640, 312]]) {
-		await app.phone(width, height);
-		for (let i = 0; i < length; i++) {
+		const seen = new Set();
+		const look = async () => {
 			const misfits = await app.misfits();
 
 			misfits.length && wrong.push({ screen: `${width}x${height}`, misfits });
+		};
+
+		await app.phone(width, height);
+		if (await app.run(`!!document.querySelector('.flipcard')`)) {
+			await app.click('.flipcard');
+			await waitFor('the answers', () => app.run(`!!document.querySelector('.answers')`));
+			await look();
+			await app.click('.flipcard');
+			await waitFor('the front side', () => app.run(`!document.querySelector('.answers')`));
+		}
+		// The words come in rounds, with the result of the round between them.
+		for (let i = 0; seen.size <= length && i < length * 3; i++) {
+			await look();
+			seen.add(await app.run(`document.querySelector('.wordcard .smartfittext-text')?.innerText ?? 'the result'`));
 			await app.run(`document.querySelector('.change-word-button.next').click()`);
 			await sleep(30);
 		}
+		seen.size <= length && wrong.push({ screen: `${width}x${height}`, seen: seen.size, length });
 	}
 
 	return [!wrong.length, wrong.slice(0, 3)];
@@ -232,10 +265,10 @@ const checks = {
 
 		return [word && back === translate(animals, 'ru', 'sk', word), { word, back }];
 	}],
-	'"next" right after turning over shows only the new word': [{}, async (app) => {
+	'an answer right after turning over shows only the new word': [{}, async (app) => {
 		await app.click('.flipcard');
 		await sleep(120);
-		await app.next();
+		await app.click('.answer.known');
 		await sleep(40);
 		const seen = await app.watchCard(700);
 
@@ -308,7 +341,7 @@ const checks = {
 		for (const group of groups) {
 			await app.click('.panel .choice-item', group);
 			await sleep(60);
-			shown.push(...await app.run(`[...document.querySelectorAll('.topic')].map(item => item.innerText.trim())`));
+			shown.push(...await app.run(`[...document.querySelectorAll('.topic-name')].map(item => item.innerText.trim())`));
 		}
 		await app.key('Escape');
 		await sleep(200);
@@ -331,6 +364,106 @@ const checks = {
 	}],
 	'cards fit on a phone, upright and sideways': [longWords, fitsOnPhone],
 	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, fitsOnPhone],
+	'a known word is saved for tomorrow, an unknown one comes back after three cards': [{}, async (app) => {
+		const first = await app.card();
+
+		await app.answer(false);
+		const second = await app.card();
+
+		await app.answer(true);
+		for (let i = 0; i < 2; i++) {
+			await app.next();
+			await sleep(60);
+		}
+		const again = await app.card();
+		const [wrong, right] = [await app.record(first), await app.record(second)];
+
+		await app.reload();
+		const kept = await app.record(second);
+		const saved = wrong.ru.level === 0 && wrong.ru.due === today && right.ru.level === 1 && right.ru.due === today + 1;
+
+		return [again === first && saved && kept?.ru.level === 1, { first, second, again, wrong, right, kept }];
+	}],
+	'going back and answering again corrects a wrong tap': [progressOf(animals, Object.fromEntries(animals.map((_, i) => [i, { ru: { level: 2, due: today } }]))), async (app) => {
+		const word = await app.card();
+
+		await app.answer(false);
+		const wrong = await app.record(word);
+
+		await app.click('.change-word-button.back');
+		await sleep(60);
+		const same = await app.card() === word;
+
+		await app.answer(true);
+		const right = await app.record(word);
+
+		return [same && wrong.ru.level === 0 && right.ru.level === 3 && right.ru.due === today + 7, { same, wrong, right }];
+	}],
+	'after a round come more words, as many as one wants': [{}, async (app) => {
+		const results = [];
+
+		await app.stopAnimation();
+		for (let round = 0; round < 5; round++) {
+			for (let i = 0; i < 25 && !await app.run(`!!document.querySelector('.round-end')`); i++) {
+				await app.run(`document.querySelector('.flipcard').click()`);
+				await sleep(20);
+				await app.run(`document.querySelector('.answer.known').click()`);
+				await sleep(20);
+			}
+			results.push(await app.run(`document.querySelector('.round-end').innerText.replace(/\\s+/g, ' ')`));
+			await app.click('.change-word-button', 'Ещё слова');
+			await sleep(100);
+		}
+		const started = await app.run(`Object.keys(JSON.parse(localStorage.getItem('app-progress-ru-sk'))).length`);
+
+		return [await app.card() && started === animals.length && results[0].startsWith('Вспомнили сразу: 15 из 15') && results[4].includes('Можно продолжать'), { results, started }];
+	}],
+	'only the first choice in the quiz counts': [{ 'app-learn-type': '1' }, async (app) => {
+		const word = await app.card();
+		const right = translate(animals, 'ru', 'sk', word);
+		const wrong = await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText).find(item => item !== ${JSON.stringify(right)})`);
+
+		await app.click('.variant', wrong);
+		await app.click('.variant', right);
+		await sleep(60);
+		const record = await app.record(word);
+
+		return [record.ru.level === 0 && !record.sk, { word, record }];
+	}],
+	'the topics show progress for the chosen direction, and it can be reset': [progressOf(animals, { 0: { ru: { level: 4, due: today + 9 } }, 1: { ru: { level: 1, due: today - 1 } }, 2: { sk: { level: 1, due: today } } }), async (app) => {
+		const counts = async () => {
+			await app.click('.topic-button');
+			await waitFor('the topics', () => app.run(`!!document.querySelector('.topic')`));
+			await sleep(400);
+			const texts = await app.run(`[...document.querySelectorAll('.topic-counts')].map(item => item.innerText.replace(/\\s+/g, ' '))`);
+
+			await app.click('.panel-close');
+
+			return texts;
+		};
+		const before = await counts();
+
+		await app.click('.settings-button');
+		await app.click('.reset-button', 'Сбросить');
+		const asked = await waitFor('the question', () => app.run(`document.querySelector('.reset-button.asked')?.innerText`));
+		const notYet = await app.run(`!!localStorage.getItem('app-progress-ru-sk')`);
+
+		await app.click('.reset-button');
+		await sleep(100);
+		const disabled = await app.run(`document.querySelector('.reset-button').disabled`);
+
+		await app.click('.panel-close');
+		const after = await counts();
+
+		const counted = before.length === 1 && before[0] === `Выучено: 1 из ${animals.length} Повторить: 1`;
+
+		return [counted && notYet && disabled && !after.length, { before, asked, notYet, disabled, after }];
+	}],
+	'damaged progress does not keep the app from starting': [{ 'app-progress-ru-sk': '{"кот' }, async (app) => {
+		await app.answer(true);
+
+		return [await app.card(), {}];
+	}],
 	'the licenses name every library, and closing them returns to the settings': [{}, async (app) => {
 		await app.click('.settings-button');
 		await app.click('.licenses-button');

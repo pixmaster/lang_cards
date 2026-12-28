@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { movePosition, pickVariants, shuffle, translationLang } from './learning.js';
+import { pickVariants, shuffle, translationLang } from './learning.js';
 
 const toWords = pairs => pairs.map(([ru, sk]) => ({ ru: { word: ru }, sk: { word: sk } }));
 const letters = toWords([['а', 'a'], ['б', 'b'], ['в', 'v'], ['г', 'g'], ['д', 'd'], ['е', 'e']]);
@@ -23,13 +23,6 @@ test('shuffle keeps every item and does not change the original', () => {
 test('translationLang is the other language of the pair', () => {
 	assert.equal(translationLang(['ru', 'sk'], 'ru'), 'sk');
 	assert.equal(translationLang(['ru', 'sk'], 'sk'), 'ru');
-});
-
-test('movePosition goes in a circle', () => {
-	assert.equal(movePosition(0, 1, 3), 1);
-	assert.equal(movePosition(2, 1, 3), 0);
-	assert.equal(movePosition(0, -1, 3), 2);
-	assert.equal(movePosition(0, 1, 1), 0);
 });
 
 test('pickVariants gives four different words, the right one among them', () => {

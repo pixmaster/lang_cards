@@ -18,6 +18,34 @@
   overflow-wrap: anywhere;
 }
 
+.topic-text {
+  display: grid;
+  flex: 1;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.topic-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}
+
+.topic-due {
+  color: var(--accent);
+}
+
+.topic[aria-current='true'] .topic-counts,
+.topic[aria-current='true'] .topic-due {
+  color: inherit;
+}
+
+.topic[aria-current='true'] .progress-bar > span {
+  background: var(--on-accent);
+}
+
 .topic[aria-current='true'] {
   color: var(--on-accent);
   background: var(--accent);
@@ -26,5 +54,14 @@
 @media (orientation: landscape) and (max-height: 30rem) {
   .topics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* a narrow phone: long words fit without a break */
+@media (max-width: 24rem) {
+  .topic {
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+    font-size: 0.9rem;
   }
 }

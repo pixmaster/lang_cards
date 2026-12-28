@@ -5,12 +5,14 @@ import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
 import { getJSON, getTranslations, groupOf, resolveLang, topicTitle } from '@/helpers.js';
 import { TranslationContext } from '@/i18n.js';
 import { shuffle, translationLang } from '@/learning.js';
+import { useProgress } from '@/useProgress.js';
 import { useSaved } from '@/useSaved.js';
 
 import './style.css';
 
 import FlipCards from '@components/FlipCards';
 import Licenses from '@components/Licenses';
+import Round from '@components/Round';
 import Settings from '@components/Settings';
 import TopBar from '@components/TopBar';
 import TopicPicker from '@components/TopicPicker';
@@ -25,6 +27,7 @@ const App = () => {
 	const [uiLang, setUiLang] = useSaved('app-ui-lang', saved => (langs.includes(saved) ? saved : resolveLang(navigator.language.slice(0, 2), pairLang)));
 	const [learnType, setLearnType] = useSaved('app-learn-type', saved => (learnTypes[saved] ? Number(saved) : 0));
 	const [savedTopic, setTopic] = useSaved('app-topic', saved => saved); // the file of the set
+	const progress = useProgress(pairLang);
 
 	const [panel, setPanel] = useState(null);
 	const [wordSet, setWordSet] = useState(null);
@@ -103,7 +106,7 @@ const App = () => {
 
 	const to = translationLang(pairLang.split('-'), lang);
 	const ready = wordSet?.id === `${pairLang}/${file}`;
-	const LearnType = [FlipCards, TranslationQuiz][learnType];
+	const recordOf = word => progress.recordOf(word, lang);
 	const closePanel = () => setPanel(null);
 	const chooseTopic = (file) => {
 		setTopic(file);
@@ -125,11 +128,29 @@ const App = () => {
 					openSettings={() => setPanel('settings')}
 				/>
 				{ready && (
-					// The key starts a mode from the first word when the set or the language changes.
-					<LearnType key={`${wordSet.id} ${lang}`} words={wordSet.words} from={lang} to={to} />
+					// The key starts a new round when the set or the language changes. Another mode goes on with the same round.
+					<Round
+						key={`${wordSet.id} ${lang} ${progress.resets}`}
+						mode={[FlipCards, TranslationQuiz][learnType]}
+						words={wordSet.words}
+						from={lang}
+						to={to}
+						recordOf={recordOf}
+						saveRecord={(word, record) => progress.save(word, lang, record)}
+					/>
 				)}
 			</div>
-			{panel === 'topics' && <TopicPicker topics={topics} topic={topic} uiLang={uiLang} onChoose={chooseTopic} onClose={closePanel} />}
+			{panel === 'topics' && (
+				<TopicPicker
+					pairLang={pairLang}
+					topics={topics}
+					topic={topic}
+					uiLang={uiLang}
+					recordOf={recordOf}
+					onChoose={chooseTopic}
+					onClose={closePanel}
+				/>
+			)}
 			{panel === 'settings' && (
 				<Settings
 					pairLang={pairLang}
@@ -138,6 +159,8 @@ const App = () => {
 					setUiLang={setUiLang}
 					theme={theme}
 					setTheme={setTheme}
+					hasProgress={!progress.isEmpty}
+					resetProgress={progress.reset}
 					openLicenses={() => setPanel('licenses')}
 					onClose={closePanel}
 				/>

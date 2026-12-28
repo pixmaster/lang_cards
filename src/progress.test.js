@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { answerCard, dayNumber, nextRound, roundResult, startRound, topicProgress, updateRecord, wordKey } from './progress.js';
+
+const TODAY = 20000;
+
+const makeWords = count => Array.from({ length: count }, (_, i) => ({ ru: { word: `слово ${i}` }, sk: { word: `slovo ${i}` } }));
+const recordsOf = (words, records = {}) => {
+	const map = new Map(Object.entries(records).map(([i, record]) => [words[i], record]));
+
+	return { recordOf: word => map.get(word), map };
+};
+const shown = round => round.cards.map(({ word }) => word);
+
+/** Answers the cards one after another, as the app does it, and goes to the end of the round. */
+const play = (round, map, answers, today = TODAY) => {
+	let current = round;
+
+	for (const known of answers) {
+		const { round: answered, record } = answerCard(current, word => map.get(word), known, today);
+
+		map.set(current.cards[current.position].word, record);
+		current = { ...answered, position: answered.position + 1 };
+	}
+
+	return current;
+};
+
+test('dayNumber changes at local midnight', () => {
+	const evening = dayNumber(new Date(2026, 11, 28, 23, 59));
+
+	assert.equal(dayNumber(new Date(2026, 11, 28, 0, 0)), evening);
+	assert.equal(dayNumber(new Date(2026, 11, 29, 0, 0)), evening + 1);
+});
+
+test('wordKey does not depend on the direction and tells meanings apart', () => {
+	assert.equal(wordKey({ sk: { word: 'východ' }, ru: { word: 'выход' } }, 'ru-sk'), 'выход|východ');
+	assert.notEqual(wordKey({ ru: { word: 'восток' }, sk: { word: 'východ' } }, 'ru-sk'), 'выход|východ');
+});
+
+test('a word is learned after four right answers, not sooner than in 11 days', () => {
+	let record;
+	const days = [];
+
+	for (let day = TODAY; record?.level !== 4; day = record.due) {
+		record = updateRecord(record, true, day);
+		days.push(day - TODAY);
+	}
+	assert.deepEqual(days, [0, 1, 4, 11]);
+	assert.equal(record.due, TODAY + 11 + 30);
+});
+
+test('a learned word stays learned and comes back in a month', () => {
+	assert.deepEqual(updateRecord({ level: 4, due: TODAY - 5 }, true, TODAY), { level: 4, due: TODAY + 30 });
+});
+
+test('a right answer ahead of time changes nothing, a wrong one always counts', () => {
+	const record = { level: 2, due: TODAY + 2 };
+
+	assert.equal(updateRecord(record, true, TODAY), record);
+	assert.deepEqual(updateRecord(record, false, TODAY), { level: 0, due: TODAY });
+});
+
+test('a round has the words that are due first, then the new ones', () => {
+	const words = makeWords(30);
+	const { recordOf } = recordsOf(words, { 0: { level: 1, due: TODAY + 1 }, 20: { level: 1, due: TODAY }, 25: { level: 3, due: TODAY - 9 } });
+	const round = shown(startRound(words, recordOf, TODAY));
+
+	assert.equal(round.length, 15);
+	assert.deepEqual(round.slice(0, 3), [words[20], words[25], words[1]]);
+	assert.ok(!round.includes(words[0]));
+});
+
+test('a few last words do not become a round of their own', () => {
+	const { recordOf } = recordsOf([]);
+
+	assert.equal(startRound(makeWords(19), recordOf, TODAY).cards.length, 19);
+	assert.equal(startRound(makeWords(20), recordOf, TODAY).cards.length, 15);
+	assert.equal(startRound(makeWords(3), recordOf, TODAY).cards.length, 3);
+});
+
+test('rounds go on when every word is done for today, and show all the words in turn', () => {
+	const words = makeWords(40);
+	const { recordOf } = recordsOf(words, Object.fromEntries(words.map((_, i) => [i, { level: 2, due: TODAY + 3 }])));
+	const seen = new Set();
+	let round = startRound(words, recordOf, TODAY);
+
+	for (let i = 0; i < 3; i++) {
+		assert.equal(round.cards.length, 15);
+		shown(round).forEach(word => seen.add(word));
+		round = nextRound(round, recordOf, TODAY);
+	}
+	assert.equal(seen.size, 40);
+});
+
+test('skipped words do not come again before the others', () => {
+	const words = makeWords(40);
+	const { recordOf } = recordsOf(words);
+	const first = startRound(words, recordOf, TODAY);
+	const second = nextRound(first, recordOf, TODAY);
+
+	assert.ok(shown(second).every(word => !shown(first).includes(word)));
+});
+
+test('a word that was not known comes again after three others, until it is known', () => {
+	const words = makeWords(6);
+	const { map, recordOf } = recordsOf(words);
+	let round = play(startRound(words, recordOf, TODAY), map, [false, true, true, true]);
+
+	assert.deepEqual(shown(round), [0, 1, 2, 3, 0, 4, 5].map(i => words[i]));
+
+	round = play(round, map, [false, true, true, true]);
+	assert.equal(round.position, round.cards.length);
+	assert.deepEqual(map.get(words[0]), { level: 1, due: TODAY + 1 });
+	assert.deepEqual(roundResult(round), { known: 5, total: 6 });
+});
+
+test('the last word comes again too', () => {
+	const words = makeWords(2);
+	const { map, recordOf } = recordsOf(words);
+
+	assert.deepEqual(shown(play(startRound(words, recordOf, TODAY), map, [true, false])), [words[0], words[1], words[1]]);
+});
+
+test('a second answer to a card replaces the first one', () => {
+	const words = makeWords(6);
+	const { map, recordOf } = recordsOf(words, { 0: { level: 3, due: TODAY } });
+	const wrong = play(startRound(words, recordOf, TODAY), map, [false]);
+	const right = play({ ...wrong, position: 0 }, map, [true]);
+
+	assert.deepEqual(map.get(words[0]), { level: 4, due: TODAY + 30 });
+	assert.deepEqual(shown(right), words);
+	assert.deepEqual(roundResult(right), { known: 1, total: 1 });
+});
+
+test('topicProgress counts new, due and learned words', () => {
+	const words = makeWords(4);
+	const { recordOf } = recordsOf(words, { 0: { level: 4, due: TODAY + 20 }, 1: { level: 0, due: TODAY }, 2: { level: 2, due: TODAY + 1 } });
+
+	assert.deepEqual(topicProgress(words, recordOf, TODAY), { total: 4, fresh: 1, due: 1, learned: 1, done: 6 / 16 });
+});

@@ -28,7 +28,7 @@ This file describes the present: when a decision changes, correct it here instea
 
 ## Words
 
-- **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word.
+- **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word, and its progress starts again.
 - **Words and phrases are in separate sets.** In a mixed set the quiz gives the answer away: one sentence among three words.
 - **A word has one card in the whole pair.** Another meaning is another card: «izba» is «комната» in `home` and «номер» in `hotel`. `check-words.mjs` finds repeats.
 - **One text is not twice in a set.** Either synonyms share a card («sedačka / gauč»), or the translation says which one is meant («жить (в доме, в городе)» is «bývať»).
@@ -42,6 +42,18 @@ This file describes the present: when a decision changes, correct it here instea
 - **CSV has no genders.** `csv2json` and pasting in the editor take a gender from the existing set by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`. A corrected word keeps the gender, and both programs name it, because another word may have another gender.
 - **A set has a group,** one of `groups` in `settings.json`. A set without a known group is shown in the first one, so that it is not lost, and `check-words.mjs` reports it.
 - **English words have no gender,** because English has none. A language without an entry in `genders` of `settings.json` has no genders: the editor does not offer them and `check-words.mjs` does not accept them.
+
+## Progress
+
+- **It suggests and never stops the learner.** After a round there are always more words, also when all of them are done for today, and nothing says "enough for today". Words to review are shown as a number at the topic, not as a duty. The author: some people can do more, and some have a good day today.
+- **Rounds of 15 words,** because a round is easier to finish than a topic of 44. If fewer than 5 words would be left, they join the round. First the words that are due, then the new ones, then any others.
+- **A word is learned after four right answers in a row,** which bring it back in 1, 3 and 7 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
+- **A right answer ahead of time changes nothing:** remembering a word five minutes later does not show that it is learned. A wrong one always counts.
+- **Both modes share the progress.** Guessing one of four variants right four times in a row is rare enough.
+- **The directions have separate progress:** to recognize a Slovak word is easier than to recall it.
+- **"Next" without turning the card over saves nothing:** this way a topic can simply be looked through.
+- **Going back and answering again replaces the answer,** because a wrong tap would cost a word its 11 days. In the quiz the first choice stays: trying the other variants is not an answer.
+- **The progress is only on the device,** without an account and a server. A phone and a computer have their own.
 
 ## Behavior
 

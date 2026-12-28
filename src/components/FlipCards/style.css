@@ -69,6 +69,24 @@
   animation-name: card-in-left;
 }
 
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.answer {
+  min-height: 3.2rem;
+  border-radius: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.answer.known {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
 @keyframes card-in {
   from {
     opacity: 0;
@@ -86,6 +104,10 @@
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
   .deck {
     margin-bottom: 0.4rem;
+  }
+
+  .answer {
+    min-height: 2.4rem;
   }
 
   .deck::before {
