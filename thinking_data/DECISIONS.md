@@ -7,7 +7,11 @@ This file describes the present: when a decision changes, correct it here instea
 ## Platforms and releases
 
 - **One codebase for the web, desktop and Android.**
-- **Every commit raises the patch version**, the same for all platforms.
+- **The app is going to be published on Google Play.** What is left for that is in [TASKS.md](TASKS.md#for-google-play).
+- **`npm run release` makes both an APK and an AAB:** the APK to install by hand, the AAB because Google Play takes new apps only in this format.
+- **Android 7 is the oldest supported version** (`minSdk` 24): Capacitor 8 needs it, and Google Play needs `targetSdk` 36, which comes with Capacitor 8.
+- **The icons of the system bars are always light** (`SystemBars` in `capacitor.config.json`), because all themes are dark. A light theme would need `SystemBars.setStyle`.
+- **Every commit raises the patch version**, the same for all platforms. The Android `versionCode` is made from it, as in `voice_dictation`: Google Play needs it to grow. The cost: Android does not install an older version over a newer one.
 - **The Android key is in the project folder and in `.gitignore`**, not outside the project: the author sees no point in moving it. Keep a copy elsewhere: `git clean -fdx` deletes ignored files too, and without the key users have to uninstall the app to get an update.
 - **The key was replaced on 2026-12-28**, because the old one was in the public repository. Do not sign anything with the old one. An app signed with it has to be uninstalled once before the new version can be installed.
 - **An empty `release.key.password` means the same password as `release.store.password`**, as in the author's project `voice_dictation`: a PKCS12 file has one password for both. The passwords are only in `android/local.properties`, which is not in git.

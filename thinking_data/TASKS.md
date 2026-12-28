@@ -4,10 +4,17 @@ Only what is open: remove a task when it is done. Decisions and their reasons ar
 
 The present stage is to tidy up what exists. New features come after it.
 
+## For Google Play
+
+Requirements as of December 2026; check them again before publishing.
+
+- **Decide on the application id** before the first upload: `com.lang_cards.app` cannot be changed after it.
+- **A closed test,** if the developer account is personal and was created after November 13, 2023: [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465).
+
 ## Tidying up
 
-- **Capacitor versions differ:** the CLI is 7, core and android are 8.
-- **`versionCode` is always 1** in `android/app/build.gradle`. Google Play requires it to grow.
+- **On a phone held sideways the buttons go below the edge of the screen:** the height of the card is fixed. Either make it fit or allow only the upright position.
+- **"Back" on Android leaves the app even when a menu is open.** It should close the menu first.
 - **Electron still has the `appId` from the template,** `com.yourdoamnin.yourapp`.
 - **The editor server listens on all network interfaces** and has no password. It should listen on localhost only.
 - **Pasting a list in the editor keeps genders by position,** so a list with a new word in the middle gives wrong genders to the words after it. `csv2json` had the same bug.

@@ -1,5 +1,10 @@
 {
   "appId": "com.lang_cards.app",
   "appName": "lang-cards",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
 }

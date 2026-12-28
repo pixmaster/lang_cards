@@ -4,6 +4,13 @@ def getPackageJson() {
     return new groovy.json.JsonSlurper().parseText(inputFile.text)
 }
 
+// Google Play accepts an update only with a higher code: 1.2.3 gives 1002003.
+def getVersionCode(String version) {
+    def (major, minor, patch) = version.tokenize('.')*.toInteger()
+
+    return major * 1_000_000 + minor * 1_000 + patch
+}
+
 apply plugin: 'com.android.application'
 
 def localProperties = new Properties()
@@ -21,7 +28,7 @@ android {
         applicationId="com.lang_cards.app"
         minSdkVersion=rootProject.ext.minSdkVersion
         targetSdkVersion=rootProject.ext.targetSdkVersion
-        versionCode=1
+        versionCode=getVersionCode(getPackageJson().version)
         versionName=getPackageJson().version
         testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
