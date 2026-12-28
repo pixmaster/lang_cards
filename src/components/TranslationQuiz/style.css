@@ -3,7 +3,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: stretch;
+  flex: 1;
+  min-height: 0;
 }
 
 .translationquiz-holder .card {
@@ -17,8 +18,10 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px var(--overlay);
   padding: 0.5rem;
-  width: stretch;
-  height: 12rem;
+  box-sizing: border-box;
+  width: 100%;
+  flex: 0 1 13rem; /* lower when the screen is low */
+  min-height: 3rem;
   overflow: hidden;
   text-align: center;
   transition: font-size 1s;
@@ -57,7 +60,7 @@
   border-radius: 8px;
   border-color: var(--border-light);
   padding: 0.5rem 1rem;
-  height: stretch;
+  height: auto;
   min-height: 4rem;
   min-width: 9rem;
   transition: background 0.3s, color 0.3s;
@@ -69,4 +72,27 @@
 
 .translationquiz-holder .variants > button.variant.correct {
   background-color: var(--success);
+}
+
+/* a phone held sideways: all the variants in one row */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
+  .translationquiz-holder .variants {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.6rem;
+    margin: 0.6rem 0;
+    width: 100%;
+  }
+
+  .translationquiz-holder .variants > button.variant {
+    font-size: 1rem;
+    padding: 0.3rem 0.5rem;
+    min-width: 0;
+    min-height: 3rem;
+  }
+
+  .translationquiz-holder .button-holder {
+    margin: 0.4rem;
+  }
 }

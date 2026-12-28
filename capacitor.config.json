@@ -3,6 +3,9 @@
   "appName": "lang-cards",
   "webDir": "dist",
   "plugins": {
+    "App": {
+      "disableBackButtonHandler": true
+    },
     "SystemBars": {
       "style": "DARK"
     }

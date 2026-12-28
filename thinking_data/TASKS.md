@@ -12,8 +12,6 @@ Requirements as of December 2026; check them again before publishing.
 
 ## Tidying up
 
-- **On a phone held sideways the buttons go below the edge of the screen:** the height of the card is fixed. Either make it fit or allow only the upright position.
-- **"Back" on Android leaves the app even when a menu is open.** It should close the menu first.
 - **The editor server listens on all network interfaces** and has no password. It should listen on localhost only.
 - **Pasting a list in the editor keeps genders by position,** so a list with a new word in the middle gives wrong genders to the words after it. `csv2json` had the same bug.
 - **The topic is saved by its number,** so a new set moves the saved choice to another topic. Save the file name.

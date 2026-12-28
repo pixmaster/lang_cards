@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import * as Menubar from '@radix-ui/react-menubar';
 
 import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
+import { useBackButton } from '@/backButton.js';
 import { resolveLang } from '@/helpers.js';
 import { useTranslations } from '@/i18n.js';
 
@@ -26,6 +27,9 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 	}, [pairLangIndex]);
 
 	const langIndex = menuLangs.indexOf(currentLang);
+	const [openMenu, setOpenMenu] = useState('');
+
+	useBackButton(openMenu !== '', () => setOpenMenu(''));
 
 	const transaltions = useTranslations();
 
@@ -83,7 +87,7 @@ const Menu = ({ themeState, langState, pairLangState, topicState, learnTypeState
 	const topicTitles = topics.map(topic => topic.title[currentLang]);
 
 	return (
-		<Menubar.Root class="menubar-root">
+		<Menubar.Root class="menubar-root" value={openMenu} onValueChange={setOpenMenu}>
 			<MenuItem title={transaltions.topics} subTitle={topicTitles[topicIndex]} options={topicTitles} onValueChange={changeTopic}
 				currentValue={topicIndex} />
 			<MenuItem title={learnTypes[learnTypeIndex]} options={learnTypes} onValueChange={learnTypeHandler} currentValue={learnTypeIndex} />

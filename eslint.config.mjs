@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig([
 	...preactConfig,
 	...eslintPluginJsonc.configs['recommended-with-json'],
-	globalIgnores(['dist', 'release']),
+	globalIgnores(['dist', 'dist-check', 'release']),
 	{
 		files: ['**/*.json'],
 		rules: {

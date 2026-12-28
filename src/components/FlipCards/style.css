@@ -3,7 +3,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: stretch;
+  flex: 1;
+  min-height: 0;
 }
 
 .flipcards-holder .flipcard {
@@ -17,8 +18,10 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px var(--overlay);
   padding: 0.5rem;
-  width: stretch;
-  height: 14rem;
+  box-sizing: border-box;
+  width: 100%;
+  flex: 0 1 15rem; /* lower when the screen is low */
+  min-height: 3rem;
   overflow: hidden;
   text-align: center;
 

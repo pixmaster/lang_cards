@@ -28,6 +28,7 @@ npx eslint src scripts src_editor thinking_data
 npm test                   # the learning logic
 node thinking_data/scripts/check-words.mjs    # after changing words
 node thinking_data/scripts/check-app.mjs      # after changing the app
+node thinking_data/scripts/check-android.mjs  # after npm run android:build, in its own emulator
 ```
 
 - The version is in `package.json`. `.husky/pre-commit` raises the patch number on every commit and runs `npx cap sync android`. Gradle and electron-builder read `package.json` themselves, so do not raise the version by hand, except for minor and major.
@@ -38,6 +39,7 @@ node thinking_data/scripts/check-app.mjs      # after changing the app
 
 - `src/components/App` owns the state: theme, language, pair, topic, mode. It loads the list of topics and the words, and shuffles the words. `Menu` changes the state and saves it to `localStorage` (`app-theme`, `app-lang`, `app-lang-pair`, `app-topic`, `app-learn-type`).
 - `FlipCards` and `TranslationQuiz` are the two learning modes. Both get `words`, already shuffled, and the languages `from` and `to`; a new mode gets the same and is added to the list in `App` and to `learnTypes`.
+- `src/backButton.js`: the Android "Back". It needs the plugin `@capacitor/app`, so Android is built after `cap sync`, not `cap copy`: only `sync` adds plugins.
 - `src/learning.js`: the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
 - `SmartFitText` picks a font size with which the text fits the card.
 - `src/assets/settings.json`: languages, pairs, themes, modes and names of genders, for the languages that have them.

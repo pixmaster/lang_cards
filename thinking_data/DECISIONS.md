@@ -26,6 +26,9 @@ This file describes the present: when a decision changes, correct it here instea
 
 ## Behavior
 
+- **"Back" on Android closes an open menu; otherwise it works as the system wants.** The app takes the button over only while a menu is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
+- **The app works upright and sideways.** On a low screen the card gets lower, and the variants of the quiz stand in one row.
+- **No `stretch` in the styles:** WebView knows it only since version 138, and an old phone may have an older one.
 - **Learning logic is apart from the components,** in `src/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.
 - **The quiz has exactly one right answer.** Words with the same question or the same answer are not offered together: «Сколько времени?» and «Который час?» are both «Koľko je hodín?».
 - **Changing the pair opens its first topic.** The topic is saved by its number, which means nothing in another pair.

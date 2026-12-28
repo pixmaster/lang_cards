@@ -9,30 +9,40 @@ const SmartFitText = ({ children, maxFont = 3.2, minFont = 0.8, className, text,
 	const [computedFontSize, setComputedFontSize] = useState(maxFont);
 	const [animate, setAnimate] = useState(false);
 
-	useEffect(() => {
+	const fitText = () => {
 		const container = containerRef.current;
 		const hiddenText = hiddenTextRef.current;
+		let current = maxFont;
 
-		if (!container || !hiddenText) {
-			return;
+		hiddenText.style.fontSize = `${maxFont}rem`;
+
+		while ((hiddenText.offsetWidth > container.clientWidth || hiddenText.offsetHeight > container.clientHeight) && current > minFont) {
+			current -= 0.05;
+			hiddenText.style.fontSize = `${current}rem`;
 		}
 
+		setComputedFontSize(current);
+	};
+
+	useEffect(() => {
 		setAnimate(false);
 
-		setTimeout(() => {
-			let current = maxFont;
-
-			hiddenText.style.fontSize = `${maxFont}rem`;
-
-			while ((hiddenText.offsetWidth > container.clientWidth || hiddenText.offsetHeight > container.clientHeight) && current > minFont) {
-				current -= 0.05;
-				hiddenText.style.fontSize = `${current}rem`;
-			}
-
-			setComputedFontSize(current);
+		const timer = setTimeout(() => {
+			fitText();
 			setAnimate(true);
 		}, 150);
+
+		return () => clearTimeout(timer);
 	}, [text]);
+
+	// The card changes its size when the phone is turned.
+	useEffect(() => {
+		const observer = new ResizeObserver(fitText);
+
+		observer.observe(containerRef.current);
+
+		return () => observer.disconnect();
+	}, []);
 
 	const textStyle = {
 		fontSize: `${computedFontSize}rem`,

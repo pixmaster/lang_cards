@@ -1,5 +1,5 @@
 // Checks the app in Edge or Chrome without a window: cards, the quiz, changing the pair, a saved state that does not
-// fit, fast clicks. Takes about 5 seconds.
+// fit, fast clicks, a phone held sideways. Takes about 5 seconds.
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
 // DIST=folder checks another build, to compare with. BROWSER=path sets the browser.
@@ -22,6 +22,7 @@ const browserPath = [
 const readSet = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).words;
 const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
+const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
 
 let failed = 0;
@@ -136,6 +137,24 @@ const openApp = async (browser, url, saved) => {
 
 	return {
 		errors, run, card, menu, click,
+		/** Turns the page into the screen of a phone. */
+		phone: async (width, height) => {
+			await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+			await sleep(400);
+		},
+		/** What does not fit: elements beyond the edge of the screen and a word larger than the card. */
+		misfits: () => run(`(() => {
+			const outside = [...document.querySelectorAll('.menubar-root, .flipcard, .card, .variant, .change-word-button')].filter((item) => {
+				const box = item.getBoundingClientRect();
+				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
+			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
+			const text = document.querySelector('.smartfittext-hidden-text');
+			if (text.offsetHeight > text.parentElement.clientHeight) {
+				outside.push('word "' + text.innerText + '"');
+			}
+			return outside;
+		})()`),
 		next: () => click('.change-word-button', 'Дальше'),
 		reload: async () => {
 			await send('Page.reload');
@@ -157,6 +176,27 @@ const openApp = async (browser, url, saved) => {
 			look();
 		})`)
 	};
+};
+
+// The topic with the longest texts.
+const longWords = { 'app-topic': String(topics.findIndex(topic => topic.file === 'question_sentences.json')) };
+
+/** Goes through the words on the screens of a common phone and of a small one, without the system bars. */
+const fitsOnPhone = async (app, pause) => {
+	const wrong = [];
+
+	for (const [width, height] of [[411, 850], [360, 590], [860, 363], [640, 312]]) {
+		await app.phone(width, height);
+		for (let i = 0; i < 6; i++) {
+			const misfits = await app.misfits();
+
+			misfits.length && wrong.push({ screen: `${width}x${height}`, misfits });
+			await app.next();
+			await sleep(pause);
+		}
+	}
+
+	return [!wrong.length, wrong.slice(0, 3)];
 };
 
 const checks = {
@@ -212,6 +252,8 @@ const checks = {
 
 		return [translate(general, 'ru', 'en', card), { card, menu: await app.menu() }];
 	}],
+	'cards fit on a phone, upright and sideways': [longWords, async app => fitsOnPhone(app, 200)],
+	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, async app => fitsOnPhone(app, 200)],
 	'an English word has no gender, a Russian one has': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
 		const gender = () => app.run(`document.querySelector('.gender')?.innerText ?? null`);
 		const front = await gender();
