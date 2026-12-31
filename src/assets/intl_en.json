@@ -21,6 +21,7 @@
   "known": "I know it",
   "unknown": "I don't know",
   "more": "More words",
+  "nextTopic": "Next topic",
   "roundResult": "Known at once: {known} of {total}",
   "roundEnd": "You have looked through the words",
   "learned": "Learned: {learned} of {total}",

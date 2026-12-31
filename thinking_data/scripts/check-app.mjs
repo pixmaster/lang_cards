@@ -2,10 +2,11 @@
 // not fit, fast clicks, small and sideways screens. Takes about 10 seconds.
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
-// DIST=folder checks another build, to compare with. BROWSER=path sets the browser.
+// DIST=folder checks another build, to compare with. BROWSER=path sets the browser. SHOTS=folder saves pictures of the
+// result of a round on the screens of phones.
 /* eslint-disable no-console */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -172,7 +173,7 @@ const openApp = async (browser, url, saved) => {
 		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
 		 * read. The title of the topic is cut on purpose. */
 		misfits: () => run(`(() => {
-			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *')].filter((item) => {
+			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *, .next-topic, .next-topic-title')].filter((item) => {
 				const box = item.getBoundingClientRect();
 				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
 			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
@@ -182,8 +183,16 @@ const openApp = async (browser, url, saved) => {
 					outside.push('word "' + text.innerText + '"' + (small ? ' is too small' : ''));
 				}
 			}
+			const result = document.querySelector('.round-end')?.getBoundingClientRect();
+			for (const item of document.querySelectorAll('.round-end > *')) {
+				const box = item.getBoundingClientRect();
+				if (box.top < result.top || box.bottom > result.bottom || box.height < 3) {
+					outside.push('in the result: ' + (item.innerText || item.className));
+				}
+			}
 			return outside;
 		})()`),
+		shot: async file => writeFileSync(file, (await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
 		next: () => click('.change-word-button', 'Дальше'),
 		/** Turns the card over and answers. */
 		answer: async (known) => {
@@ -220,6 +229,21 @@ const openApp = async (browser, url, saved) => {
 /** Two words to review, in two topics, and one that has been started but is not due. */
 const startedCards = [animals[0], phrases[0], animals[1]];
 const reviewed = progressOf(startedCards, [today, today - 3, today + 1].map(due => ({ ru: { level: 1, due } })));
+
+/** The titles of a group as the list shows them. */
+const titlesOf = group => topics.filter(topic => topic.group === group).map(topic => topic.title.ru).sort((a, b) => a.localeCompare(b, 'ru'));
+const fileOf = title => `ru-sk/${topics.find(topic => topic.title.ru === title).file}`;
+/** Every word of a set has been answered and none is due. */
+const allWaiting = words => progressOf(words, words.map(() => ({ ru: { level: 2, due: today + 2 } })));
+
+/** Goes to the result of the round without answering. */
+const toRoundEnd = async (app) => {
+	for (let i = 0; i < 25 && !await app.run(`!!document.querySelector('.round-end')`); i++) {
+		await app.run(`document.querySelector('.change-word-button.next').click()`);
+		await sleep(30);
+	}
+};
+const nextTitle = app => app.run(`document.querySelector('.next-topic-title')?.innerText ?? null`);
 
 // The topic with the longest texts.
 const longWords = { 'app-topic': 'b1_descriptions.json' };
@@ -423,6 +447,76 @@ const checks = {
 
 		return [await app.card() && started === animals.length && results[0].startsWith('Вспомнили сразу: 15 из 15') && results[4].includes('Можно продолжать'), { results, started }];
 	}],
+	'after a round one can go on with the next topic, and one with nothing to do is skipped': [
+		allWaiting(readSet(fileOf(titlesOf('words-a1')[titlesOf('words-a1').indexOf('Животные') + 1]))),
+		async (app) => {
+			const titles = titlesOf('words-a1');
+			const expected = titles[titles.indexOf('Животные') + 2];
+
+			await toRoundEnd(app);
+			const offered = await nextTitle(app);
+
+			await app.click('.next-topic');
+			await sleep(400);
+			const title = (await app.topBar())['.topic-button-title'];
+			const card = await app.card();
+
+			await app.reload();
+			const kept = (await app.topBar())['.topic-button-title'];
+
+			return [offered === expected && title === expected && kept === expected && translate(readSet(fileOf(expected)), 'ru', 'sk', card), { expected, offered, title, card, kept }];
+		}
+	],
+	'after the last topic of a group comes the first one of the next group': [{ 'app-topic': fileOf(titlesOf('words-a1').at(-1)).slice(6) }, async (app) => {
+		await toRoundEnd(app);
+		await app.click('.next-topic', titlesOf('words-a2')[0]);
+		await sleep(400);
+		const topBar = await app.topBar();
+
+		return [topBar['.topic-button-title'] === titlesOf('words-a2')[0] && topBar['.topic-button-group'] === 'Слова A2', topBar];
+	}],
+	'after a review one can go on with the current topic': [reviewed, async (app) => {
+		await app.click('.topic-button');
+		await app.click('.review-button');
+		await sleep(400);
+		await toRoundEnd(app);
+		await app.click('.next-topic', 'Животные');
+		await sleep(400);
+		const topBar = await app.topBar();
+
+		return [topBar['.topic-button-title'] === 'Животные' && await app.card(), topBar];
+	}],
+	'a pair with one topic offers no other one': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
+		await toRoundEnd(app);
+		const [ended, offered] = [await app.run(`!!document.querySelector('.round-end')`), await nextTitle(app)];
+
+		return [ended && offered === null, { ended, offered }];
+	}],
+	'the result of a round with the longest texts fits on a phone': [
+		{ ...allWaiting(readSet('ru-sk/adjectives_1.json')), 'app-topic': 'adjectives_1.json' },
+		async (app) => {
+			const wrong = [];
+
+			await app.stopAnimation();
+			await toRoundEnd(app);
+			// The longest title of all, whatever topic is the next one.
+			const longest = topics.map(topic => topic.title.ru).sort((a, b) => b.length - a.length)[0];
+
+			await app.run(`document.querySelector('.next-topic-title').textContent = ${JSON.stringify(longest)}`);
+			for (const [width, height] of [[411, 850], [360, 590], [860, 363], [640, 312]]) {
+				await app.phone(width, height);
+				const misfits = await app.misfits();
+				const done = await app.run(`document.querySelector('.round-end').innerText.includes('Можно продолжать')`);
+
+				(misfits.length || !done) && wrong.push({ screen: `${width}x${height}`, misfits, done });
+				if (process.env.SHOTS) {
+					await app.shot(path.join(process.env.SHOTS, `round-end-${width}x${height}.png`));
+				}
+			}
+
+			return [!wrong.length, wrong];
+		}
+	],
 	'only the first choice in the quiz counts': [{ 'app-learn-type': '1' }, async (app) => {
 		const word = await app.card();
 		const right = translate(animals, 'ru', 'sk', word);

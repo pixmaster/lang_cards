@@ -45,6 +45,26 @@ export const topicProgress = (words, recordOf, today) => {
 /** The words of all the topics that have been answered at least once. The words to review are among them. */
 export const startedWords = (sets, recordOf) => sets.flatMap(({ words }) => words).filter(word => recordOf(word));
 
+/**
+ * The topic to offer after a round: the next one in the list that has new words or words to review, and after the last
+ * the first. When there is none, simply the next one. A review is not a topic, so after it the current topic may come too.
+ * `wordsOf` has the words by the file of the set; a topic that is not in it yet is offered as it is.
+ */
+export const nextTopic = (topics, current, { reviewing, wordsOf, recordOf, today }) => {
+	const at = topics.findIndex(({ file }) => file === current);
+	const queue = [...topics.slice(at), ...topics.slice(0, at)].slice(reviewing ? 0 : 1);
+	const hasWork = ({ file }) => {
+		if (!wordsOf[file]) {
+			return true;
+		}
+		const { fresh, due } = topicProgress(wordsOf[file], recordOf, today);
+
+		return fresh + due > 0;
+	};
+
+	return queue.find(hasWork) ?? queue[0];
+};
+
 /** First the words that are due, then the new ones. When there are none, any others: learning never has to stop. */
 const pickWords = (queue, recordOf, today) => {
 	const due = queue.filter(word => recordOf(word)?.due <= today);

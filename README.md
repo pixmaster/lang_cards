@@ -9,7 +9,7 @@ Try it in the browser: https://pixmaster.github.io/lang_cards/
 - **Cross-Platform:** Single codebase running seamlessly on Web, Desktop, and Mobile.
 - **Built-in Editor:** Dedicated `src_editor` module to easily create, modify, and manage your custom card decks.
 - **Native-Like Mobile Experience:** Deep integration with Android system APIs via Capacitor.
-- **Progress:** The app remembers the answers and brings a word back when it is time to review it. It suggests and does not limit: there are always more words. The progress stays on the device.
+- **Progress:** The app remembers the answers and brings a word back when it is time to review it. It suggests and does not limit: there are always more words, in the same topic or in the next one. The progress stays on the device.
 
 ## Tech Stack
 

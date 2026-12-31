@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerCard, dayNumber, nextRound, roundResult, startedWords, startRound, topicProgress, updateRecord, wordKey } from './progress.js';
+import { answerCard, dayNumber, nextRound, nextTopic, roundResult, startedWords, startRound, topicProgress, updateRecord, wordKey } from './progress.js';
 
 const TODAY = 20000;
 
@@ -139,6 +139,42 @@ test('topicProgress counts new, due and learned words', () => {
 	const { recordOf } = recordsOf(words, { 0: { level: 4, due: TODAY + 20 }, 1: { level: 0, due: TODAY }, 2: { level: 2, due: TODAY + 1 } });
 
 	assert.deepEqual(topicProgress(words, recordOf, TODAY), { total: 4, fresh: 1, due: 1, learned: 1, done: 6 / 16 });
+});
+
+test('the next topic is the next one in the list with something to do, and the first one comes after the last', () => {
+	const words = makeWords(8);
+	const topics = ['a', 'b', 'c', 'd'].map(file => ({ file }));
+	const wordsOf = Object.fromEntries(topics.map(({ file }, i) => [file, words.slice(i * 2, i * 2 + 2)]));
+	const waiting = { level: 2, due: TODAY + 1 };
+	const next = (current, records) => nextTopic(topics, current, { wordsOf, recordOf: recordsOf(words, records).recordOf, today: TODAY }).file;
+
+	assert.equal(next('a', {}), 'b');
+	assert.equal(next('d', {}), 'a');
+	assert.equal(next('a', { 2: waiting, 3: waiting }), 'c');
+	assert.equal(next('a', { 2: waiting }), 'b');
+	assert.equal(next('a', { 2: waiting, 3: { level: 1, due: TODAY } }), 'b');
+	assert.equal(next('c', { 0: waiting, 1: waiting, 6: waiting, 7: waiting }), 'b');
+});
+
+test('there is always a next topic, except when the topic is the only one', () => {
+	const words = makeWords(4);
+	const topics = [{ file: 'a' }, { file: 'b' }];
+	const { recordOf } = recordsOf(words, Object.fromEntries(words.map((_, i) => [i, { level: 4, due: TODAY + 9 }])));
+	const known = { wordsOf: { a: words.slice(0, 2), b: words.slice(2) }, recordOf, today: TODAY };
+
+	assert.equal(nextTopic(topics, 'a', known).file, 'b');
+	assert.equal(nextTopic(topics, 'a', { ...known, wordsOf: {} }).file, 'b'); // the words are not loaded yet
+	assert.equal(nextTopic([{ file: 'a' }], 'a', known), undefined);
+});
+
+test('after a review comes the current topic, if there is something to do in it', () => {
+	const words = makeWords(4);
+	const topics = [{ file: 'a' }, { file: 'b' }];
+	const wordsOf = { a: words.slice(0, 2), b: words.slice(2) };
+	const next = records => nextTopic(topics, 'a', { reviewing: true, wordsOf, recordOf: recordsOf(words, records).recordOf, today: TODAY }).file;
+
+	assert.equal(next({ 0: { level: 1, due: TODAY + 1 } }), 'a');
+	assert.equal(next({ 0: { level: 1, due: TODAY + 1 }, 1: { level: 1, due: TODAY + 1 } }), 'b');
 });
 
 test('a review takes the words that are due from all topics, then goes on with the other started ones, never with new ones', () => {

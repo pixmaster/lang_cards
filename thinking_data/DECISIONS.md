@@ -46,6 +46,7 @@ This file describes the present: when a decision changes, correct it here instea
 ## Progress
 
 - **It suggests and never stops the learner.** After a round there are always more words, also when all of them are done for today, and nothing says "enough for today". Words to review are shown as a number at the topic, not as a duty. The author: some people can do more, and some have a good day today.
+- **After a round one can go on with the next topic** or with more words of the same one. It is a button and never happens by itself: whether to finish a topic is up to the learner. The next topic is the next one in the list, as the list shows it, and after the last topic of a group comes the next group. Topics with nothing new and nothing to review today are skipped, unless all of them are like that. After a review the topic that was open before it is offered first.
 - **Rounds of 15 words,** because a round is easier to finish than a topic of 44. If fewer than 5 words would be left, they join the round. First the words that are due, then the new ones, then any others.
 - **A word is learned after four right answers in a row,** which bring it back in 1, 3 and 7 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
 - **A right answer ahead of time changes nothing:** remembering a word five minutes later does not show that it is learned. A wrong one always counts.

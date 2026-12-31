@@ -28,5 +28,10 @@ export const groupOf = topic => (groups.includes(topic.group) ? topic.group : gr
 /** The title in the language of the interface. A pair has titles only in its own two languages. */
 export const topicTitle = (topic, lang) => topic.title[lang] ?? Object.values(topic.title)[0];
 
+/** The topics in the order of the list: by group, and by name in a group. */
+export const sortTopics = (topics, lang) => groups.flatMap(group => topics
+	.filter(topic => groupOf(topic) === group)
+	.sort((a, b) => topicTitle(a, lang).localeCompare(topicTitle(b, lang), lang)));
+
 /** Puts values into a translated text: "{known} из {total}". */
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]);

@@ -21,6 +21,7 @@
   "known": "Помню",
   "unknown": "Не помню",
   "more": "Ещё слова",
+  "nextTopic": "Следующая тема",
   "roundResult": "Вспомнили сразу: {known} из {total}",
   "roundEnd": "Слова просмотрены",
   "learned": "Выучено: {learned} из {total}",

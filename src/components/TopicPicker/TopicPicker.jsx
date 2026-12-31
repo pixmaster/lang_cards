@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 
 import { groups } from '@assets/settings.json';
-import { fill, groupOf, topicTitle } from '@/helpers.js';
+import { fill, groupOf, sortTopics, topicTitle } from '@/helpers.js';
 import { useTranslations } from '@/i18n.js';
 import { dayNumber, startedWords, topicProgress } from '@/progress.js';
 
@@ -36,10 +36,9 @@ const TopicPicker = ({ topics, topic, reviewing, sets, uiLang, recordOf, onChoos
 
 	const isCurrent = file => !reviewing && file === topic.file;
 	const present = groups.filter(name => topics.some(item => groupOf(item) === name));
-	const shown = topics
+	const shown = sortTopics(topics, uiLang)
 		.filter(item => groupOf(item) === group)
-		.map(item => ({ ...item, name: topicTitle(item, uiLang) }))
-		.sort((a, b) => a.name.localeCompare(b.name, uiLang));
+		.map(item => ({ ...item, name: topicTitle(item, uiLang) }));
 
 	const wordsOf = Object.fromEntries((sets ?? []).map(({ topic: { file }, words }) => [file, words]));
 	const { due } = topicProgress(startedWords(sets ?? [], recordOf), recordOf, dayNumber());

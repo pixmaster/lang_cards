@@ -21,6 +21,7 @@
   "known": "Viem",
   "unknown": "Neviem",
   "more": "Ďalšie slová",
+  "nextTopic": "Ďalšia téma",
   "roundResult": "Hneď ste vedeli: {known} z {total}",
   "roundEnd": "Slová ste si prezreli",
   "learned": "Naučené: {learned} z {total}",

@@ -10,7 +10,7 @@ import WordNav from '@components/WordNav';
  * Goes through the words in rounds and remembers the answers. `Mode` shows one card and asks. If the words are from
  * several topics, `setOf` gives the topic of a word: its name, and its words for the variants.
  */
-const Round = ({ mode: Mode, words, setOf, doneText, from, to, recordOf, saveRecord }) => {
+const Round = ({ mode: Mode, words, setOf, doneText, nextTitle, onNextTopic, from, to, recordOf, saveRecord }) => {
 	const [round, setRound] = useState(() => startRound(words, recordOf, dayNumber()));
 	// A number of its own for every card shown, even if it is the same word again, and the direction it comes from.
 	const [{ turn, step }, setTurn] = useState({ turn: 0, step: 0 });
@@ -37,7 +37,17 @@ const Round = ({ mode: Mode, words, setOf, doneText, from, to, recordOf, saveRec
 	const nav = <WordNav position={position} count={cards.length} nextLabel={card ? translations.next : translations.more} onChange={move} />;
 
 	if (!card) {
-		return <RoundEnd result={roundResult(round)} progress={topicProgress(words, recordOf, dayNumber())} doneText={doneText}>{nav}</RoundEnd>;
+		return (
+			<RoundEnd
+				result={roundResult(round)}
+				progress={topicProgress(words, recordOf, dayNumber())}
+				doneText={doneText}
+				nextTitle={nextTitle}
+				onNextTopic={onNextTopic}
+			>
+				{nav}
+			</RoundEnd>
+		);
 	}
 
 	const set = setOf?.(card.word);

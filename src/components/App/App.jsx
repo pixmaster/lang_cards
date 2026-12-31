@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 
 import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
 
-import { getJSON, getTranslations, groupOf, resolveLang, topicTitle } from '@/helpers.js';
+import { getJSON, getTranslations, groupOf, resolveLang, sortTopics, topicTitle } from '@/helpers.js';
 import { TranslationContext } from '@/i18n.js';
 import { shuffle, translationLang } from '@/learning.js';
-import { startedWords } from '@/progress.js';
+import { dayNumber, nextTopic, startedWords } from '@/progress.js';
 import { useAllSets } from '@/useAllSets.js';
 import { useProgress } from '@/useProgress.js';
 import { useSaved } from '@/useSaved.js';
@@ -141,6 +141,13 @@ const App = () => {
 		setReviewing(Boolean(review) && startedWords(allSets, word => progress.recordOf(word, to)).length > 0);
 	};
 
+	const next = nextTopic(sortTopics(topics, uiLang), topic.file, {
+		reviewing: Boolean(review),
+		wordsOf: Object.fromEntries((allSets ?? []).map(({ topic: { file }, words }) => [file, words])),
+		recordOf,
+		today: dayNumber()
+	});
+
 	const material = review ?
 		{
 			key: 'review',
@@ -176,6 +183,8 @@ const App = () => {
 						words={material.words}
 						setOf={material.setOf}
 						doneText={material.doneText}
+						nextTitle={next && topicTitle(next, uiLang)}
+						onNextTopic={() => chooseTopic(next.file)}
 						from={lang}
 						to={to}
 						recordOf={recordOf}
