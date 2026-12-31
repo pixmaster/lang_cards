@@ -5,11 +5,8 @@ import { genders, groups } from '@assets/settings.json';
 import { matchGenders } from '../../../scripts/lib/genders.js';
 import { copyTable, readClipboardRows } from '../clipboard.js';
 
-// Gender codes shared by every language that has genders in settings.json (M / F / N / P).
-const GENDER_CODES = ['', ...Object.keys(genders.ru ?? { M: 1, F: 1, N: 1, P: 1 })];
-
 export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) => {
-	const { langs, title, group, words } = doc;
+	const { langs, title, group, phrases, words } = doc;
 
 	const notify = (msg, ok = true) => onStatus?.(msg, ok ? 'ok' : 'err');
 
@@ -162,6 +159,13 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 					<option value="">— choose —</option>
 					{groups.map(name => <option key={name} value={name}>{name}</option>)}
 				</select>
+				<label class="title-label" for="phrases">Phrases, not words</label>
+				<input
+					id="phrases"
+					type="checkbox"
+					checked={phrases}
+					onChange={event => onChange({ ...doc, phrases: event.target.checked })}
+				/>
 			</div>
 
 			<table class="words">
@@ -199,7 +203,7 @@ export const WordEditor = ({ file, doc, onChange, onSave, onDelete, onStatus }) 
 														setWord(index, lang, 'gender', event.target.value)
 													}
 												>
-													{GENDER_CODES.map(code => (
+													{['', ...genders[lang]].map(code => (
 														<option key={code} value={code}>
 															{code || '—'}
 														</option>

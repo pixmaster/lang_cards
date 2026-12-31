@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Описания и впечатления", "sk": "Opisy a dojmy"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Погода такая, что с обеда как будто ночь", "gender": null}, "sk": {"word": "Počasie je také, že je od obeda akoby noc", "gender": null}},
     {"ru": {"word": "На улице так темно, как будто уже вечер", "gender": null}, "sk": {"word": "Vonku je taká tma, akoby už bol večer", "gender": null}},

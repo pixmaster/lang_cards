@@ -35,11 +35,29 @@
   "progress": "Pokrok",
   "reset": "Vynulovať",
   "resetSure": "Naozaj vynulovať? Nedá sa to vrátiť",
+  "scope": "Ako sa učiť",
+  "scopes": {
+    "topics": "Podľa tém",
+    "all": "Všetky slová"
+  },
+  "allWordsText": "Slová a frázy zo všetkých tém v náhodnom poradí, ale v rôznych kolách. Pokrok, smer, režim a jazyky sú tu vlastné, oddelené od tém.",
+  "allWordsDone": "Všetky slová ste už videli. Môžete pokračovať.",
+  "start": "Učiť sa",
+  "blocks": {
+    "words": "Slová",
+    "phrases": "Frázy"
+  },
   "groups": {
     "words-a1": "Slová A1",
     "words-a2": "Slová A2",
     "phrases": "Frázy",
     "phrases-b1": "Frázy B1"
+  },
+  "genders": {
+    "M": "mužský",
+    "F": "ženský",
+    "N": "stredný",
+    "P": "množné"
   },
   "langs": {
     "ru": "ruština",

@@ -1,3 +1,46 @@
+/* Under the title, because next to it there is no space on a phone. */
+.panel-head .scopes {
+  box-sizing: border-box;
+  flex: 1 0 100%;
+  order: 1;
+  margin-top: 0.5rem;
+}
+
+.scopes .choice-item[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.all-words {
+  display: grid;
+  align-content: start;
+  gap: 1.2rem;
+}
+
+.all-words p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.all-words .topic-name {
+  font-weight: 700;
+}
+
+.all-words .topic-counts {
+  font-size: 0.85rem;
+}
+
+.start-button {
+  min-height: 3.2rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 .topics-head {
   display: grid;
   gap: 0.6rem;
@@ -76,6 +119,26 @@
 }
 
 @media (orientation: landscape) and (max-height: 30rem) {
+  .panel-head .scopes {
+    flex: 0 1 18rem;
+    order: 0;
+    margin: 0 0.8rem 0 auto;
+  }
+
+  .all-words {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1.2rem;
+  }
+
+  .all-words p,
+  .start-button {
+    grid-column: 1 / -1;
+  }
+
+  .start-button {
+    min-height: 2.6rem;
+  }
+
   .topics-head.with-review {
     grid-template-columns: 12rem minmax(0, 1fr);
   }

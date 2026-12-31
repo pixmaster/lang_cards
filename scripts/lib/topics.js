@@ -12,15 +12,15 @@ export const listSets = async (dir) => {
 		.sort((a, b) => a.localeCompare(b));
 };
 
-/** Writes topics.json from the titles and the groups of the sets. A set without a title is called by the name of its file. */
+/** Writes topics.json from what the sets say about themselves. A set without a title is called by the name of its file. */
 export const generateTopics = async (dir) => {
 	const topics = [];
 
 	for (const file of await listSets(dir)) {
-		const { langs, title, group } = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
+		const { langs, title, group, phrases } = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
 		const names = langs.map(lang => [lang, title?.[lang]?.trim() || path.basename(file, '.json')]);
 
-		topics.push({ title: Object.fromEntries(names), group, file });
+		topics.push({ title: Object.fromEntries(names), group, phrases, file });
 	}
 
 	await writeFile(path.join(dir, 'topics.json'), `${JSON.stringify(topics, null, 2)}\n`);

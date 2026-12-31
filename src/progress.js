@@ -1,7 +1,7 @@
 // What the app remembers about the words and which words it shows next. Without Preact, storage and timers.
 // Tests: progress.test.js.
 
-const INTERVALS = [0, 1, 3, 7, 30]; // in how many days a word of this level comes back
+const INTERVALS = [0, 1, 3, 7, 18, 30]; // in how many days a word of this level comes back
 const LEARNED = INTERVALS.length - 1;
 const ROUND = 15;
 const SHORTEST_ROUND = 5; // fewer words than this are added to the round before
@@ -65,26 +65,37 @@ export const nextTopic = (topics, current, { reviewing, wordsOf, recordOf, today
 	return queue.find(hasWork) ?? queue[0];
 };
 
-/** First the words that are due, then the new ones. When there are none, any others: learning never has to stop. */
-const pickWords = (queue, recordOf, today) => {
+/**
+ * First the words that are due, then the new ones. When there are none, any others: learning never has to stop. A round
+ * has words of one block, chosen at random. The chance is the same for all, otherwise a few phrases to review would hardly
+ * ever come while there are many new words.
+ */
+const pickWords = (queue, recordOf, today, blockOf) => {
 	const due = queue.filter(word => recordOf(word)?.due <= today);
 	const fresh = queue.filter(word => !recordOf(word));
-	const waiting = due.length + fresh.length ? [...due, ...fresh] : queue;
+	const candidates = due.length + fresh.length ? [...due, ...fresh] : queue;
+	const blocks = [...new Set(candidates.map(blockOf))];
+	const block = blocks[Math.floor(Math.random() * blocks.length)];
+	const waiting = candidates.filter(word => blockOf(word) === block);
 
 	return waiting.slice(0, waiting.length < ROUND + SHORTEST_ROUND ? waiting.length : ROUND);
 };
 
-/** A round: the cards to go through, the position among them and all the words of the topic, the last shown at the end. */
-export const startRound = (queue, recordOf, today) => ({
+/**
+ * A round: the cards to go through, the position among them and all the words of the topic, the last shown at the end.
+ * `blockOf` gives the block of a word, if there are several, such as words and phrases.
+ */
+export const startRound = (queue, recordOf, today, blockOf = () => null) => ({
 	queue,
-	cards: pickWords(queue, recordOf, today).map(word => ({ word })),
+	blockOf,
+	cards: pickWords(queue, recordOf, today, blockOf).map(word => ({ word })),
 	position: 0
 });
 
-export const nextRound = ({ queue, cards }, recordOf, today) => {
+export const nextRound = ({ queue, blockOf, cards }, recordOf, today) => {
 	const shown = new Set(cards.map(({ word }) => word));
 
-	return startRound([...queue.filter(word => !shown.has(word)), ...shown], recordOf, today);
+	return startRound([...queue.filter(word => !shown.has(word)), ...shown], recordOf, today, blockOf);
 };
 
 /**

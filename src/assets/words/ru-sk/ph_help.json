@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Здоровье и помощь", "sk": "Zdravie a pomoc"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Вы понимаете?", "gender": null}, "sk": {"word": "Rozumiete?", "gender": null}},
     {"ru": {"word": "Что это значит?", "gender": null}, "sk": {"word": "Čo to znamená?", "gender": null}},

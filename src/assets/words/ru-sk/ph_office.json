@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Банк, почта и документы", "sk": "Banka, pošta a úrady"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Мне нужно оформить документы", "gender": null}, "sk": {"word": "Potrebujem vybaviť dokumenty", "gender": null}},
     {"ru": {"word": "Заполните этот бланк, пожалуйста", "gender": null}, "sk": {"word": "Vyplňte toto tlačivo, prosím", "gender": null}},

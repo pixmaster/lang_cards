@@ -103,6 +103,40 @@ test('skipped words do not come again before the others', () => {
 	assert.ok(shown(second).every(word => !shown(first).includes(word)));
 });
 
+test('a round has either words or phrases, chosen at random', () => {
+	const words = makeWords(100);
+	const { recordOf } = recordsOf(words);
+	const blockOf = word => (words.indexOf(word) < 80 ? 'words' : 'phrases');
+	const chosen = { words: 0, phrases: 0 };
+
+	for (let i = 0; i < 200; i++) {
+		const blocks = new Set(shown(startRound(words, recordOf, TODAY, blockOf)).map(blockOf));
+
+		assert.equal(blocks.size, 1);
+		chosen[[...blocks][0]]++;
+	}
+	// The same chance, although there are fewer phrases: about 100 of 200, and less than 50 practically never happens.
+	assert.ok(chosen.words > 50 && chosen.phrases > 50, JSON.stringify(chosen));
+});
+
+test('answered words do not come again until all are seen, also after a restart, whatever the rounds have', () => {
+	const words = makeWords(60);
+	const { map, recordOf } = recordsOf(words);
+	const blockOf = word => (words.indexOf(word) < 50 ? 'words' : 'phrases');
+	let round = startRound(words, recordOf, TODAY, blockOf);
+	let rounds = 0;
+
+	for (; map.size < 60; rounds++) {
+		assert.equal(new Set(shown(round).map(blockOf)).size, 1);
+		assert.ok(shown(round).every(word => !map.has(word)));
+		const ended = play(round, map, round.cards.map(() => true));
+
+		// After every second round the app is opened again: it knows only the saved answers, and the order is another.
+		round = rounds % 2 ? startRound([...words].reverse(), recordOf, TODAY, blockOf) : nextRound(ended, recordOf, TODAY);
+	}
+	assert.equal(rounds, 5); // four of words, 15, 15, 15 and 5, and one of phrases: when they are over, the words go on
+});
+
 test('a word that was not known comes again after three others, until it is known', () => {
 	const words = makeWords(6);
 	const { map, recordOf } = recordsOf(words);

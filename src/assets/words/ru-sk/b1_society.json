@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Общество", "sk": "Spoločnosť"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Раньше жизнь была проще", "gender": null}, "sk": {"word": "Kedysi bol život jednoduchší", "gender": null}},
     {"ru": {"word": "В наше время всё очень быстро меняется", "gender": null}, "sk": {"word": "V dnešnej dobe sa všetko veľmi rýchlo mení", "gender": null}},

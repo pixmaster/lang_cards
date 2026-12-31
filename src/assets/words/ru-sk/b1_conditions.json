@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Условные предложения", "sk": "Podmienkové vety"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Если бы я знал, то поехал бы на такси", "gender": null}, "sk": {"word": "Keby som to vedel, išiel by som taxíkom", "gender": null}},
     {"ru": {"word": "Если бы у меня было время, я бы пришёл", "gender": null}, "sk": {"word": "Keby som mal čas, prišiel by som", "gender": null}},

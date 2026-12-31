@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Планы и свободное время", "sk": "Plány a voľný čas"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Что сегодня идёт в кино?", "gender": null}, "sk": {"word": "Čo dnes dávajú v kine?", "gender": null}},
     {"ru": {"word": "Два билета на вечерний сеанс, пожалуйста", "gender": null}, "sk": {"word": "Dve vstupenky na večerné predstavenie, prosím", "gender": null}},

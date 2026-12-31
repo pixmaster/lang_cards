@@ -37,21 +37,22 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 
 ## Architecture
 
-- `src/components/App` owns the state: theme, pair, language of the questions, language of the interface, topic, mode. It loads the list of topics and the words, and shuffles the words. `useSaved` keeps the state in `localStorage` (`app-theme`, `app-lang-pair`, `app-lang`, `app-ui-lang`, `app-topic`, `app-learn-type`).
+- `src/components/App` owns the state: theme, language of the interface, scope, topic, and for each scope the pair, language of the questions and mode. It loads the list of topics and the words, and shuffles the words. `useSaved` keeps the state in `localStorage` (`app-theme`, `app-ui-lang`, `app-scope`, `app-topic`).
+- A scope is `topics` (one topic at a time) or `all` (all words of the pair). They must not share anything: `src/useChoices.js` is called once for each and keeps its pair, language, mode and progress under its own prefix, `app-` for the topics and `app-all-` for all words (`app-lang-pair` and `app-all-lang-pair`, `…lang`, `…learn-type`, `…progress-<pair>`). In `all` a round has either words or phrases, at random (`pickWords` in `src/progress.js`).
 - `TopBar` has what is changed all the time: topic, mode, direction. `TopicPicker` and `Settings` open over the cards in a `Panel`, which is a `<dialog>`.
-- `Round` goes through the words of a topic, or of all topics when they are reviewed, in rounds, saves the answers and shows `RoundEnd` after each round, with the way to the next topic (`nextTopic` in `src/progress.js`). The learning modes, `FlipCards` and `TranslationQuiz`, show one card of it. A mode gets `word`, all the `words` of its topic, `note` (the name of the topic, only in a review), the languages `from` and `to`, `turn` (a new number for every card shown), `onAnswer` or `onAnswerAndNext`, and the navigation as `children`. A new mode is added to the list in `App`, to `learnTypes` and, with its name, to `intl_<lang>.json`.
+- `Round` goes through the words of a topic, or of all topics in a review and in the scope `all`, in rounds, saves the answers and shows `RoundEnd` after each round, with the way to the next topic (`nextTopic` in `src/progress.js`). The learning modes, `FlipCards` and `TranslationQuiz`, show one card of it. A mode gets `word`, all the `words` of its topic, `note` (the name of the topic, only when the words are of several topics), the languages `from` and `to`, `turn` (a new number for every card shown), `onAnswer` or `onAnswerAndNext`, and the navigation as `children`. A new mode is added to the list in `App`, to `learnTypes` and, with its name, to `intl_<lang>.json`.
 - `src/backButton.js`: the Android "Back". It needs the plugin `@capacitor/app`, so Android is built after `cap sync`, not `cap copy`: only `sync` adds plugins.
 - `src/learning.js` and `src/progress.js` (when a word comes back, what is in a round, which topic is next): the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
-- `src/useProgress.js`: what is known about the words, in `localStorage` under `app-progress-<pair>`: `{ "кот|kocúr": { "ru": { "level": 1, "due": 20816 } } }`, by the language of the question; `due` is the number of a day since 1970.
-- `src/useAllSets.js`: the words of all topics, loaded only when there is progress: for the counts in `TopicPicker` and for the review.
+- `src/useProgress.js`: what is known about the words, in `localStorage` under `app-progress-<pair>` or `app-all-progress-<pair>`: `{ "кот|kocúr": { "ru": { "level": 1, "due": 20816 } } }`, by the language of the question; `due` is the number of a day since 1970.
+- `src/useAllSets.js`: the words of all topics, loaded only when there is progress or in the scope `all`: for the counts in `TopicPicker`, the review and the rounds of all words.
 - `SmartFitText` picks a font size with which the text fits the card.
-- `src/assets/settings.json`: languages, pairs, themes, modes, groups of topics and names of genders, for the languages that have them.
+- `src/assets/settings.json`: languages, pairs, themes, modes, scopes, groups of topics, and the codes of genders for the languages that have them. No texts: the names are in `intl_<lang>.json`.
 - The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`.
 - `scripts/lib/`: what the scripts share with the word editor: the format of a set, the list of topics, genders for pasted words. Tests are next to it.
 - `src_editor/` is a separate local program: a Vite page and a Node server that writes the word files.
 
 ### Words
 
-- A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`, `group` is one of `groups` in `settings.json`.
+- A set is `src/assets/words/<pair>/<name>.json`, the format is in [src_editor/README.md](src_editor/README.md#file-format). `gender` is `M`, `F`, `N`, `P` or `null`, `group` is one of `groups` in `settings.json`, and a set of phrases has `"phrases": true`.
 - The app shows only the sets listed in `topics.json`. The editor regenerates that file on every save; after adding a file by hand, run `topics:generate`. A set without `title` is called by the name of its file.
 - To add a pair: a folder in `words/`, the pair in `pairLangs`, and for a new language also `langs`, `intl_<lang>.json` and, if it has genders, `genders`.

@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Работа и учёба", "sk": "Práca a štúdium"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Где вы работаете?", "gender": null}, "sk": {"word": "Kde pracujete?", "gender": null}},
     {"ru": {"word": "Какая у вас профессия?", "gender": null}, "sk": {"word": "Aké máte povolanie?", "gender": null}},

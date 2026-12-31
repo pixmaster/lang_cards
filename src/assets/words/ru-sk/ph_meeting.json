@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Знакомство", "sk": "Zoznámenie"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Как дела?", "gender": null}, "sk": {"word": "Ako sa máš?", "gender": null}},
     {"ru": {"word": "Как вас зовут?", "gender": null}, "sk": {"word": "Ako sa voláte?", "gender": null}},

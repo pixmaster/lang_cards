@@ -10,9 +10,8 @@ const read = (key) => {
 	}
 };
 
-/** What is known about the words of a pair, apart for each language of the questions. Kept in localStorage. */
-export const useProgress = (pairLang) => {
-	const key = `app-progress-${pairLang}`;
+/** What is known about the words of a pair, apart for each language of the questions. Kept in localStorage under `key`. */
+export const useProgress = (key, pairLang) => {
 	const [version, setVersion] = useState(0);
 	const [resets, setResets] = useState(0);
 	const saved = useMemo(() => read(key), [key, version]);

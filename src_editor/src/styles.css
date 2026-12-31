@@ -171,6 +171,11 @@ body {
 	font-size: 13px;
 }
 
+.meta-grid input[type='checkbox'] {
+	justify-self: start;
+	width: auto;
+}
+
 .title-label {
 	display: flex;
 	align-items: center;

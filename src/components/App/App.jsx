@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 
-import { themes, langs, pairLangs, learnTypes } from '@assets/settings.json';
+import { themes, langs, scopes } from '@assets/settings.json';
 
-import { getJSON, getTranslations, groupOf, resolveLang, sortTopics, topicTitle } from '@/helpers.js';
+import { blockOf, getJSON, getTranslations, groupOf, oneOf, resolveLang, sortTopics, topicTitle } from '@/helpers.js';
 import { TranslationContext } from '@/i18n.js';
 import { shuffle, translationLang } from '@/learning.js';
 import { dayNumber, nextTopic, startedWords } from '@/progress.js';
 import { useAllSets } from '@/useAllSets.js';
-import { useProgress } from '@/useProgress.js';
+import { useChoices } from '@/useChoices.js';
 import { useSaved } from '@/useSaved.js';
 
 import './style.css';
@@ -20,35 +20,33 @@ import TopBar from '@components/TopBar';
 import TopicPicker from '@components/TopicPicker';
 import TranslationQuiz from '@components/TranslationQuiz';
 
-const oneOf = values => saved => (values.includes(saved) ? saved : values[0]);
-
 const App = () => {
 	const [theme, setTheme] = useSaved('app-theme', oneOf(themes));
-	const [pairLang, setPairLang] = useSaved('app-lang-pair', oneOf(pairLangs));
-	const [savedLang, setLang] = useSaved('app-lang', saved => saved); // the language of the questions
+	const [scope, setScope] = useSaved('app-scope', oneOf(scopes)); // by topics or all words
+	const choices = { topics: useChoices('app'), all: useChoices('app-all') };
+	const { pairLang, setPairLang, lang, setLang, learnType, setLearnType, reviewing, setReviewing, progress } = choices[scope];
 	const [uiLang, setUiLang] = useSaved('app-ui-lang', saved => (langs.includes(saved) ? saved : resolveLang(navigator.language.slice(0, 2), pairLang)));
-	const [learnType, setLearnType] = useSaved('app-learn-type', saved => (learnTypes[saved] ? Number(saved) : 0));
 	const [savedTopic, setTopic] = useSaved('app-topic', saved => saved); // the file of the set
-	const progress = useProgress(pairLang);
 
 	const [panel, setPanel] = useState(null);
-	const [reviewing, setReviewing] = useState(false); // the words to review, from all topics, instead of one topic
 	const [wordSet, setWordSet] = useState(null);
 	const [topicsData, setTopicsData] = useState({ pairLang: null, topics: [] });
 	const [translations, setTranslations] = useState(null);
 
 	const { topics } = topicsData;
-	const lang = resolveLang(savedLang, pairLang);
+	const everything = scope === 'all';
 	const topic = topics.find(item => item.file === savedTopic) ?? topics[0]; // the saved one may not exist in this pair
 	const file = topicsData.pairLang === pairLang ? topic?.file : undefined; // the old topics stay until the new ones load
 	const recordOf = word => progress.recordOf(word, lang);
-	const allSets = useAllSets(pairLang, topics, topicsData.pairLang === pairLang && !progress.isEmpty);
+	const allSets = useAllSets(pairLang, topics, topicsData.pairLang === pairLang && (everything || !progress.isEmpty));
 
-	// Does not depend on the answers: they must not change the list while it is reviewed.
-	const review = useMemo(() => reviewing && allSets && {
-		words: shuffle(startedWords(allSets, recordOf)),
+	// Words of several topics: all of them, or those to review. Does not depend on the answers: they must not change the
+	// list while it is learned.
+	const mixed = useMemo(() => (everything || reviewing) && allSets && {
+		words: shuffle(everything ? allSets.flatMap(({ words }) => words) : startedWords(allSets, recordOf)),
 		setOf: new Map(allSets.flatMap(set => set.words.map(word => [word, set])))
-	}, [reviewing, allSets, lang]);
+	}, [everything, reviewing, allSets, lang]);
+	const review = !everything && mixed;
 
 	useEffect(() => {
 		document.body.className = `theme-${theme}`;
@@ -118,6 +116,15 @@ const App = () => {
 	const to = translationLang(pairLang.split('-'), lang);
 	const ready = wordSet?.id === `${pairLang}/${file}`;
 	const closePanel = () => setPanel(null);
+	const chooseScope = (next) => {
+		// The first time all words start with what is chosen in the topics. After that the two do not know of each other.
+		if (next === 'all' && !localStorage.getItem('app-all-lang-pair')) {
+			choices.all.setPairLang(pairLang);
+			choices.all.setLang(lang);
+			choices.all.setLearnType(learnType);
+		}
+		setScope(next);
+	};
 	const chooseTopic = (file) => {
 		setTopic(file);
 		setReviewing(false);
@@ -141,32 +148,39 @@ const App = () => {
 		setReviewing(Boolean(review) && startedWords(allSets, word => progress.recordOf(word, to)).length > 0);
 	};
 
-	const next = nextTopic(sortTopics(topics, uiLang), topic.file, {
+	const next = everything ? null : nextTopic(sortTopics(topics, uiLang), topic.file, {
 		reviewing: Boolean(review),
 		wordsOf: Object.fromEntries((allSets ?? []).map(({ topic: { file }, words }) => [file, words])),
 		recordOf,
 		today: dayNumber()
 	});
 
-	const material = review ?
+	const material = mixed ?
 		{
-			key: 'review',
-			words: review.words,
+			key: everything ? `all ${pairLang}` : 'review',
+			words: mixed.words,
 			setOf: (word) => {
-				const { topic, words } = review.setOf.get(word);
+				const { topic, words } = mixed.setOf.get(word);
 
 				return { title: topicTitle(topic, uiLang), words };
 			},
-			doneText: translations.reviewDone
+			blockOf: everything ? word => blockOf(mixed.setOf.get(word).topic) : undefined,
+			doneText: everything ? translations.allWordsDone : translations.reviewDone
 		} :
 		{ key: wordSet?.id, words: wordSet?.words, doneText: translations.topicDone };
+
+	let heading = { title: topicTitle(topic, uiLang), group: translations.groups[groupOf(topic)] };
+
+	if (everything || review) {
+		heading = { title: everything ? translations.scopes.all : translations.reviewTitle, group: translations.allTopics };
+	}
 
 	return (
 		<TranslationContext.Provider value={translations}>
 			<div class="app-holder">
 				<TopBar
-					title={review ? translations.reviewTitle : topicTitle(topic, uiLang)}
-					group={review ? translations.allTopics : translations.groups[groupOf(topic)]}
+					title={heading.title}
+					group={heading.group}
 					learnType={learnType}
 					setLearnType={setLearnType}
 					from={lang}
@@ -175,13 +189,14 @@ const App = () => {
 					openTopics={() => setPanel('topics')}
 					openSettings={() => setPanel('settings')}
 				/>
-				{(review || ready) && (
+				{(mixed || (ready && !everything)) && (
 					// The key starts a new round when the set or the language changes. Another mode goes on with the same round.
 					<Round
 						key={`${material.key} ${lang} ${progress.resets}`}
 						mode={[FlipCards, TranslationQuiz][learnType]}
 						words={material.words}
 						setOf={material.setOf}
+						blockOf={material.blockOf}
 						doneText={material.doneText}
 						nextTitle={next && topicTitle(next, uiLang)}
 						onNextTopic={() => chooseTopic(next.file)}
@@ -194,6 +209,9 @@ const App = () => {
 			</div>
 			{panel === 'topics' && (
 				<TopicPicker
+					scope={scope}
+					setScope={chooseScope}
+					pairLang={topicsData.pairLang}
 					topics={topics}
 					topic={topic}
 					reviewing={Boolean(review)}
@@ -207,6 +225,7 @@ const App = () => {
 			)}
 			{panel === 'settings' && (
 				<Settings
+					scope={scope}
 					pairLang={pairLang}
 					setPairLang={choosePair}
 					uiLang={uiLang}

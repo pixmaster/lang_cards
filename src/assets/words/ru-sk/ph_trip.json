@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Отель и поездка", "sk": "Hotel a cesta"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "У меня забронирован номер", "gender": null}, "sk": {"word": "Mám rezerváciu", "gender": null}},
     {"ru": {"word": "До какого часа нужно выехать?", "gender": null}, "sk": {"word": "Do koľkej hodiny je check-out?", "gender": null}},

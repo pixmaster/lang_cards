@@ -24,7 +24,7 @@ const ResetProgress = ({ pairName, hasProgress, onReset }) => {
 	);
 };
 
-const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, hasProgress, resetProgress, openLicenses, onClose }) => {
+const Settings = ({ scope, pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, hasProgress, resetProgress, openLicenses, onClose }) => {
 	const translations = useTranslations();
 	const pairName = pair => pair.split('-').map(code => translations.langs[code]).join(' – ');
 
@@ -58,7 +58,7 @@ const Settings = ({ pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, h
 					))}
 				</div>
 
-				<h3>{translations.progress}</h3>
+				<h3>{translations.progress} · {translations.scopes[scope]}</h3>
 				<ResetProgress key={pairLang} pairName={pairName(pairLang)} hasProgress={hasProgress} onReset={resetProgress} />
 
 				<button type="button" class="settings-wide licenses-button" onClick={openLicenses}>{translations.licenses}</button>

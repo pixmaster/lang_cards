@@ -28,6 +28,7 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
 - Per-word `word` + `gender` (`M` / `F` / `N` / `P`) editing for each language; gender only
   for languages listed in `genders` of `settings.json`.
 - Edit the `title` in each language and choose the `group`, under which the app lists the set.
+- Mark a set of phrases: the app does not mix them with single words.
 - Per-language copy/paste icons (next to each title) to move a word list to/from
   the clipboard in a spreadsheet-friendly format (Google Sheets, Excel):
   `↦` copy as row · `↧` copy as column · `↤` paste from row · `↥` paste from column. Pasted words keep their genders; for
@@ -56,3 +57,5 @@ Open http://localhost:4317. Press `q` then Enter to stop both.
   ]
 }
 ```
+
+A set of phrases also has `"phrases": true` after `group`. A set of words does not have the field.

@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Идиомы и выражения", "sk": "Frazeologizmy a idiómy"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Говорить как об стенку горох", "gender": null}, "sk": {"word": "Hovoriť ako hrach na stenu", "gender": null}},
     {"ru": {"word": "Вертится на языке", "gender": null}, "sk": {"word": "Mám to na jazyku", "gender": null}},

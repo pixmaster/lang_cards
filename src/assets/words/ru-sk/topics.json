@@ -29,6 +29,7 @@
       "sk": "Spojky a vedľajšie vety"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_clauses.json"
   },
   {
@@ -37,6 +38,7 @@
       "sk": "Podmienkové vety"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_conditions.json"
   },
   {
@@ -45,6 +47,7 @@
       "sk": "Opisy a dojmy"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_descriptions.json"
   },
   {
@@ -53,6 +56,7 @@
       "sk": "Formálne písanie"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_formal_letters.json"
   },
   {
@@ -61,6 +65,7 @@
       "sk": "Frazeologizmy a idiómy"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_idioms.json"
   },
   {
@@ -69,6 +74,7 @@
       "sk": "Názory a argumentácia"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_opinions.json"
   },
   {
@@ -77,6 +83,7 @@
       "sk": "Trpný rod a príčastia"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_passive.json"
   },
   {
@@ -85,6 +92,7 @@
       "sk": "Minulosť, ľútosť, plány"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_past_and_plans.json"
   },
   {
@@ -93,6 +101,7 @@
       "sk": "Nepriama reč"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_reported_speech.json"
   },
   {
@@ -101,6 +110,7 @@
       "sk": "Spoločnosť"
     },
     "group": "phrases-b1",
+    "phrases": true,
     "file": "b1_society.json"
   },
   {
@@ -253,6 +263,7 @@
       "sk": "Mesto a doprava"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_city.json"
   },
   {
@@ -261,6 +272,7 @@
       "sk": "Zoznamovanie a randenie"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_dates.json"
   },
   {
@@ -269,6 +281,7 @@
       "sk": "Plány a voľný čas"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_free.json"
   },
   {
@@ -277,6 +290,7 @@
       "sk": "Zdravie a pomoc"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_help.json"
   },
   {
@@ -285,6 +299,7 @@
       "sk": "Zoznámenie"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_meeting.json"
   },
   {
@@ -293,6 +308,7 @@
       "sk": "Banka, pošta a úrady"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_office.json"
   },
   {
@@ -301,6 +317,7 @@
       "sk": "Telefonovanie"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_phone.json"
   },
   {
@@ -309,6 +326,7 @@
       "sk": "Zdvorilé výrazy"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_polite.json"
   },
   {
@@ -317,6 +335,7 @@
       "sk": "V obchode a v kaviarni"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_shop.json"
   },
   {
@@ -325,6 +344,7 @@
       "sk": "Rozhovor a názory"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_talk.json"
   },
   {
@@ -333,6 +353,7 @@
       "sk": "Hotel a cesta"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_trip.json"
   },
   {
@@ -341,6 +362,7 @@
       "sk": "Práca a štúdium"
     },
     "group": "phrases",
+    "phrases": true,
     "file": "ph_work.json"
   },
   {

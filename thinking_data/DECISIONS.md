@@ -29,7 +29,7 @@ This file describes the present: when a decision changes, correct it here instea
 ## Words
 
 - **The word itself is its id,** there is no separate field. Take it together with the translation: one word is not enough, because «východ» is both «выход» and «восток», and «курица» is both «sliepka» and «kurča». The same pair in several sets is the same word. The cost: a corrected typo makes a new word, and its progress starts again.
-- **Words and phrases are in separate sets.** In a mixed set the quiz gives the answer away: one sentence among three words.
+- **Words and phrases are in separate sets.** In a mixed set the quiz gives the answer away: one sentence among three words. A set of phrases says so itself, with `"phrases": true`, and the app does not guess it from the group: groups are for the list and may change. `check-words.mjs` finds a group in which some sets have the mark and some do not.
 - **A word has one card in the whole pair.** Another meaning is another card: «izba» is «комната» in `home` and «номер» in `hotel`. `check-words.mjs` finds repeats.
 - **One text is not twice in a set.** Either synonyms share a card («sedačka / gauč»), or the translation says which one is meant («жить (в доме, в городе)» is «bývať»).
 - **Other forms of a word are left out:** «ponožka» next to «ponožky», «učiteľka» next to «učiteľ». Exceptions are words of their own, such as «priateľka».
@@ -50,8 +50,11 @@ This file describes the present: when a decision changes, correct it here instea
 - **Rounds of 15 words,** because a round is easier to finish than a topic of 44. If fewer than 5 words would be left, they join the round. First the words that are due, then the new ones, then any others.
 - **A word is learned after four right answers in a row,** which bring it back in 1, 3 and 7 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
 - **A right answer ahead of time changes nothing:** remembering a word five minutes later does not show that it is learned. A wrong one always counts.
+- **There are two scopes, by topics and all words,** with a switch at the top of the list of topics. "All words" is for those who do not want to choose: every topic of the pair, A2 and phrases too, in random order. There is no topic to choose in it, and no "Review today" either, because every round starts with the words that are due anyway.
+- **In "all words" a round has either words or phrases, chosen at random.** They never meet in a round, and there is no order of rounds: the author does not want one. The chance is the same for both, not by their number: otherwise a few phrases to review would hardly ever come while there are many new words. When there is nothing for today in one of the two, the other goes on.
+- **The scopes share nothing but the words:** each has its own progress, pair, direction and mode, and a reset clears only the one that is open. A word learned in a topic is new in "all words". Only the colors and the language of the interface are common, because they belong to the app. The first time "all words" opens with the pair, direction and mode of the topics, so that somebody who learns English does not get Slovak.
 - **"Review today" takes the words that are due from all topics.** It is an offer in the list of topics, quieter than a chosen topic, and it is not there when nothing is due. The main screen does not remind of it. After the words that are due, "More words" goes on with other words already started; new words come only from a topic.
-- **In a review the card names the topic of the word,** because the same word may have another translation in another topic: «izba» is «комната» and «номер». The variants of the quiz are from the topic of the word, so that a phrase does not stand among single words.
+- **In a review and in "all words" the card names the topic of the word,** because the same word may have another translation in another topic: «izba» is «комната» and «номер». The variants of the quiz are from the topic of the word, so that a phrase does not stand among single words.
 - **A review is not kept after a restart:** the app opens with the last topic.
 - **Both modes share the progress.** Guessing one of four variants right four times in a row is rare enough.
 - **The directions have separate progress:** to recognize a Slovak word is easier than to recall it.
@@ -65,7 +68,7 @@ This file describes the present: when a decision changes, correct it here instea
 - **Topics are in groups,** by level and by words or phrases, and one group is shown at a time: a list of all of them does not fit on a phone. The group is written in the set.
 - **The language of the interface is separate from the direction of translation:** the direction is changed often, and the whole app must not change its language with it. The first time it is the language of the device, if the pair has it, otherwise the first language of the pair.
 - **The second mode is called «Варианты», not «Тест»:** it is a way to memorize, not an exam.
-- **A gender has its color,** the same everywhere: it helps to remember the gender together with the word.
+- **A gender has its color,** the same everywhere: it helps to remember the gender together with the word. Its name is in the language of the interface, like all other texts, also next to a word in another language.
 - **"Back" on Android closes an open panel; otherwise it works as the system wants.** The app takes the button over only while a panel is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
 - **"Back" leaves the app in the background and never closes it** (`MainActivity.java`). Android 12 and later does so by itself, but only if the app was opened by its icon, not from Google Play. A closed app gets a new WebView at the next start, and WebView 145 crashed on every second such start.
 - **The app works upright and sideways.** Sideways, the quiz has the question on the left and the variants on the right. The sentences of level B1, up to 62 characters, have to fit too.

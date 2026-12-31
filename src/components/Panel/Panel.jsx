@@ -7,8 +7,8 @@ import Icon from '@components/Icon';
 
 import './style.css';
 
-/** A window over the cards. Closes with the button, Esc, the Android "Back" and a click next to it. */
-const Panel = ({ title, onClose, children }) => {
+/** A window over the cards, with `head` next to its title. Closes with the button, Esc, the Android "Back" and a click next to it. */
+const Panel = ({ title, head, onClose, children }) => {
 	const dialogRef = useRef(null);
 	const titleRef = useRef(null);
 	const translations = useTranslations();
@@ -31,6 +31,7 @@ const Panel = ({ title, onClose, children }) => {
 			<div class="panel-content">
 				<div class="panel-head">
 					<h2 ref={titleRef} tabIndex={-1}>{title}</h2>
+					{head}
 					<button type="button" class="panel-close" onClick={onClose} aria-label={translations.close}>
 						<Icon name="close" />
 					</button>

@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Разговор и мнения", "sk": "Rozhovor a názory"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Вы готовы?", "gender": null}, "sk": {"word": "Ste pripravení?", "gender": null}},
     {"ru": {"word": "Что вы хотите?", "gender": null}, "sk": {"word": "Čo chcete?", "gender": null}},

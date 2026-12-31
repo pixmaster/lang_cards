@@ -24,6 +24,11 @@ test('a word takes one line', () => {
 `);
 });
 
+test('only a set of phrases says that it has phrases', () => {
+	assert.equal(JSON.parse(serializeSet({ ...set, phrases: true })).phrases, true);
+	assert.ok(!('phrases' in JSON.parse(serializeSet({ ...set, phrases: false }))));
+});
+
 test('an empty or missing gender becomes null', () => {
 	const words = [{ ru: { word: 'бежать', gender: '' }, sk: { word: 'bežať' } }];
 

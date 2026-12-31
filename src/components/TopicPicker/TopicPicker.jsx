@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 
-import { groups } from '@assets/settings.json';
-import { fill, groupOf, sortTopics, topicTitle } from '@/helpers.js';
+import { groups, scopes } from '@assets/settings.json';
+import { fill, groupOf, sortTopics, splitSets, topicTitle } from '@/helpers.js';
 import { useTranslations } from '@/i18n.js';
 import { dayNumber, startedWords, topicProgress } from '@/progress.js';
 
@@ -11,13 +11,8 @@ import Panel from '@components/Panel';
 
 import './style.css';
 
-/** Shown only for a topic that has been started. */
 const TopicProgress = ({ progress }) => {
 	const translations = useTranslations();
-
-	if (progress.fresh === progress.total) {
-		return null;
-	}
 
 	return (
 		<>
@@ -30,21 +25,21 @@ const TopicProgress = ({ progress }) => {
 	);
 };
 
-const TopicPicker = ({ topics, topic, reviewing, sets, uiLang, recordOf, onChoose, onReview, onClose }) => {
+const TopicList = ({ topics, topic, reviewing, sets, uiLang, recordOf, onChoose, onReview }) => {
 	const [group, setGroup] = useState(groupOf(topic));
 	const translations = useTranslations();
 
 	const isCurrent = file => !reviewing && file === topic.file;
 	const present = groups.filter(name => topics.some(item => groupOf(item) === name));
+	const progressOf = Object.fromEntries((sets ?? []).map(({ topic: { file }, words }) => [file, topicProgress(words, recordOf, dayNumber())]));
+	const isStarted = file => progressOf[file]?.fresh < progressOf[file]?.total;
 	const shown = sortTopics(topics, uiLang)
 		.filter(item => groupOf(item) === group)
 		.map(item => ({ ...item, name: topicTitle(item, uiLang) }));
-
-	const wordsOf = Object.fromEntries((sets ?? []).map(({ topic: { file }, words }) => [file, words]));
 	const { due } = topicProgress(startedWords(sets ?? [], recordOf), recordOf, dayNumber());
 
 	return (
-		<Panel title={translations.topics} onClose={onClose}>
+		<>
 			<div class={`topics-head ${due ? 'with-review' : ''}`}>
 				{due > 0 && (
 					<button type="button" class="review-button" aria-current={reviewing} onClick={onReview}>
@@ -67,13 +62,53 @@ const TopicPicker = ({ topics, topic, reviewing, sets, uiLang, recordOf, onChoos
 						<button type="button" key={file} class="topic" aria-current={isCurrent(file)} onClick={() => onChoose(file)}>
 							<span class="topic-text">
 								<span class="topic-name">{name}</span>
-								{wordsOf[file] && <TopicProgress progress={topicProgress(wordsOf[file], recordOf, dayNumber())} />}
+								{isStarted(file) && <TopicProgress progress={progressOf[file]} />}
 							</span>
 							{isCurrent(file) && <Icon name="check" />}
 						</button>
 					))}
 				</div>
 			</div>
+		</>
+	);
+};
+
+/** Instead of the list when all words are learned: there is no topic to choose, only what has been done. */
+const AllWords = ({ sets, recordOf, onStart }) => {
+	const translations = useTranslations();
+	const blocks = Object.entries(splitSets(sets ?? [])).filter(([, words]) => words.length);
+
+	return (
+		<div class="panel-body all-words">
+			<p>{translations.allWordsText}</p>
+			{blocks.map(([name, words]) => (
+				<div key={name} class="topic-text">
+					<span class="topic-name">{translations.blocks[name]}</span>
+					<TopicProgress progress={topicProgress(words, recordOf, dayNumber())} />
+				</div>
+			))}
+			<button type="button" class="start-button" onClick={onStart}>{translations.start}</button>
+		</div>
+	);
+};
+
+const TopicPicker = ({ scope, setScope, pairLang, onClose, ...list }) => {
+	const translations = useTranslations();
+	const choice = (
+		<Choice
+			className="scopes"
+			label={translations.scope}
+			options={scopes.map(name => ({ value: name, label: translations.scopes[name] }))}
+			value={scope}
+			onChange={setScope}
+		/>
+	);
+
+	return (
+		<Panel title={translations.topics} head={choice} onClose={onClose}>
+			{scope === 'all' ?
+				<AllWords sets={list.sets} recordOf={list.recordOf} onStart={onClose} /> :
+				<TopicList key={pairLang} {...list} />}
 		</Panel>
 	);
 };

@@ -3,7 +3,7 @@
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
 // DIST=folder checks another build, to compare with. BROWSER=path sets the browser. SHOTS=folder saves pictures of the
-// result of a round on the screens of phones.
+// result of a round and of the list of topics on the screens of phones.
 /* eslint-disable no-console */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -173,7 +173,7 @@ const openApp = async (browser, url, saved) => {
 		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
 		 * read. The title of the topic is cut on purpose. */
 		misfits: () => run(`(() => {
-			const outside = [...document.querySelectorAll('.topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *, .next-topic, .next-topic-title')].filter((item) => {
+			const outside = [...document.querySelectorAll('.panel-head > *, .topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *, .next-topic, .next-topic-title')].filter((item) => {
 				const box = item.getBoundingClientRect();
 				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
 			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
@@ -243,6 +243,17 @@ const toRoundEnd = async (app) => {
 		await sleep(30);
 	}
 };
+/** The words of all topics, the single ones or the phrases. */
+const wordsIn = (...groups) => topics.filter(({ group }) => groups.includes(group)).flatMap(({ file }) => readSet(`ru-sk/${file}`));
+const [allWords, allPhrases] = [wordsIn('words-a1', 'words-a2'), wordsIn('phrases', 'phrases-b1')];
+const isOneOf = (words, text) => words.some(({ ru, sk }) => ru.word === text || sk.word === text);
+const chooseScope = async (app, name) => {
+	await app.click('.topic-button');
+	await app.click('.scopes .choice-item', name);
+	await sleep(200);
+};
+/** What is saved for all words has the same names, with another beginning. */
+const forAll = saved => Object.fromEntries(Object.entries(saved).map(([key, value]) => [key.replace('app-', 'app-all-'), value]));
 const nextTitle = app => app.run(`document.querySelector('.next-topic-title')?.innerText ?? null`);
 
 // The topic with the longest texts.
@@ -364,7 +375,7 @@ const checks = {
 	}],
 	'every topic is in a group, and Esc closes the list': [{}, async (app) => {
 		await app.click('.topic-button');
-		const groups = await waitFor('the groups', () => app.run(`[...document.querySelectorAll('.panel .choice-item')].map(item => item.innerText)`));
+		const groups = await waitFor('the groups', () => app.run(`[...document.querySelectorAll('.topics-head .choice-item')].map(item => item.innerText)`));
 		const shown = [];
 
 		for (const group of groups) {
@@ -517,6 +528,148 @@ const checks = {
 			return [!wrong.length, wrong];
 		}
 	],
+	'all words come from all topics, words and phrases in different rounds, and nothing is offered to choose': [{ 'app-lang-pair': 'ru-sk' }, async (app) => {
+		await chooseScope(app, 'Все слова');
+		const panel = await app.run(`({ topics: document.querySelectorAll('.topic, .topics-head').length, text: document.querySelector('.all-words').innerText.replace(/\\s+/g, ' ') })`);
+
+		await app.click('.start-button');
+		await sleep(400);
+		const topBar = await app.topBar();
+		const [rounds, seen, names] = [[], new Set(), new Set()];
+		let noNextTopic = true;
+
+		// What a round has is random: goes on until there have been both. 30 rounds of one kind practically never happen.
+		while (rounds.length < 30 && new Set(rounds).size < 2) {
+			const cards = [];
+
+			for (let i = 0; i < 25 && !await app.run(`!!document.querySelector('.round-end')`); i++) {
+				cards.push(await app.card());
+				names.add(await app.run(`document.querySelector('.front .wordcard-foot').innerText`));
+				await app.run(`document.querySelector('.change-word-button.next').click()`);
+				await sleep(40);
+			}
+			const kind = [['words', allWords], ['phrases', allPhrases]].find(([, words]) => cards.every(word => isOneOf(words, word)))?.[0];
+
+			rounds.push(kind ?? `mixed: ${cards.join()}`);
+			cards.forEach(word => seen.add(word));
+			noNextTopic &&= await nextTitle(app) === null;
+			await app.click('.change-word-button', 'Ещё слова');
+			await sleep(100);
+		}
+		const counts = panel.text.includes(`Выучено: 0 из ${allWords.length}`) && panel.text.includes(`Выучено: 0 из ${allPhrases.length}`);
+		const both = [...new Set(rounds)].sort().join() === 'phrases,words';
+
+		return [
+			!panel.topics && counts && topBar['.topic-button-title'] === 'Все слова' && both && seen.size === rounds.length * 15 && names.size > 5 && noNextTopic,
+			{ panel, topBar, rounds, seen: seen.size, names: [...names], noNextTopic }
+		];
+	}],
+	'when no words are left for today, the rounds have phrases': [{ 'app-scope': 'all', ...forAll(allWaiting(allWords)) }, async (app) => {
+		const seen = [];
+
+		for (let i = 0; i < 15; i++) {
+			seen.push(await app.card());
+			await app.run(`document.querySelector('.change-word-button.next').click()`);
+			await sleep(40);
+		}
+
+		return [seen.every(word => isOneOf(allPhrases, word)) && new Set(seen).size === 15, seen];
+	}],
+	'the topics and all words share neither progress nor choices': [{}, async (app) => {
+		const keys = () => app.run(`Object.fromEntries(['app-progress-ru-sk', 'app-all-progress-ru-sk'].map(key => [key, Object.keys(JSON.parse(localStorage.getItem(key)) ?? {})]))`);
+		const byTopic = await app.card();
+
+		await app.answer(true);
+		await chooseScope(app, 'Все слова');
+		await app.click('.start-button');
+		await sleep(400);
+		const untouched = (await keys())['app-all-progress-ru-sk'].length === 0;
+		const mixed = await app.card();
+
+		await app.answer(true);
+		await app.click('.direction-button');
+		await app.click('.modes .choice-item', 'Варианты');
+		await app.reload();
+		const all = await app.topBar();
+		const saved = await keys();
+
+		await chooseScope(app, 'По темам');
+		await app.click('.panel-close');
+		await sleep(400);
+		const topicsBar = await app.topBar();
+		const card = await app.card();
+
+		await chooseScope(app, 'Все слова');
+		await app.click('.start-button');
+		await sleep(400);
+		const again = await app.topBar();
+		const is = (bar, title, direction, mode) => bar['.topic-button-title'] === title &&
+			bar['.direction-button'].toLowerCase() === direction && bar['.choice-item[aria-pressed=true]'] === mode;
+		const apart = Object.values(saved).every(words => words.length === 1) && saved['app-progress-ru-sk'][0].startsWith(`${byTopic}|`) &&
+			saved['app-all-progress-ru-sk'][0].startsWith(`${mixed}|`);
+
+		return [
+			untouched && apart && is(all, 'Все слова', 'sk ru', 'Варианты') && is(again, 'Все слова', 'sk ru', 'Варианты') &&
+			is(topicsBar, 'Животные', 'ru sk', 'Карточки') && translate(animals, 'ru', 'sk', card),
+			{ untouched, saved, byTopic, mixed, all, topicsBar, card, again }
+		];
+	}],
+	'all words start with the pair of the topics, and then each has its own': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
+		const direction = async () => (await app.topBar())['.direction-button'].toLowerCase();
+
+		await chooseScope(app, 'Все слова');
+		await app.click('.start-button');
+		await sleep(400);
+		const first = await direction();
+
+		await app.choosePair('словацкий');
+		const [changed, card] = [await direction(), await app.card()];
+
+		await chooseScope(app, 'По темам');
+		await app.click('.panel-close');
+		await sleep(600);
+		const topicsPair = await direction();
+
+		return [
+			first === 'ru en' && changed === 'ru sk' && isOneOf([...allWords, ...allPhrases], card) && topicsPair === 'ru en' && translate(general, 'ru', 'en', await app.card()),
+			{ first, changed, card, topicsPair }
+		];
+	}],
+	'a reset touches only what is open: all words or the topics': [
+		{ 'app-scope': 'all', ...allWaiting(animals), ...forAll(allWaiting(animals)) },
+		async (app) => {
+			await app.click('.settings-button');
+			const heading = await app.run(`[...document.querySelectorAll('.settings h3')].at(-1).innerText`);
+
+			await app.click('.reset-button');
+			await waitFor('the question', () => app.run(`!!document.querySelector('.reset-button.asked')`));
+			await app.click('.reset-button');
+			await sleep(100);
+			const left = await app.run(`['app-progress-ru-sk', 'app-all-progress-ru-sk'].map(key => Object.keys(JSON.parse(localStorage.getItem(key)) ?? {}).length)`);
+
+			return [heading === 'Прогресс · Все слова' && left.join() === `${animals.length},0`, { heading, left }];
+		}
+	],
+	'the choice between topics and all words fits on a phone': [allWaiting(animals), async (app) => {
+		const wrong = [];
+
+		await app.stopAnimation();
+		for (const name of ['По темам', 'Все слова']) {
+			await chooseScope(app, name);
+			for (const [width, height] of [[411, 850], [360, 590], [860, 363], [640, 312]]) {
+				await app.phone(width, height);
+				const misfits = await app.misfits();
+
+				misfits.length && wrong.push({ screen: `${name} ${width}x${height}`, misfits });
+				if (process.env.SHOTS) {
+					await app.shot(path.join(process.env.SHOTS, `${name === 'По темам' ? 'topics' : 'all'}-${width}x${height}.png`));
+				}
+			}
+			await app.click('.panel-close');
+		}
+
+		return [!wrong.length, wrong];
+	}],
 	'only the first choice in the quiz counts': [{ 'app-learn-type': '1' }, async (app) => {
 		const word = await app.card();
 		const right = translate(animals, 'ru', 'sk', word);
@@ -653,6 +806,21 @@ const checks = {
 
 		return [!missing.length && settings, { missing, texts, settings }];
 	}],
+	'the gender is named in the language of the interface on both sides of a card': [
+		{ 'app-ui-lang': 'en', 'app-topic': 'animals.json' },
+		async (app) => {
+			const { genders } = JSON.parse(readFileSync(path.join(root, 'src/assets/intl_en.json'), 'utf8'));
+			const word = await app.card();
+			const { ru, sk } = animals.find(item => item.ru.word === word);
+			const front = await app.gender();
+
+			await app.click('.flipcard');
+			await sleep(700);
+			const back = await app.gender();
+
+			return [front === genders[ru.gender] && back === genders[sk.gender], { word, front, back }];
+		}
+	],
 	'an English word has no gender, a Russian one has': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
 		const front = await app.gender();
 

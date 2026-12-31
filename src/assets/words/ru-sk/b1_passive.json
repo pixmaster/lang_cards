@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Страдательный залог", "sk": "Trpný rod a príčastia"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Дом был построен в 1950 году", "gender": null}, "sk": {"word": "Dom bol postavený v roku 1950", "gender": null}},
     {"ru": {"word": "Письмо было отправлено вчера", "gender": null}, "sk": {"word": "List bol odoslaný včera", "gender": null}},

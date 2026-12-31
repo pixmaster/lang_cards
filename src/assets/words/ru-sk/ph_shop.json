@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "В магазине и в кафе", "sk": "V obchode a v kaviarni"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Сколько это стоит?", "gender": null}, "sk": {"word": "Koľko to stojí?", "gender": null}},
     {"ru": {"word": "Где здесь туалет?", "gender": null}, "sk": {"word": "Kde je tu toaleta?", "gender": null}},

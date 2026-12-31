@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Союзы и придаточные", "sk": "Spojky a vedľajšie vety"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Я купил билет, чтобы не стоять в очереди", "gender": null}, "sk": {"word": "Kúpil som lístok, aby som nestál v rade", "gender": null}},
     {"ru": {"word": "Он сказал, что придёт, но не пришёл", "gender": null}, "sk": {"word": "Povedal, že príde, ale neprišiel", "gender": null}},

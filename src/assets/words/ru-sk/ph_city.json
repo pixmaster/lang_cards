@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Город и транспорт", "sk": "Mesto a doprava"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Где это находится на карте?", "gender": null}, "sk": {"word": "Kde sa to nachádza na mape?", "gender": null}},
     {"ru": {"word": "Как пройти к вокзалу?", "gender": null}, "sk": {"word": "Ako sa dostanem na stanicu?", "gender": null}},

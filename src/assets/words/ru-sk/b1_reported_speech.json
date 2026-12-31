@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Косвенная речь", "sk": "Nepriama reč"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Он сказал, что устал", "gender": null}, "sk": {"word": "Povedal, že je unavený", "gender": null}},
     {"ru": {"word": "Она сказала, что придёт завтра", "gender": null}, "sk": {"word": "Povedala, že príde zajtra", "gender": null}},

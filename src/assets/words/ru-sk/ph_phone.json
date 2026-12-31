@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "По телефону", "sk": "Telefonovanie"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Позвони мне", "gender": null}, "sk": {"word": "Zavolaj mi", "gender": null}},
     {"ru": {"word": "Напиши мне", "gender": null}, "sk": {"word": "Napíš mi", "gender": null}},

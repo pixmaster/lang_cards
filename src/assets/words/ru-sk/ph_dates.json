@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Знакомства и свидания", "sk": "Zoznamovanie a randenie"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Можно с тобой познакомиться?", "gender": null}, "sk": {"word": "Môžem sa s tebou zoznámiť?", "gender": null}},
     {"ru": {"word": "Ты живёшь здесь?", "gender": null}, "sk": {"word": "Bývaš tu?", "gender": null}},

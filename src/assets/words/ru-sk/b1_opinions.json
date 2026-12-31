@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Мнения и аргументы", "sk": "Názory a argumentácia"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "По моему мнению, это хорошая идея", "gender": null}, "sk": {"word": "Podľa môjho názoru je to dobrý nápad", "gender": null}},
     {"ru": {"word": "На мой взгляд, ты не прав", "gender": null}, "sk": {"word": "Z môjho pohľadu nemáš pravdu", "gender": null}},

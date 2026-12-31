@@ -38,6 +38,7 @@ paths.forEach((csvPath) => {
 		langs: langCodes,
 		title: existing?.title ?? {},
 		group: existing?.group,
+		phrases: existing?.phrases,
 		words
 	};
 

@@ -3,9 +3,10 @@
   "pairLangs": ["ru-sk", "ru-en"],
   "themes": ["slate", "charcoal", "nordic"],
   "learnTypes": ["cards", "quiz"],
+  "scopes": ["topics", "all"],
   "groups": ["words-a1", "words-a2", "phrases", "phrases-b1"],
   "genders": {
-    "ru":{"M":"мужской", "F":"женский", "N":"средний", "P":"множественное"},
-    "sk":{"M":"mužský", "F":"ženský", "N":"stredný", "P":"množné"}
+    "ru": ["M", "F", "N", "P"],
+    "sk": ["M", "F", "N", "P"]
   }
 }

@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Деловое письмо", "sk": "Formálne písanie"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Уважаемые дамы и господа", "gender": null}, "sk": {"word": "Vážené dámy a páni", "gender": null}},
     {"ru": {"word": "Уважаемый господин Новак", "gender": null}, "sk": {"word": "Vážený pán Novák", "gender": null}},

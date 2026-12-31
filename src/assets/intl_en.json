@@ -35,11 +35,29 @@
   "progress": "Progress",
   "reset": "Reset",
   "resetSure": "Reset for good? This cannot be undone",
+  "scope": "How to learn",
+  "scopes": {
+    "topics": "By topic",
+    "all": "All words"
+  },
+  "allWordsText": "Words and phrases from all topics in random order, but in different rounds. The progress, direction, mode and languages here are separate from the topics.",
+  "allWordsDone": "You have already seen all the words. You can go on.",
+  "start": "Learn",
+  "blocks": {
+    "words": "Words",
+    "phrases": "Phrases"
+  },
   "groups": {
     "words-a1": "Words A1",
     "words-a2": "Words A2",
     "phrases": "Phrases",
     "phrases-b1": "Phrases B1"
+  },
+  "genders": {
+    "M": "masculine",
+    "F": "feminine",
+    "N": "neuter",
+    "P": "plural"
   },
   "langs": {
     "ru": "Russian",

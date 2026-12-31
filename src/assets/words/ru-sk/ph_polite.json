@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Вежливые выражения", "sk": "Zdvorilé výrazy"},
   "group": "phrases",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Здравствуйте! (официально)", "gender": null}, "sk": {"word": "Dobrý deň!", "gender": null}},
     {"ru": {"word": "Привет!", "gender": null}, "sk": {"word": "Ahoj!", "gender": null}},

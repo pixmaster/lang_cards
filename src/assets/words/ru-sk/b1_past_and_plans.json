@@ -2,6 +2,7 @@
   "langs":["ru", "sk"],
   "title": {"ru": "Прошлое, сожаления, планы", "sk": "Minulosť, ľútosť, plány"},
   "group": "phrases-b1",
+  "phrases": true,
   "words": [
     {"ru": {"word": "Я бы лучше остался дома", "gender": null}, "sk": {"word": "Radšej by som zostal doma", "gender": null}},
     {"ru": {"word": "Жаль, что я не пошёл с вами", "gender": null}, "sk": {"word": "Škoda, že som nešiel s vami", "gender": null}},
