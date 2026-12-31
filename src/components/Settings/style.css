@@ -11,8 +11,14 @@
 
 .themes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+}
+
+@media (min-width: 30rem) {
+  .themes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Each button has the colors of its own theme. */

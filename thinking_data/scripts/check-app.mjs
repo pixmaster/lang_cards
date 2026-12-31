@@ -3,7 +3,8 @@
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
 // DIST=folder checks another build, to compare with. BROWSER=path sets the browser. SHOTS=folder saves pictures of the
-// result of a round and of the list of topics on the screens of phones.
+// result of a round and of the list of topics on the screens of phones, and of the main screens in every theme: as they are
+// and as a projector shows them on a wall that is not dark.
 /* eslint-disable no-console */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -25,6 +26,7 @@ const readSetTitle = file => JSON.parse(readFileSync(path.join(root, 'src/assets
 const animals = readSet('ru-sk/animals.json');
 const general = readSet('ru-en/general.json');
 const phrases = readSet('ru-sk/ph_polite.json');
+const { themes } = JSON.parse(readFileSync(path.join(root, 'src/assets/settings.json'), 'utf8'));
 const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
 const translate = (words, from, to, word) => words.find(item => item[from].word === word)?.[to].word;
 
@@ -295,7 +297,102 @@ const fitsOnPhone = async (app) => {
 	return [!wrong.length, wrong.slice(0, 3)];
 };
 
+/** The texts on the screen that are hard to read: the contrast with what is behind them, as WCAG counts it. */
+const paleTexts = (app, least) => app.run(`(() => {
+	const parse = color => color.match(/[\\d.]+/g).map(Number);
+	const light = color => parse(color).slice(0, 3).map(value => value / 255)
+		.map(value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+		.reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+	const behind = (item) => {
+		const color = getComputedStyle(item).backgroundColor;
+		return parse(color)[3] === 0 ? behind(item.parentElement) : color;
+	};
+	const contrast = (item) => {
+		const [low, high] = [light(getComputedStyle(item).color), light(behind(item))].sort((a, b) => a - b);
+		return (high + 0.05) / (low + 0.05);
+	};
+	return [...document.querySelectorAll('#app *, .panel *')]
+		.filter(item => item.getClientRects().length && !item.closest(':disabled') && [...item.childNodes].some(node => node.nodeType === 3 && node.data.trim()))
+		.map(item => [item.className + ' "' + item.innerText.slice(0, 20) + '"', Math.round(contrast(item) * 10) / 10])
+		.filter(([, value]) => value < ${least});
+})()`);
+
 const checks = {
+	// A projector takes away a part of the contrast, so the light theme needs more of it.
+	'no text is pale in any theme, and in the light one there is contrast to spare': [reviewed, async (app) => {
+		const wrong = [];
+		const look = async (screen) => {
+			for (const theme of themes) {
+				await app.run(`document.body.className = 'theme-${theme}'`);
+				const pale = await paleTexts(app, theme === 'light' ? 5.4 : 3.5);
+
+				pale.length && wrong.push({ screen, theme, pale });
+				if (process.env.SHOTS) {
+					await app.shot(path.join(process.env.SHOTS, `theme-${theme}-${screen}.png`));
+					// The light of the room is added to everything, so black turns grey.
+					const wall = filter => app.run(`document.querySelectorAll(':root, .panel').forEach(item => item.style.filter = '${filter}')`);
+
+					await wall('brightness(0.6) contrast(0.6) brightness(1.25)');
+					await app.shot(path.join(process.env.SHOTS, `theme-${theme}-${screen}-wall.png`));
+					await wall('');
+				}
+			}
+			await app.run(`document.body.className = 'theme-${themes[0]}'`);
+		};
+
+		await app.stopAnimation();
+		// A word of each gender, on both sides of the card.
+		await app.run(`document.querySelectorAll('.wordcard-head').forEach((head) => {
+			head.innerHTML = ['M', 'F', 'N', 'P'].map(name => '<span class="gender gender-' + name + '">' + name + '</span>').join('') + head.innerHTML;
+		})`);
+		await look('front');
+		await app.click('.flipcard');
+		await waitFor('the answers', () => app.run(`!!document.querySelector('.answers')`));
+		await look('back');
+		await app.click('.topic-button');
+		await look('topics');
+		await app.click('.scopes .choice-item', 'Все слова');
+		await look('all');
+		await app.click('.scopes .choice-item', 'По темам');
+		await app.click('.panel-close');
+		await app.click('.settings-button');
+		await app.click('.reset-button');
+		await look('settings');
+		await app.click('.panel-close');
+		await app.click('.modes .choice-item', 'Варианты');
+		const right = translate(animals, 'ru', 'sk', await app.card());
+
+		await app.click('.variant', right);
+		await look('right');
+		await app.next();
+		const word = translate(animals, 'ru', 'sk', await app.card());
+
+		await app.click('.variant', await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText).find(item => item !== ${JSON.stringify(word)})`));
+		await look('wrong');
+		await toRoundEnd(app);
+		await look('round-end');
+
+		return [!wrong.length, wrong];
+	}],
+	'a button under the mouse does not get closer to the background, in every theme': [{}, async (app) => {
+		const wrong = [];
+
+		await app.stopAnimation();
+		await app.click('.direction-button'); // the mouse stays on it
+		await waitFor('the mouse on the button', () => app.run(`document.querySelector('.direction-button').matches(':hover')`));
+		for (const theme of themes) {
+			const [brightness, { background, surface }] = await app.run(`(() => {
+				document.body.className = 'theme-${theme}';
+				const button = document.querySelector('.direction-button');
+				const value = item => getComputedStyle(item).backgroundColor.match(/\\d+/g).map(Number).reduce((sum, part) => sum + part);
+				return [Number(getComputedStyle(button).filter.match(/[\\d.]+/)?.[0]), { background: value(document.body), surface: value(button) }];
+			})()`);
+
+			!((surface - background) * (brightness - 1) > 0) && wrong.push({ theme, brightness, background, surface });
+		}
+
+		return [!wrong.length, wrong];
+	}],
 	'a card turns over and shows the translation': [{}, async (app) => {
 		const word = await app.card();
 

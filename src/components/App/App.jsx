@@ -5,6 +5,7 @@ import { themes, langs, scopes } from '@assets/settings.json';
 import { useAllSets } from '@/hooks/useAllSets.js';
 import { useChoices } from '@/hooks/useChoices.js';
 import { useSaved } from '@/hooks/useSaved.js';
+import { useTheme } from '@/hooks/useTheme.js';
 import { TranslationContext } from '@/hooks/useTranslations.js';
 import { blockOf, getJSON, getTranslations, groupOf, oneOf, resolveLang, sortTopics, topicTitle } from '@/lib/helpers.js';
 import { shuffle, translationLang } from '@/lib/learning.js';
@@ -48,9 +49,7 @@ const App = () => {
 	}, [everything, reviewing, allSets, lang]);
 	const review = !everything && mixed;
 
-	useEffect(() => {
-		document.body.className = `theme-${theme}`;
-	}, [theme]);
+	useTheme(theme);
 
 	useEffect(() => {
 		let cancelled = false;

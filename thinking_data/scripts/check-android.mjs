@@ -1,10 +1,10 @@
 // Checks the release APK in the emulator: start, an answer, "Back" with and without an open list of topics, a phone held sideways, the
-// system bars. Takes about two minutes, a third of it to start the emulator.
+// status bar in the light theme. Takes about two minutes, a third of it to start the emulator.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
 // APK=file checks another build.
 // Starts its own emulator without a window and with -read-only: nothing is left in the AVD, and a connected phone is
-// not touched. Screenshots: dist-check/android-*.png; the color of the icons in the status bar is seen only there.
+// not touched. Screenshots: dist-check/android-*.png.
 /* eslint-disable no-console */
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -48,12 +48,13 @@ const waitFor = async (what, seconds, probe) => {
 	throw new Error(`Waited too long for ${what}`);
 };
 
-/** Texts on the screen with their borders. */
+/** Texts on the screen with their borders; for a button with an icon, its label. */
 const texts = () => {
 	shell('uiautomator', 'dump', '/sdcard/ui.xml');
 
-	return [...shell('cat', '/sdcard/ui.xml').matchAll(/ text="([^"]+)".*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)]
-		.map(([, text, left, top, right, bottom]) => ({ text, left: +left, top: +top, right: +right, bottom: +bottom }));
+	return [...shell('cat', '/sdcard/ui.xml').matchAll(/ text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)]
+		.map(([, text, label, left, top, right, bottom]) => ({ text: text || label, left: +left, top: +top, right: +right, bottom: +bottom }))
+		.filter(({ text }) => text);
 };
 const find = text => waitFor(`"${text}"`, 15, () => texts().find(item => item.text.includes(text)));
 const isShown = text => texts().some(item => item.text.includes(text));
@@ -63,7 +64,12 @@ const back = async () => {
 	await sleep(1500);
 };
 const isOnTop = () => shell('dumpsys', 'activity', 'activities').split('\n').some(line => line.includes('topResumedActivity') && line.includes(appId));
+/** Are the icons of the status bar dark? The flag is named after the background. The bar at the bottom is not checked: the
+ * newest Android chooses its color itself. */
+const darkIcons = () => shell('dumpsys', 'window', 'windows').split(/^ {2}Window #/m)
+	.some(part => part.includes(`${appId}/`) && /apr=[A-Z_ ]*LIGHT_STATUS_BARS/.test(part));
 const screenshot = file => writeFileSync(path.join(out, `android-${file}.png`), adb('exec-out', 'screencap', '-p'));
+const crashLines = () => adb('logcat', '-d', '-b', 'crash').toString().split('\n').filter(line => line.includes(appId));
 const start = () => shell('am', 'start', '-W', '-n', `${appId}/.MainActivity`);
 
 const avd = process.argv[2] ?? execFileSync(emulatorPath, ['-list-avds']).toString().trim().split(/\r?\n/).at(-1);
@@ -101,6 +107,26 @@ try {
 	await back();
 	check('"Back" closes the list of topics and the app stays', isOnTop() && !isShown('Дом и квартира'), { onTop: isOnTop() });
 
+	const icons = { dark: darkIcons() };
+
+	for (const [name, title] of [['light', 'Светлая'], ['restarted', null], ['dark again', 'Сланец']]) {
+		if (title) {
+			tap(await find('Настройки'));
+			tap(await find(title));
+			await sleep(500);
+			await back();
+		} else {
+			shell('am', 'force-stop', appId);
+			start();
+			await find('Дальше');
+			await sleep(500);
+		}
+		icons[name] = darkIcons();
+		screenshot(`theme-${name.replace(' ', '-')}`);
+	}
+	check('the icons of the status bar are dark only in the light theme, also after a restart',
+		Object.entries(icons).every(([name, dark]) => dark === !name.startsWith('dark')), icons);
+
 	await back();
 	check('"Back" without an open list leaves the app', !isOnTop());
 
@@ -131,7 +157,7 @@ try {
 		check(`the ${mode} fit on a phone held sideways`, button.bottom <= limit && button.right <= width, { button, width, limit });
 	}
 
-	const crashes = adb('logcat', '-d', '-b', 'crash').toString().split('\n').filter(line => line.includes(appId));
+	const crashes = crashLines();
 
 	check('no crashes', !crashes.length, crashes.slice(0, 3));
 } catch (error) {
@@ -139,6 +165,7 @@ try {
 	try {
 		screenshot('error');
 		console.log(`     on the screen, see android-error.png: ${texts().map(item => item.text).join(' | ')}`);
+		console.log(`     crashes: ${crashLines().slice(0, 3).join(' | ') || 'none'}`);
 	} catch {
 		// the emulator did not start
 	}

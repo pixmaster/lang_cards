@@ -34,7 +34,6 @@
 /* The color helps to remember the gender together with the word. */
 .gender {
   padding: 0.2rem 0.7rem;
-  color: var(--gender);
   border: 1.5px solid currentColor;
   border-radius: 1rem;
   font-size: 0.8rem;
@@ -43,19 +42,19 @@
 }
 
 .gender-M {
-  --gender: #7cc4ff;
+  color: var(--gender-m);
 }
 
 .gender-F {
-  --gender: #ff9db8;
+  color: var(--gender-f);
 }
 
 .gender-N {
-  --gender: #93e08a;
+  color: var(--gender-n);
 }
 
 .gender-P {
-  --gender: #f7cd66;
+  color: var(--gender-p);
 }
 
 /* a small phone */

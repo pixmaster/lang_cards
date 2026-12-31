@@ -67,6 +67,7 @@
   "themes": {
     "slate": "Slate",
     "charcoal": "Charcoal",
-    "nordic": "Nordic"
+    "nordic": "Nordic",
+    "light": "Light"
   }
 }

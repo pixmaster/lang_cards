@@ -109,6 +109,11 @@
   color: inherit;
 }
 
+/* The usual color of the empty part looks like a full bar here. */
+.topic[aria-current='true'] .progress-bar {
+  background: var(--overlay);
+}
+
 .topic[aria-current='true'] .progress-bar > span {
   background: var(--on-accent);
 }

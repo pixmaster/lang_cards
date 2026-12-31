@@ -48,7 +48,7 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 - `src/hooks/useAllSets.js`: the words of all topics, loaded only when there is progress or in the scope `all`: for the counts in `TopicPicker`, the review and the rounds of all words.
 - `SmartFitText` picks a font size with which the text fits the card.
 - `src/assets/settings.json`: languages, pairs, themes, modes, scopes, groups of topics, and the codes of genders for the languages that have them. No texts: the names are in `intl_<lang>.json`.
-- The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`.
+- The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`, those of the genders too; `src/hooks/useTheme.js` puts the theme on the page and sets the icons of the Android system bars. A new theme goes to `index.css`, to `themes` in `settings.json` and, with its name, to `intl_<lang>.json`.
 - `scripts/lib/`: what the scripts share with the word editor: the format of a set, the list of topics, genders for pasted words. Tests are next to it.
 - `src_editor/` is a separate local program: a Vite page and a Node server that writes the word files.
 

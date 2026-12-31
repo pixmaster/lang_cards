@@ -1,3 +1,17 @@
+/* What the dark themes have in common. They are named one by one, because a button in the settings has the colors of its own
+   theme, whatever theme the page has. */
+:root,
+.theme-slate,
+.theme-charcoal,
+.theme-nordic {
+  --hover: 1.12; /* the brightness of a button under the mouse and of a pressed one */
+  --press: 1.2;
+  --gender-m: #7cc4ff;
+  --gender-f: #ff9db8;
+  --gender-n: #93e08a;
+  --gender-p: #f7cd66;
+}
+
 :root,
 .theme-slate {
   --primary-text: #f1f5f9;
@@ -39,6 +53,28 @@
   --overlay: rgba(0, 0, 0, 0.35);
   --success: #6fd08c;
   --error: #ff8d85;
+}
+
+/* For a projector: its black is only as dark as the wall, so everything stands on white, and the texts are darker than a
+   screen needs. A button gets darker under the mouse, a lighter one would be lost in the background. */
+.theme-light {
+  --primary-text: #0b1220;
+  --secondary-text: #2a374e;
+  --accent: #0a4aa6;
+  --on-accent: #ffffff;
+  --background: #f4f7fb;
+  --sunken: #ffffff;
+  --surface: #dce5f2;
+  --raised: #c5d3e8;
+  --overlay: rgba(20, 40, 70, 0.3);
+  --success: #14692b;
+  --error: #b01e2e;
+  --hover: 0.94;
+  --press: 0.88;
+  --gender-m: #0a4a94;
+  --gender-f: #980f45;
+  --gender-n: #17551c;
+  --gender-p: #613f00;
 }
 
 /* mobile */
@@ -87,12 +123,12 @@ button {
 
 @media (hover: hover) {
   button:hover {
-    filter: brightness(1.12);
+    filter: brightness(var(--hover));
   }
 }
 
 button:active {
-  filter: brightness(1.2);
+  filter: brightness(var(--press));
 }
 
 button:disabled {

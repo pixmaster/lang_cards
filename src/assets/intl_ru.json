@@ -67,6 +67,7 @@
   "themes": {
     "slate": "Сланец",
     "charcoal": "Уголь",
-    "nordic": "Север"
+    "nordic": "Север",
+    "light": "Светлая"
   }
 }
