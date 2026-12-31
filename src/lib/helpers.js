@@ -1,16 +1,16 @@
 import { groups } from '@assets/settings.json';
 
-const modules = import.meta.glob('./assets/words/*/*.json');
-const intlModules = import.meta.glob('./assets/intl_*.json');
+const modules = import.meta.glob('../assets/words/*/*.json');
+const intlModules = import.meta.glob('../assets/intl_*.json');
 
 export const getJSON = async ({ pairLang, file }) => {
-	const module = await modules[`./assets/words/${pairLang}/${file}`]();
+	const module = await modules[`../assets/words/${pairLang}/${file}`]();
 
 	return module.default;
 };
 
 export const getTranslations = async (lang) => {
-	const module = await intlModules[`./assets/intl_${lang}.json`]();
+	const module = await intlModules[`../assets/intl_${lang}.json`]();
 
 	return module.default;
 };

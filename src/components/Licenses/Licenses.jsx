@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 
-import { useTranslations } from '@/i18n.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
 
 import Panel from '@components/Panel';
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 
-import { pickVariants } from '@/learning.js';
+import { pickVariants } from '@/lib/learning.js';
 
 import Icon from '@components/Icon';
 import WordCard from '@components/WordCard';

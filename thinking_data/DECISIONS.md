@@ -48,7 +48,7 @@ This file describes the present: when a decision changes, correct it here instea
 - **It suggests and never stops the learner.** After a round there are always more words, also when all of them are done for today, and nothing says "enough for today". Words to review are shown as a number at the topic, not as a duty. The author: some people can do more, and some have a good day today.
 - **After a round one can go on with the next topic** or with more words of the same one. It is a button and never happens by itself: whether to finish a topic is up to the learner. The next topic is the next one in the list, as the list shows it, and after the last topic of a group comes the next group. Topics with nothing new and nothing to review today are skipped, unless all of them are like that. After a review the topic that was open before it is offered first.
 - **Rounds of 15 words,** because a round is easier to finish than a topic of 44. If fewer than 5 words would be left, they join the round. First the words that are due, then the new ones, then any others.
-- **A word is learned after four right answers in a row,** which bring it back in 1, 3 and 7 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
+- **A word is learned after five right answers in a row,** which bring it back in 1, 3, 7 and 18 days; after that it comes once a month. An unknown word starts again and returns in the same round after three others.
 - **A right answer ahead of time changes nothing:** remembering a word five minutes later does not show that it is learned. A wrong one always counts.
 - **There are two scopes, by topics and all words,** with a switch at the top of the list of topics. "All words" is for those who do not want to choose: every topic of the pair, A2 and phrases too, in random order. There is no topic to choose in it, and no "Review today" either, because every round starts with the words that are due anyway.
 - **In "all words" a round has either words or phrases, chosen at random.** They never meet in a round, and there is no order of rounds: the author does not want one. The chance is the same for both, not by their number: otherwise a few phrases to review would hardly ever come while there are many new words. When there is nothing for today in one of the two, the other goes on.
@@ -56,10 +56,10 @@ This file describes the present: when a decision changes, correct it here instea
 - **"Review today" takes the words that are due from all topics.** It is an offer in the list of topics, quieter than a chosen topic, and it is not there when nothing is due. The main screen does not remind of it. After the words that are due, "More words" goes on with other words already started; new words come only from a topic.
 - **In a review and in "all words" the card names the topic of the word,** because the same word may have another translation in another topic: «izba» is «комната» and «номер». The variants of the quiz are from the topic of the word, so that a phrase does not stand among single words.
 - **A review is not kept after a restart:** the app opens with the last topic.
-- **Both modes share the progress.** Guessing one of four variants right four times in a row is rare enough.
+- **Both modes share the progress.** Guessing one of four variants right five times in a row is rare enough.
 - **The directions have separate progress:** to recognize a Slovak word is easier than to recall it.
 - **"Next" without turning the card over saves nothing:** this way a topic can simply be looked through.
-- **Going back and answering again replaces the answer,** because a wrong tap would cost a word its 11 days. In the quiz the first choice stays: trying the other variants is not an answer.
+- **Going back and answering again replaces the answer,** because a wrong tap would cost a word its 29 days. In the quiz the first choice stays: trying the other variants is not an answer.
 - **The progress is only on the device,** without an account and a server. A phone and a computer have their own.
 
 ## Behavior
@@ -69,11 +69,11 @@ This file describes the present: when a decision changes, correct it here instea
 - **The language of the interface is separate from the direction of translation:** the direction is changed often, and the whole app must not change its language with it. The first time it is the language of the device, if the pair has it, otherwise the first language of the pair.
 - **The second mode is called «Варианты», not «Тест»:** it is a way to memorize, not an exam.
 - **A gender has its color,** the same everywhere: it helps to remember the gender together with the word. Its name is in the language of the interface, like all other texts, also next to a word in another language.
-- **"Back" on Android closes an open panel; otherwise it works as the system wants.** The app takes the button over only while a panel is open (`src/backButton.js`): this way the system keeps its own behavior and animation.
+- **"Back" on Android closes an open panel; otherwise it works as the system wants.** The app takes the button over only while a panel is open (`src/hooks/useBackButton.js`): this way the system keeps its own behavior and animation.
 - **"Back" leaves the app in the background and never closes it** (`MainActivity.java`). Android 12 and later does so by itself, but only if the app was opened by its icon, not from Google Play. A closed app gets a new WebView at the next start, and WebView 145 crashed on every second such start.
 - **The app works upright and sideways.** Sideways, the quiz has the question on the left and the variants on the right. The sentences of level B1, up to 62 characters, have to fit too.
 - **No new CSS without a fallback:** an old phone may have an old WebView. For example, `stretch` is known only since version 138, and before `100dvh` stands `100vh`.
-- **Learning logic is apart from the components,** in `src/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.
+- **Learning logic is apart from the components,** in `src/lib/learning.js`: it is the same for all modes and is tested without a browser. Timers and animation stay in the components.
 - **The quiz has exactly one right answer.** Words with the same question or the same answer are not offered together: «Сколько времени?» and «Который час?» are both «Koľko je hodín?».
 - **The topic is saved by the file name of its set,** so new sets do not move the choice. If the other pair has no such set, its first topic opens; back in the first pair, the choice is as it was.
 - **If the chosen language is not in the new pair, the first language of the pair is used.** A saved state that does not fit is corrected at startup: it used to leave an empty card even after a restart.

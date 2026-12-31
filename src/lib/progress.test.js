@@ -39,20 +39,20 @@ test('wordKey does not depend on the direction and tells meanings apart', () => 
 	assert.notEqual(wordKey({ ru: { word: 'восток' }, sk: { word: 'východ' } }, 'ru-sk'), 'выход|východ');
 });
 
-test('a word is learned after four right answers, not sooner than in 11 days', () => {
+test('a word is learned after five right answers, not sooner than in 29 days', () => {
 	let record;
 	const days = [];
 
-	for (let day = TODAY; record?.level !== 4; day = record.due) {
+	for (let day = TODAY; record?.level !== 5; day = record.due) {
 		record = updateRecord(record, true, day);
 		days.push(day - TODAY);
 	}
-	assert.deepEqual(days, [0, 1, 4, 11]);
-	assert.equal(record.due, TODAY + 11 + 30);
+	assert.deepEqual(days, [0, 1, 4, 11, 29]);
+	assert.equal(record.due, TODAY + 29 + 30);
 });
 
 test('a learned word stays learned and comes back in a month', () => {
-	assert.deepEqual(updateRecord({ level: 4, due: TODAY - 5 }, true, TODAY), { level: 4, due: TODAY + 30 });
+	assert.deepEqual(updateRecord({ level: 5, due: TODAY - 5 }, true, TODAY), { level: 5, due: TODAY + 30 });
 });
 
 test('a right answer ahead of time changes nothing, a wrong one always counts', () => {
@@ -163,16 +163,16 @@ test('a second answer to a card replaces the first one', () => {
 	const wrong = play(startRound(words, recordOf, TODAY), map, [false]);
 	const right = play({ ...wrong, position: 0 }, map, [true]);
 
-	assert.deepEqual(map.get(words[0]), { level: 4, due: TODAY + 30 });
+	assert.deepEqual(map.get(words[0]), { level: 4, due: TODAY + 18 });
 	assert.deepEqual(shown(right), words);
 	assert.deepEqual(roundResult(right), { known: 1, total: 1 });
 });
 
 test('topicProgress counts new, due and learned words', () => {
 	const words = makeWords(4);
-	const { recordOf } = recordsOf(words, { 0: { level: 4, due: TODAY + 20 }, 1: { level: 0, due: TODAY }, 2: { level: 2, due: TODAY + 1 } });
+	const { recordOf } = recordsOf(words, { 0: { level: 5, due: TODAY + 20 }, 1: { level: 0, due: TODAY }, 2: { level: 2, due: TODAY + 1 } });
 
-	assert.deepEqual(topicProgress(words, recordOf, TODAY), { total: 4, fresh: 1, due: 1, learned: 1, done: 6 / 16 });
+	assert.deepEqual(topicProgress(words, recordOf, TODAY), { total: 4, fresh: 1, due: 1, learned: 1, done: 7 / 20 });
 });
 
 test('the next topic is the next one in the list with something to do, and the first one comes after the last', () => {

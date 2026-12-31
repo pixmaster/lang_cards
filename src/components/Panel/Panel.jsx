@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 
-import { useBackButton } from '@/backButton.js';
-import { useTranslations } from '@/i18n.js';
+import { useBackButton } from '@/hooks/useBackButton.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
 
 import Icon from '@components/Icon';
 

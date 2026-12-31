@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 
 import { themes, langs, scopes } from '@assets/settings.json';
 
-import { blockOf, getJSON, getTranslations, groupOf, oneOf, resolveLang, sortTopics, topicTitle } from '@/helpers.js';
-import { TranslationContext } from '@/i18n.js';
-import { shuffle, translationLang } from '@/learning.js';
-import { dayNumber, nextTopic, startedWords } from '@/progress.js';
-import { useAllSets } from '@/useAllSets.js';
-import { useChoices } from '@/useChoices.js';
-import { useSaved } from '@/useSaved.js';
+import { useAllSets } from '@/hooks/useAllSets.js';
+import { useChoices } from '@/hooks/useChoices.js';
+import { useSaved } from '@/hooks/useSaved.js';
+import { TranslationContext } from '@/hooks/useTranslations.js';
+import { blockOf, getJSON, getTranslations, groupOf, oneOf, resolveLang, sortTopics, topicTitle } from '@/lib/helpers.js';
+import { shuffle, translationLang } from '@/lib/learning.js';
+import { dayNumber, nextTopic, startedWords } from '@/lib/progress.js';
 
 import './style.css';
 

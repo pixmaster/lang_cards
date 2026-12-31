@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
 
 import { groups, scopes } from '@assets/settings.json';
-import { fill, groupOf, sortTopics, splitSets, topicTitle } from '@/helpers.js';
-import { useTranslations } from '@/i18n.js';
-import { dayNumber, startedWords, topicProgress } from '@/progress.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
+import { fill, groupOf, sortTopics, splitSets, topicTitle } from '@/lib/helpers.js';
+import { dayNumber, startedWords, topicProgress } from '@/lib/progress.js';
 
 import Choice from '@components/Choice';
 import Icon from '@components/Icon';

@@ -1,5 +1,5 @@
-import { fill } from '@/helpers.js';
-import { useTranslations } from '@/i18n.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
+import { fill } from '@/lib/helpers.js';
 
 import Icon from '@components/Icon';
 

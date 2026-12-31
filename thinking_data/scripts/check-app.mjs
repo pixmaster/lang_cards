@@ -682,7 +682,7 @@ const checks = {
 
 		return [record.ru.level === 0 && !record.sk, { word, record }];
 	}],
-	'the topics show progress for the chosen direction, and it can be reset': [progressOf(animals, { 0: { ru: { level: 4, due: today + 9 } }, 1: { ru: { level: 1, due: today - 1 } }, 2: { sk: { level: 1, due: today } } }), async (app) => {
+	'the topics show progress for the chosen direction, and it can be reset': [progressOf(animals, { 0: { ru: { level: 5, due: today + 9 } }, 1: { ru: { level: 1, due: today - 1 } }, 2: { sk: { level: 1, due: today } } }), async (app) => {
 		const counts = async () => {
 			await app.click('.topic-button');
 			await waitFor('the topics', () => app.run(`!!document.querySelector('.topic')`));

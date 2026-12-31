@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 
-import { getJSON } from '@/helpers.js';
+import { getJSON } from '@/lib/helpers.js';
 
 /** Every topic of a pair with its words, or null until they are loaded. `enabled` puts it off until they are needed. */
 export const useAllSets = (pairLang, topics, enabled) => {

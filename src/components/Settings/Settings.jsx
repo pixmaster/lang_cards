@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 
 import { langs, pairLangs, themes } from '@assets/settings.json';
-import { useTranslations } from '@/i18n.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
 
 import Choice from '@components/Choice';
 import Panel from '@components/Panel';

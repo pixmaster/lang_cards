@@ -1,5 +1,5 @@
 import { learnTypes } from '@assets/settings.json';
-import { useTranslations } from '@/i18n.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
 
 import Choice from '@components/Choice';
 import Icon from '@components/Icon';

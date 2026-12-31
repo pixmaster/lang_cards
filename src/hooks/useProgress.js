@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 
-import { wordKey } from '@/progress.js';
+import { wordKey } from '@/lib/progress.js';
 
 const read = (key) => {
 	try {

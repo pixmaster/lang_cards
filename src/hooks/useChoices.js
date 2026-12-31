@@ -2,9 +2,9 @@ import { useState } from 'preact/hooks';
 
 import { pairLangs, learnTypes } from '@assets/settings.json';
 
-import { oneOf, resolveLang } from '@/helpers.js';
-import { useProgress } from '@/useProgress.js';
-import { useSaved } from '@/useSaved.js';
+import { useProgress } from '@/hooks/useProgress.js';
+import { useSaved } from '@/hooks/useSaved.js';
+import { oneOf, resolveLang } from '@/lib/helpers.js';
 
 /**
  * What has been chosen and learned in one of the scopes: by topics or all words. They share nothing, so the keys in

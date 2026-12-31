@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 
-import { useTranslations } from '@/i18n.js';
-import { answerCard, dayNumber, nextRound, roundResult, startRound, topicProgress } from '@/progress.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
+import { answerCard, dayNumber, nextRound, roundResult, startRound, topicProgress } from '@/lib/progress.js';
 
 import RoundEnd from '@components/RoundEnd';
 import WordNav from '@components/WordNav';
