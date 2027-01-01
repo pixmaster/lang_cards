@@ -1,0 +1,65 @@
+/* Keeps its place when the card is turned over, so that the card does not change its size. */
+.speak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 3.2rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.speak.hidden {
+  visibility: hidden;
+}
+
+.speak-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  touch-action: none;
+}
+
+.speak-button.listening {
+  color: var(--on-accent);
+  background: var(--accent);
+  animation: speak-pulse 1s ease-in-out infinite alternate;
+}
+
+.speak-text {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+}
+
+.speak-text.listening,
+.speak-text.unknown {
+  color: var(--primary-text);
+}
+
+.speak-text.known {
+  color: var(--success);
+  font-weight: 700;
+}
+
+@keyframes speak-pulse {
+  to {
+    box-shadow: 0 0 0 0.5rem var(--overlay);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
+  .speak {
+    min-height: 2.4rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+
+  .speak-button {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}

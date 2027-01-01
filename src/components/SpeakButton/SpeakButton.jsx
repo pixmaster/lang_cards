@@ -1,0 +1,49 @@
+import { useSpeech } from '@/hooks/useSpeech.js';
+import { useTranslations } from '@/hooks/useTranslations.js';
+
+import Icon from '@components/Icon';
+
+import './style.css';
+
+const KEYS = [' ', 'Enter'];
+
+/** Hold it and say the translation. A right one calls `onKnown`, a wrong one only shows what was heard. */
+const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
+	const translations = useTranslations();
+	const { state, heard, press, release } = useSpeech({
+		text: word[lang].word,
+		others: words.filter(other => other !== word).map(other => other[lang].word),
+		turn,
+		onKnown
+	});
+	const hold = {
+		onPointerDown: (event) => {
+			event.currentTarget.setPointerCapture(event.pointerId); // the finger may slide off the button
+			press();
+		},
+		onLostPointerCapture: release, // after releasing, and also when a question about the microphone takes the pointer away
+		onKeyDown: (event) => {
+			if (KEYS.includes(event.key) && !event.repeat) {
+				press();
+			}
+		},
+		onKeyUp: release,
+		onBlur: release,
+		onContextMenu: event => event.preventDefault() // a long touch
+	};
+
+	return (
+		<div class={`speak ${flipped && state !== 'known' ? 'hidden' : ''}`}>
+			{!flipped && (
+				<button type="button" class={`speak-button ${state}`} aria-label={translations.speech.idle} {...hold}>
+					<Icon name="microphone" />
+				</button>
+			)}
+			<div class={`speak-text ${state}`} role="status">
+				{translations.speech[state].replace('{heard}', heard)}
+			</div>
+		</div>
+	);
+};
+
+export default SpeakButton;

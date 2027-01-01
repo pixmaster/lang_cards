@@ -1,7 +1,7 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.32",
+  "version": "0.0.33",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
@@ -19,6 +19,7 @@
     "preview": "vite preview",
     "test": "node --test \"{src,scripts}/**/*.test.js\"",
     "topics:generate": "node ./scripts/generate-topics.js",
+    "speech:get": "node ./scripts/get-speech.js",
     "editor": "node ./src_editor/dev.js",
     "json2csv": "node ./scripts/json2csv.js",
     "csv2json": "node ./scripts/csv2json.js",

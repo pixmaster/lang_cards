@@ -43,6 +43,19 @@
   "allWordsText": "Words and phrases from all topics in random order, but in different rounds. The progress, direction, mode and languages here are separate from the topics.",
   "allWordsDone": "You have already seen all the words. You can go on.",
   "start": "Learn",
+  "speech": {
+    "idle": "Hold and say the translation",
+    "loading": "Getting ready…",
+    "ready": "Ready. Hold and speak",
+    "listening": "Listening…",
+    "thinking": "Recognizing…",
+    "hold": "Hold the button while you speak",
+    "silent": "Nothing was heard. Say it again",
+    "known": "Right: {heard}",
+    "unknown": "Heard: “{heard}”. You can try again",
+    "noMicrophone": "No access to the microphone",
+    "failed": "Speech recognition did not load"
+  },
   "blocks": {
     "words": "Words",
     "phrases": "Phrases"

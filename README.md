@@ -32,6 +32,12 @@ Start local dev
 npm start
 ```
 
+To try checking Slovak words said aloud, a prototype that is not in the builds, download the speech recognition first (33 MB, once):
+```bash
+npm run speech:get
+```
+Then hold the microphone button under a card and say the translation.
+
 Build
 ```bash
 npm run build

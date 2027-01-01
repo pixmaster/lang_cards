@@ -62,6 +62,18 @@ This file describes the present: when a decision changes, correct it here instea
 - **Going back and answering again replaces the answer,** because a wrong tap would cost a word its 29 days. In the quiz the first choice stays: trying the other variants is not an answer.
 - **The progress is only on the device,** without an account and a server. A phone and a computer have their own.
 
+## Speech
+
+A prototype, see [TASKS.md](TASKS.md#checking-speech).
+
+- **Instead of turning a card over one can hold a button and say the translation.** It is a button in "Cards", not a mode of its own. A right word turns the card over and counts as known.
+- **A wrong word is never counted by itself:** the app shows what it heard, and one can say it again or turn the card over. A wrong answer starts a word again, and it may be the recognizer that is wrong.
+- **It checks that the word is remembered, not how it is pronounced.**
+- **The recognizer is tinyasr, as in the author's project `voice_dictation`,** but its WebAssembly build: one code for the web, Electron and Android, without Rust. The sound does not leave the device.
+- **A word is recognized first without a hint, and only if it is not right, with the text of the card as a hint.** Short words are often not heard at all: of 60 Russian words read by a synthesizer 47 were right without a hint and 55 with it. The hint accepted a similar wrong word once in 78 times. If another word of the topic is heard, there is no second try.
+- **Silence is added around the recording:** without 0.4 s of it 33 of those 60 words were right, not 47.
+- **Diacritics count in single words,** because «koza» and «koža» are different words. In phrases of four words and more, one wrong letter in ten is forgiven.
+
 ## Behavior
 
 - **On the main screen is only what is changed all the time:** topic, mode, direction. The pair, the language of the interface and the colors are in the settings. Until 2026-12-28 all of them were equal buttons in one row.

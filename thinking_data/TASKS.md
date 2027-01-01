@@ -4,6 +4,20 @@ Only what is open: remove a task when it is done. Decisions and their reasons ar
 
 Tidying up, the new interface and the new sets are done. New features come next.
 
+## Checking speech
+
+A prototype for Slovak, only with `npm start`. Whether it goes on depends on how well it hears the author.
+
+- **Say 30 to 40 words,** short ones too, and some wrong ones on purpose. The attempts are in the browser: `copy(localStorage['app-speech-log'])` in the console copies them. `hinted` is there when the first try was not right. So far only three recordings of native speakers have been tried in the app.
+- **If it is good enough:**
+  - Android: the permission for the microphone, the speed on a phone, and no button in a WebView without WebAssembly SIMD.
+  - Electron: the content security policy in `electron/src/setup.js` does not let WebAssembly run.
+  - The site: where the model is, and downloading it only when the button is pressed for the first time.
+  - The licenses of tinyasr (Apache 2.0) and Silero VAD (MIT) in `src/components/Licenses`.
+  - A browser check in `thinking_data/scripts/`.
+  - `tinyasr-relaxed.wasm` is a quarter faster (0.28 s for a word instead of 0.37 s), but not every browser has it.
+  - English, with the model `en-ru-uk`, another 32 MB.
+
 ## For Google Play
 
 Requirements as of December 2026; check them again before publishing.

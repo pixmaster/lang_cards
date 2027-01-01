@@ -6,10 +6,16 @@ import WordCard from '@components/WordCard';
 
 import './style.css';
 
-const FlipCards = ({ word, note, from, to, turn, step, onAnswerAndNext, children }) => {
+// A prototype: only with `npm start`. Imported this way, it does not get into the builds.
+const SpeakButton = import.meta.env.DEV ? (await import('@components/SpeakButton')).default : null;
+const SPEECH_LANG = 'sk';
+
+const FlipCards = ({ word, words, note, from, to, turn, step, onAnswer, onAnswerAndNext, children }) => {
 	const [flippedTurn, setFlippedTurn] = useState(null);
+	const [saidTurn, setSaidTurn] = useState(null); // the card was answered aloud
 	const translations = useTranslations();
 	const flipped = flippedTurn === turn;
+	const said = saidTurn === turn;
 
 	return (
 		<div class="learn flipcards">
@@ -20,13 +26,27 @@ const FlipCards = ({ word, note, from, to, turn, step, onAnswerAndNext, children
 					<WordCard item={word} lang={to} showLang className="back" hidden={!flipped} />
 				</button>
 			</div>
-			{flipped && (
+			{SpeakButton && to === SPEECH_LANG && (
+				<SpeakButton
+					word={word}
+					words={words}
+					lang={to}
+					turn={turn}
+					flipped={flipped}
+					onKnown={() => {
+						onAnswer(true);
+						setSaidTurn(turn);
+						setFlippedTurn(turn);
+					}}
+				/>
+			)}
+			{flipped && !said && (
 				<div class="answers">
 					<button type="button" class="answer" onClick={() => onAnswerAndNext(false)}>{translations.unknown}</button>
 					<button type="button" class="answer known" onClick={() => onAnswerAndNext(true)}>{translations.known}</button>
 				</div>
 			)}
-			{!flipped && children}
+			{(!flipped || said) && children}
 		</div>
 	);
 };
