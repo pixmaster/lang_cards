@@ -2,12 +2,10 @@ import { useState } from 'preact/hooks';
 
 import { useTranslations } from '@/hooks/useTranslations.js';
 
-import SpeakButton from '@components/SpeakButton'; // null where there is no recognition
+import SpeakButton from '@components/SpeakButton';
 import WordCard from '@components/WordCard';
 
 import './style.css';
-
-const SPEECH_LANG = 'sk';
 
 const FlipCards = ({ word, words, note, from, to, turn, step, onAnswer, onAnswerAndNext, children }) => {
 	const [flippedTurn, setFlippedTurn] = useState(null);
@@ -25,20 +23,18 @@ const FlipCards = ({ word, words, note, from, to, turn, step, onAnswer, onAnswer
 					<WordCard item={word} lang={to} showLang className="back" hidden={!flipped} />
 				</button>
 			</div>
-			{SpeakButton && to === SPEECH_LANG && (
-				<SpeakButton
-					word={word}
-					words={words}
-					lang={to}
-					turn={turn}
-					flipped={flipped}
-					onKnown={() => {
-						onAnswer(true);
-						setSaidTurn(turn);
-						setFlippedTurn(turn);
-					}}
-				/>
-			)}
+			<SpeakButton
+				word={word}
+				words={words}
+				lang={to}
+				turn={turn}
+				done={flipped}
+				onKnown={() => {
+					onAnswer(true);
+					setSaidTurn(turn);
+					setFlippedTurn(turn);
+				}}
+			/>
 			{flipped && !said && (
 				<div class="answers">
 					<button type="button" class="answer" onClick={() => onAnswerAndNext(false)}>{translations.unknown}</button>

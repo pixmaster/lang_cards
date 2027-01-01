@@ -8,14 +8,14 @@ The main set is Russian–Slovak: 60 topics with about 1,900 words and phrases, 
 
 | Cards | The answer | Quiz, light theme | Topics |
 | --- | --- | --- | --- |
-| ![A card with a Russian word and a microphone button under it](docs/screenshots/card.png) | ![The same card turned over: the Slovak word and the buttons "I don't know" and "I know it"](docs/screenshots/answer.png) | ![A word with four translations to choose from, in the light theme](docs/screenshots/quiz.png) | ![The list of topics with the progress of each and the words to review today](docs/screenshots/topics.png) |
+| ![A card with a Russian word and a microphone button under it](docs/screenshots/card.png) | ![The same card turned over: the Slovak word and the buttons "I don't know" and "I know it"](docs/screenshots/answer.png) | ![A word with four translations to choose from and a microphone button under them, in the light theme](docs/screenshots/quiz.png) | ![The list of topics with the progress of each and the words to review today](docs/screenshots/topics.png) |
 
 ## Features
 
 - **Cards and a quiz:** Turn a card over and say whether you knew the word, or choose one of four translations. Both share the progress.
 - **Progress:** A word you know comes back after 1, 3, 7 and 18 days, then once a month. The app suggests and does not limit: there are always more words, in the same topic or in the next one. The progress stays on the device.
 - **By topics or all words:** Learn one topic at a time, or all words of the pair in random order. Each way has its own progress.
-- **Say it aloud (Android, experimental):** Hold the microphone button and say the Slovak translation. The recognition is inside the app, and your voice does not leave the phone.
+- **Say it aloud (experimental):** In the cards and in the quiz, hold the microphone button and say the Slovak translation. The recognition runs on your device, and your voice does not leave it. In the browser it is downloaded when you press the button for the first time (35 MB, once).
 - **Genders in color:** Each gender has its own color, to remember it together with the word.
 - **Four color themes:** Three dark ones and a light one, with enough contrast for a projector.
 - **Word editor:** A separate local program for making and changing sets of words, see [src_editor/README.md](src_editor/README.md).
@@ -28,16 +28,11 @@ You need [Node.js](https://nodejs.org) (the LTS version), and [Android Studio](h
 
 ```bash
 npm install
+npm run speech:get # the recognition of Slovak speech, 35 MB, once: every build needs it
 npm start          # the app on http://localhost:3005
 npm run editor     # the word editor on http://localhost:4317
 npm test
 npm run build      # the web version, into dist/
-```
-
-To try checking Slovak words said aloud, a prototype, download the speech recognition first (35 MB, once). The Android app needs it too:
-
-```bash
-npm run speech:get
 ```
 
 ### Desktop (Electron)

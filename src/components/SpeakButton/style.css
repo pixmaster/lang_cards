@@ -17,6 +17,7 @@
   display: flex;
   flex: none;
   align-items: center;
+  align-self: flex-end; /* a text taller than the button grows upwards and does not move it from under the finger */
   justify-content: center;
   width: 3.2rem;
   height: 3.2rem;
@@ -32,9 +33,13 @@
   animation: speak-pulse 1s ease-in-out infinite alternate;
 }
 
+/* The width is the same for every text: the row is centered, so another width would move the button while it is held. */
 .speak-text {
+  flex: 0 1 15rem;
+  min-width: 0;
   color: var(--secondary-text);
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .speak-text.listening {
@@ -46,15 +51,10 @@
   font-size: 1.15rem;
 }
 
-.speak-text small {
-  margin-left: 0.5rem;
-  color: var(--secondary-text);
-  font-weight: 400;
-}
-
 .speak-text.known {
   color: var(--success);
   font-weight: 700;
+  text-align: center; /* without the button, which is not shown next to it */
 }
 
 @keyframes speak-pulse {

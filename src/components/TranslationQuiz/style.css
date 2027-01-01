@@ -47,8 +47,30 @@
   background: var(--error);
 }
 
+.quiz .speak {
+  margin: 0;
+}
+
 /* a small phone: more space for the question */
 @media (max-height: 40rem) {
+  .learn.quiz {
+    gap: 0.6rem;
+  }
+
+  .question {
+    min-height: 3.5rem;
+  }
+
+  .quiz .speak,
+  .quiz .wordnav .change-word-button {
+    min-height: 2.6rem;
+  }
+
+  .quiz .speak-button {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
   .variant {
     min-height: 3rem;
   }
@@ -64,13 +86,36 @@
   }
 }
 
+/* The smallest phones have no space for four of the longest phrases: then the variants scroll, and "Next" is still seen. */
+@media (max-height: 36rem) and (orientation: portrait) {
+  .variants {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
 /* a phone held sideways: the question on the left, the variants on the right */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 30rem) {
   .learn.quiz {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0.5rem 0.7rem;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 0 0.7rem; /* the microphone is not always there, and an empty row must not take space */
+  }
+
+  .quiz .speak,
+  .quiz .wordnav {
+    margin-top: 0.5rem;
+  }
+
+  .quiz .speak,
+  .quiz .wordnav .change-word-button {
+    min-height: 2.4rem;
+  }
+
+  .quiz .speak-button {
+    width: 2.4rem;
+    height: 2.4rem;
   }
 
   .question {
@@ -79,7 +124,7 @@
 
   .variants,
   .variants.long {
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     grid-column: 2;
     grid-auto-rows: 1fr;
     gap: 0.4rem;

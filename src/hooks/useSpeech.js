@@ -8,28 +8,33 @@ const LATE = 400; // after such a wait for the microphone and the model the word
 const SHORTEST = 0.55; // seconds, with the tail that the recorder adds; less is a tap instead of holding the button
 const LOG = 'app-speech-log';
 
-/** To see how well the recognition works: copy(localStorage['app-speech-log']) in the console. */
-const log = attempt => localStorage.setItem(LOG, JSON.stringify([...JSON.parse(localStorage.getItem(LOG)) ?? [], attempt]));
+/** With `npm start`, to see how well the recognition works: copy(localStorage['app-speech-log']) in the console. */
+const log = attempt => import.meta.env.DEV && localStorage.setItem(LOG, JSON.stringify([...JSON.parse(localStorage.getItem(LOG)) ?? [], attempt]));
 
 /**
  * Checks a word said while the button is held. `others` are the texts of the other cards: when one of them is heard, it is
  * a wrong answer. `turn` is the number of the card: what was heard for another card is forgotten. The states are idle,
- * loading, ready, listening, thinking, hold (held for too short a time), silent, known, unknown, noMicrophone and failed.
+ * loading, downloading, ready, listening, thinking, hold (held for too short a time), silent, known, unknown, noMicrophone
+ * and failed. `value` is what was heard, or the percent of the download.
  */
 export const useSpeech = ({ text, others, turn, onKnown }) => {
 	const [shown, setShown] = useState({ turn, state: 'idle' });
 	const currentTurn = useRef(turn);
+	const latestOnKnown = useRef(onKnown); // while a word is recognized, something else may be answered
 	const busy = useRef(false);
 	const letGo = useRef(() => {});
 
 	currentTurn.current = turn;
+	latestOnKnown.current = onKnown;
 
 	useEffect(() => () => {
 		currentTurn.current = null;
 		closeMicrophone();
 	}, []);
 
-	const show = (state, heard, ms) => setShown({ turn, state, heard, ms });
+	const show = (state, value) => setShown({ turn, state, value });
+	/** What is not about a word: a download is long, and another card may be open by now. */
+	const showAnywhere = (state, value) => setShown({ turn: currentTurn.current, state, value });
 
 	/** First without a hint: this is what was really heard. The hint helps with short words, which are often misheard. */
 	const check = async (pcm) => {
@@ -54,11 +59,11 @@ export const useSpeech = ({ text, others, turn, onKnown }) => {
 		try {
 			await openMicrophone();
 		} catch {
-			return show('noMicrophone');
+			return showAnywhere('noMicrophone');
 		}
-		await prepareRecognizer();
+		await prepareRecognizer(percent => showAnywhere('downloading', percent));
 		if (performance.now() - pressed > LATE) {
-			return show('ready');
+			return showAnywhere('ready');
 		}
 
 		const pcm = await record(released, () => show('listening'));
@@ -72,17 +77,15 @@ export const useSpeech = ({ text, others, turn, onKnown }) => {
 		const asked = performance.now();
 		const { heard, hinted, known } = await check(pcm);
 
-		const ms = Math.round(performance.now() - asked);
-
-		log({ text, heard, hinted, known, seconds, ms });
+		log({ text, heard, hinted, known, seconds, ms: Math.round(performance.now() - asked) });
 		if (currentTurn.current !== turn) {
 			return;
 		}
 		if (known) {
-			show('known', text, ms);
-			onKnown();
+			show('known', text);
+			latestOnKnown.current();
 		} else {
-			show(heard ? 'unknown' : 'silent', heard, ms);
+			show(heard ? 'unknown' : 'silent', heard);
 		}
 	};
 
@@ -97,7 +100,7 @@ export const useSpeech = ({ text, others, turn, onKnown }) => {
 			}));
 		} catch (error) {
 			console.error(error); // eslint-disable-line no-console
-			show('failed');
+			showAnywhere('failed');
 		} finally {
 			busy.current = false;
 		}

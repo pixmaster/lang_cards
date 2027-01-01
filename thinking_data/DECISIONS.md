@@ -26,7 +26,7 @@ This file describes the present: when a decision changes, correct it here instea
 
 - **The app is under PolyForm Noncommercial 1.0.0** (`LICENSE`): the author wants it to be free for personal use and not for business. It is written for programs, unlike the Creative Commons "NC" licenses. It allows schools and charities too. It does not limit the author, who can sell the app or give another license. Until 2026-12-28 `package.json` said MIT, so somebody who took a version from that time may refer to it.
 - **The words are under CC0** (`LICENSE-WORDS`): anybody can take them for anything, and that cannot be taken back. The author made the sets, partly with AI, so they may be given away. Only add words that may be given away: not copied from a textbook or another app.
-- **The app shows the licenses of its libraries** (`src/components/Licenses`), because MIT and Apache 2.0 ask to keep them in every copy. A new library in `dependencies` has to be added there; `check-app.mjs` checks it. The Windows version also has the files that electron-builder adds.
+- **The app shows the licenses of its libraries** (`src/components/Licenses`), because MIT and Apache 2.0 ask to keep them in every copy. A new library in `dependencies` has to be added there; `check-app.mjs` checks it. The speech recognition is not in `dependencies`: tinyasr and Silero VAD are named there by hand. The Windows version also has the files that electron-builder adds.
 
 ## Words
 
@@ -66,14 +66,18 @@ This file describes the present: when a decision changes, correct it here instea
 
 ## Speech
 
-A prototype, see [TASKS.md](TASKS.md#checking-speech).
+What is left is in [TASKS.md](TASKS.md#checking-speech).
 
-- **Instead of turning a card over one can hold a button and say the translation.** It is a button in "Cards", not a mode of its own. A right word turns the card over and counts as known.
-- **A wrong word is never counted by itself:** the app shows what it heard, and one can say it again or turn the card over. A wrong answer starts a word again, and it may be the recognizer that is wrong.
+- **Everybody has it: the site, Windows and Android, by topics and in "all words".** The author decided so after trying it on a phone. It is still called experimental in the README.
+
+- **Instead of turning a card over or choosing a variant one can hold a button and say the translation.** It is a button in both modes, in the same place, not a mode of its own. A right word turns the card over, or chooses the right variant, and counts as known.
+- **A wrong word is never counted by itself:** the app shows what it heard, and one can say it again or turn the card over. A wrong answer starts a word again, and it may be the recognizer that is wrong. In the quiz it is the same, even if what was heard is another variant.
 - **It checks that the word is remembered, not how it is pronounced.**
-- **The recognizer is tinyasr, as in the author's project `voice_dictation`,** but its WebAssembly build: one code for the web, Electron and Android, without Rust. The sound does not leave the device. Native code is about five times faster (0.07 s for a word on a Ryzen 7 8745HS, one thread; WebAssembly needs 0.36 s with the plain build and a thorough search, 0.2 s with "relaxed SIMD" and a fast one), but it would need Rust, the NDK and a plugin of our own. Go over to it only if a phone is too slow; then only `src/lib/recognizer.js` and the recording change.
+- **The recognizer is tinyasr, as in the author's project `voice_dictation`,** but its WebAssembly build: one code for the web, Electron and Android, without Rust. The sound does not leave the device. Native code is about five times faster (0.07 s for a word on a Ryzen 7 8745HS, one thread; WebAssembly needs 0.36 s with the plain build and a thorough search, 0.2 s with "relaxed SIMD" and a fast one), but it would need Rust, the NDK and a plugin of our own. Go over to it only if a phone is too slow; then only `src/lib/recognizer.js` and the recording change. The author's phone is not: a word takes 0.3–0.7 s, and a wrong one, with the second try, up to 1–1.5 s.
+- **The site downloads the recognition, 35 MB, only when the button is pressed for the first time,** and shows the percent. Then the browser keeps it (Cache API): without that it would be downloaded again after every release, because GitHub Pages marks all files as new. The files are in `site/`, so in git too: 35 MB once, until the model changes.
 - **The first try uses a fast search, the one with a hint a thorough one.** With both tries the result is the same: 55 of 60 Russian words and 15 of 18 English ones, as with two thorough searches.
 - **The button turns off what a touch does by default** (`onTouchStart`): Android takes half a second of holding for the wish to select the text next to it and takes the touch away, so the recording ended in the middle of a word. A mouse does not show this, only a touch.
+- **The text next to the button has the same width whatever it says, and the button stands at the bottom of the row:** the row is centered, and when the text changed to a shorter one, the button moved away from under the finger. A text of several lines grows upwards.
 - **The word that was heard stands out when it is wrong,** larger and in the color of a mistake: otherwise it is lost in the sentence around it.
 - **The microphone is closed after a minute without use, after a round and when the app is not seen.** Until then it stays open, because opening it takes the beginning of the next word.
 - **A word is recognized first without a hint, and only if it is not right, with the text of the card as a hint.** Short words are often not heard at all: of 60 Russian words read by a synthesizer 47 were right without a hint and 55 with it. The hint accepted a similar wrong word once in 78 times. If another word of the topic is heard, there is no second try.

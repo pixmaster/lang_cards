@@ -18,8 +18,9 @@ const ANDROID_LIBRARIES = 'AndroidX, Kotlin, JetBrains annotations, Guava, JSpec
 const loadLibraries = async () => {
 	const texts = await Promise.all(Object.entries(files).map(async ([file, load]) => [file.match(/node_modules\/(.+)\/LICENSE$/)[1], await load()]));
 	const { default: apache } = await import('@assets/apache-2.0.txt?raw');
+	const { default: silero } = await import('@assets/silero-vad-license.txt?raw');
 
-	return [...texts, [ANDROID_LIBRARIES, apache]];
+	return [...texts, ['tinyasr', apache], ['Silero VAD', silero], [ANDROID_LIBRARIES, apache]];
 };
 
 const Licenses = ({ onClose }) => {

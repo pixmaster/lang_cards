@@ -1,10 +1,11 @@
 // Checks the app in Edge or Chrome without a window: cards, the quiz, progress, topics and settings, a saved state that does
-// not fit, fast clicks, small and sideways screens. Takes about 10 seconds.
+// not fit, fast clicks, small and sideways screens, the microphone with a sound made by the browser. Takes about 20 seconds.
 //   node thinking_data/scripts/check-app.mjs
 // Builds the app into a temporary folder: dist/ is not touched. The browser gets a temporary profile.
-// DIST=folder checks another build, to compare with. BROWSER=path sets the browser. SHOTS=folder saves pictures of the
-// result of a round and of the list of topics on the screens of phones, and of the main screens in every theme: as they are
-// and as a projector shows them on a wall that is not dark.
+// ONLY=text runs only the checks with this text in the name. DIST=folder checks another build, to compare with.
+// BROWSER=path sets the browser. SHOTS=folder saves pictures of the result of a round and of the list of topics on the
+// screens of phones, and of the main screens in every theme: as they are and as a projector shows them on a wall that is
+// not dark.
 /* eslint-disable no-console */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -138,6 +139,33 @@ const openApp = async (browser, url, saved) => {
 			await send('Input.dispatchMouseEvent', { type, ...point, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1 });
 		}
 	};
+	const speechState = () => run(`document.querySelector('.speak-text')?.className.split(' ')[1]`);
+	/** Holds the button of the microphone for a second and gives what has come of it. */
+	const speak = async () => {
+		for (let i = 0; i < 5; i++) {
+			const point = await run(`(() => {
+				const box = document.querySelector('.speak-button').getBoundingClientRect();
+				return { x: box.x + box.width / 2, y: box.y + box.height / 2, button: 'left', clickCount: 1 };
+			})()`);
+
+			await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point });
+			const started = await waitFor('the microphone', async () => {
+				const state = await speechState();
+
+				return ['listening', 'ready', 'failed', 'noMicrophone'].includes(state) && state;
+			});
+
+			started === 'listening' && await sleep(1000);
+			await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point });
+			if (started !== 'ready') { // the first time it only loads
+				return waitFor('the recognition', async () => {
+					const state = await speechState();
+
+					return !['listening', 'thinking'].includes(state) && state;
+				});
+			}
+		}
+	};
 
 	const key = async (name) => {
 		for (const type of ['keyDown', 'keyUp']) {
@@ -164,7 +192,14 @@ const openApp = async (browser, url, saved) => {
 	await sleep(600);
 
 	return {
-		errors, run, card, gender, topBar, click, key,
+		errors, run, card, gender, topBar, click, key, speak,
+		/** From now on the recognizer hears this, or what is on the card when the text is `null`. Before the first `speak`. */
+		hear: text => run(`window.heard = ${JSON.stringify(text)};
+			window.Worker = class extends EventTarget {
+				postMessage({ id, pcm, hint }) {
+					setTimeout(() => this.dispatchEvent(new MessageEvent('message', { data: { id, text: pcm ? heard ?? hint ?? '' : '' } })));
+				}
+			};`),
 		/** Turns the page into the screen of a phone. */
 		phone: async (width, height) => {
 			await send('Emulation.setTouchEmulationEnabled', { enabled: true });
@@ -175,7 +210,7 @@ const openApp = async (browser, url, saved) => {
 		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
 		 * read. The title of the topic is cut on purpose. */
 		misfits: () => run(`(() => {
-			const outside = [...document.querySelectorAll('.panel-head > *, .topbar > *, .choice-item, .wordcard, .variant, .change-word-button, .answer, .round-end, .round-end > *, .next-topic, .next-topic-title')].filter((item) => {
+			const outside = [...document.querySelectorAll('.panel-head > *, .topbar > *, .choice-item, .wordcard, .variant, .speak-button, .speak-text, .change-word-button, .answer, .round-end, .round-end > *, .next-topic, .next-topic-title')].filter((item) => {
 				const box = item.getBoundingClientRect();
 				return box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth || item.scrollWidth > item.clientWidth + 1;
 			}).map(item => item.className + ' "' + item.innerText.slice(0, 40) + '"');
@@ -767,6 +802,62 @@ const checks = {
 
 		return [!wrong.length, wrong];
 	}],
+	'the microphone is in both modes, for topics and for all words, and only when the answer is Slovak': [{ 'app-lang-pair': 'ru-sk' }, async (app) => {
+		const seen = {};
+		const isThere = () => app.run(`!!document.querySelector('.speak-button')`);
+
+		await app.hear(null);
+		for (const scope of ['По темам', 'Все слова']) {
+			await chooseScope(app, scope);
+			await app.click('.panel-close');
+			for (const mode of ['Карточки', 'Варианты']) {
+				await app.click('.topbar .choice-item', mode);
+				await sleep(100);
+				const there = await isThere();
+				const state = await app.speak();
+				const answered = await app.run(`!!document.querySelector('.flipcard.flipped, .variant.correct')`);
+
+				seen[`${scope}, ${mode}`] = there && state === 'known' && answered && !await isThere();
+				await app.next();
+			}
+			await app.click('.direction-button');
+			await sleep(200);
+			seen[`${scope}, from Slovak`] = !await isThere();
+			await app.click('.direction-button');
+			await sleep(200);
+		}
+
+		return [Object.values(seen).every(Boolean), seen];
+	}],
+	'in the quiz a right word said aloud is an answer, and a wrong one is not': [{ 'app-learn-type': '1' }, async (app) => {
+		const word = await app.card();
+		const right = translate(animals, 'ru', 'sk', word);
+		const wrong = await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText).find(item => item !== ${JSON.stringify(right)})`);
+		const marked = () => app.run(`[...document.querySelectorAll('.variant.correct, .variant.incorrect')].map(item => item.innerText)`);
+
+		await app.hear(wrong);
+		const first = { state: await app.speak(), marked: await marked(), record: await app.record(word) };
+
+		await app.hear(right);
+		const second = { state: await app.speak(), marked: await marked(), record: await app.record(word) };
+
+		return [
+			first.state === 'unknown' && !first.marked.length && !first.record &&
+			second.state === 'known' && second.marked.join() === right && second.record?.ru.level === 1,
+			{ word, right, wrong, first, second }
+		];
+	}],
+	'a word said aloud after a wrong tap does not change the answer': [{ 'app-learn-type': '1' }, async (app) => {
+		const word = await app.card();
+		const right = translate(animals, 'ru', 'sk', word);
+
+		await app.hear(right);
+		await app.click('.variant', await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText).find(item => item !== ${JSON.stringify(right)})`));
+		const state = await app.speak();
+		const record = await app.record(word);
+
+		return [state === 'known' && record?.ru.level === 0, { state, record }];
+	}],
 	'only the first choice in the quiz counts': [{ 'app-learn-type': '1' }, async (app) => {
 		const word = await app.card();
 		const right = translate(animals, 'ru', 'sk', word);
@@ -943,6 +1034,22 @@ const checks = {
 	}]
 };
 
+/** After the others: the recognition takes the processor from them, and they wait for the page only as long as it needs. */
+const heavyChecks = {
+	'the site gives the recognition from its folder, the browser keeps it, and it runs': [{}, async (app) => {
+		const state = await app.speak(); // the sound of the browser is not a word
+		const kept = await app.run(`(async () => {
+			const files = await Promise.all((await caches.keys()).map(async name => (await (await caches.open(name)).keys()).map(({ url }) => url)));
+			return files.flat().map(url => url.replace(document.baseURI, '')).sort();
+		})()`);
+
+		return [
+			['silent', 'unknown'].includes(state) && kept.length >= 3 && kept.every(file => file.startsWith('speech/')),
+			{ state, kept }
+		];
+	}]
+};
+
 if (!browserPath) {
 	console.log('Edge or Chrome was not found. Set its path in BROWSER.');
 	process.exit(2);
@@ -958,7 +1065,8 @@ if (!process.env.DIST) {
 }
 // From a subfolder, as on GitHub Pages.
 const server = await preview({ base: '/lang_cards/', logLevel: 'error', build: { outDir: dist }, preview: { host: '127.0.0.1', port: 5199 } });
-const child = spawn(browserPath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const child = spawn(browserPath, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run',
+	'--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', 'about:blank'], { stdio: 'ignore' });
 const closed = new Promise(resolve => child.once('exit', resolve));
 let browser;
 
@@ -971,7 +1079,7 @@ try {
 	});
 
 	browser = await connect(`ws://127.0.0.1:${port}${address}`);
-	await Promise.all(Object.entries(checks).map(async ([name, [saved, steps]]) => {
+	const run = all => Promise.all(Object.entries(all).filter(([name]) => name.includes(process.env.ONLY ?? '')).map(async ([name, [saved, steps]]) => {
 		try {
 			const app = await openApp(browser, server.resolvedUrls.local[0], saved);
 			const [ok, details] = await steps(app);
@@ -981,6 +1089,9 @@ try {
 			check(name, false, error.message);
 		}
 	}));
+
+	await run(checks);
+	await run(heavyChecks);
 } finally {
 	await browser?.send('Browser.close').catch(() => {});
 	await Promise.race([closed, sleep(3000)]);

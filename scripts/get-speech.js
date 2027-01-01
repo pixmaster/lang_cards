@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-// A commit, not a branch: the program and the models have to fit each other.
+// A commit, not a branch: the program and the models have to fit each other. With another one, change the name of the cache in
+// src/lib/recognizer.worker.js too, or the browsers of those who use the site keep the old files.
 const SOURCE = 'https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84';
 const files = {
 	'web/tinyasr-relaxed.wasm': '02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d',

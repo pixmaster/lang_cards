@@ -46,6 +46,7 @@
   "speech": {
     "idle": "Hold and say the translation",
     "loading": "Getting ready…",
+    "downloading": "Downloading the recognition, 35 MB, only once: {percent} %",
     "ready": "Ready. Hold and speak",
     "listening": "Listening…",
     "thinking": "Recognizing…",

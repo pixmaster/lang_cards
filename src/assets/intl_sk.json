@@ -46,6 +46,7 @@
   "speech": {
     "idle": "Podržte a povedzte preklad",
     "loading": "Pripravujem rozpoznávanie…",
+    "downloading": "Sťahujem rozpoznávanie, 35 MB, iba raz: {percent} %",
     "ready": "Hotovo. Podržte a hovorte",
     "listening": "Počúvam…",
     "thinking": "Rozpoznávam…",

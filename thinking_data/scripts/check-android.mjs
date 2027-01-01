@@ -77,6 +77,10 @@ const darkIcons = () => shell('dumpsys', 'window', 'windows').split(/^ {2}Window
 	.some(part => part.includes(`${appId}/`) && /apr=[A-Z_ ]*LIGHT_STATUS_BARS/.test(part));
 const screenshot = file => writeFileSync(path.join(out, `android-${file}.png`), adb('exec-out', 'screencap', '-p'));
 const crashLines = () => adb('logcat', '-d', '-b', 'crash').toString().split('\n').filter(line => line.includes(appId));
+/** What has happened to the app and to the home screen: who came to the front and whose process has ended. */
+const events = () => adb('logcat', '-d', '-b', 'events').toString().split('\n')
+	.filter(line => line.includes('wm_task_to_front') ||
+		(/wm_set_resumed_activity|am_proc_died|am_kill/.test(line) && (line.includes(appId) || line.includes('launcher'))));
 const start = () => shell('am', 'start', '-W', '-n', `${appId}/.MainActivity`);
 
 const avd = process.argv[2] ?? execFileSync(emulatorPath, ['-list-avds']).toString().trim().split(/\r?\n/).at(-1);
@@ -87,6 +91,9 @@ const emulator = spawn(emulatorPath, ['-avd', avd, '-port', `${PORT}`, '-read-on
 
 try {
 	await waitFor('the emulator', 120, () => shell('getprop', 'sys.boot_completed') === '1');
+	// The home screen is still loading then, and twice it was over the app in the middle of the check.
+	await waitFor('the home screen', 60, () => /topResumedActivity.*launcher/i.test(shell('dumpsys', 'activity', 'activities')));
+	await sleep(5000);
 	try {
 		adb('uninstall', appId); // a copy signed with another key would not let this one in
 	} catch {
@@ -106,8 +113,12 @@ try {
 	await find('Готово');
 	hold(microphone, 7000);
 	await sleep(2000);
+	const held = texts();
+	const heldButton = held.find(item => item.text === microphone.text);
+
 	// Android takes a long touch for the wish to select text, and that must not end the recording.
-	check('the microphone listens as long as the button is held', isShown('Слушаю'));
+	check('the microphone listens as long as the button is held', held.some(({ text }) => text.includes('Слушаю')));
+	check('the button stays under the finger when the text next to it changes', JSON.stringify(heldButton) === JSON.stringify(microphone), { microphone, heldButton });
 	check('silence is not an answer', await find('Не слышно'));
 
 	tap(await find('Нажмите'));
@@ -169,11 +180,12 @@ try {
 		await sleep(1000);
 		const [width, height] = shell('wm', 'size').match(/\d+/g).map(Number).sort((a, b) => b - a);
 		const button = await find('Дальше');
+		const microphone = await find('Удерживайте и скажите');
 		// The system bar at the bottom is 24dp high.
 		const limit = height - 24 * Number(shell('wm', 'density').match(/\d+/)[0]) / 160;
 
 		screenshot(`sideways-${mode}`);
-		check(`the ${mode} fit on a phone held sideways`, button.bottom <= limit && button.right <= width, { button, width, limit });
+		check(`the ${mode} fit on a phone held sideways, with the microphone`, button.bottom <= limit && button.right <= width && microphone.bottom <= button.top, { button, microphone, width, limit });
 	}
 
 	const crashes = crashLines();
@@ -185,6 +197,7 @@ try {
 		screenshot('error');
 		console.log(`     on the screen, see android-error.png: ${texts().map(item => item.text).join(' | ')}`);
 		console.log(`     crashes: ${crashLines().slice(0, 3).join(' | ') || 'none'}`);
+		console.log(`     the app ${shell('ps', '-A').includes(appId) ? 'runs' : 'does not run'}; the last events:\n${events().slice(-12).map(line => `       ${line.trim()}`).join('\n')}`);
 	} catch {
 		// the emulator did not start
 	}

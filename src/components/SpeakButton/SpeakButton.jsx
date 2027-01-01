@@ -1,24 +1,25 @@
 import { useSpeech } from '@/hooks/useSpeech.js';
 import { useTranslations } from '@/hooks/useTranslations.js';
+import { isSupported } from '@/lib/recognizer.js';
 import { canBeHeard } from '@/lib/speech.js';
 
 import Icon from '@components/Icon';
 
 import './style.css';
 
+const SPEECH_LANG = 'sk';
 const KEYS = [' ', 'Enter'];
 
-/** Hold it and say the translation. A right one calls `onKnown`, a wrong one only shows what was heard. */
-const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
+const Speak = ({ word, words, lang, turn, done, onKnown }) => {
 	const translations = useTranslations();
 	const disabled = !canBeHeard(word[lang].word);
-	const { state, heard, ms, press, release } = useSpeech({
+	const { state, value, press, release } = useSpeech({
 		text: word[lang].word,
 		others: words.filter(other => other !== word).map(other => other[lang].word),
 		turn,
 		onKnown
 	});
-	const [before, after] = translations.speech[disabled ? 'tooShort' : state].split('{heard}');
+	const [before, after] = translations.speech[disabled ? 'tooShort' : state].split(/\{\w+\}/);
 	const hold = {
 		onPointerDown: (event) => {
 			event.currentTarget.setPointerCapture(event.pointerId); // the finger may slide off the button
@@ -37,21 +38,25 @@ const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 	};
 
 	return (
-		<div class={`speak ${flipped && state !== 'known' ? 'hidden' : ''}`}>
-			{!flipped && (
+		<div class={`speak ${done && state !== 'known' ? 'hidden' : ''}`}>
+			{!done && (
 				<button type="button" class={`speak-button ${state}`} disabled={disabled} aria-label={translations.speech.idle} {...hold}>
 					<Icon name="microphone" />
 				</button>
 			)}
 			<div class={`speak-text ${state}`} role="status">
 				{before}
-				{after !== undefined && <strong>{heard}</strong>}
+				{after !== undefined && <strong>{value}</strong>}
 				{after}
-				{/* For the prototype: how fast it is on a phone. */}
-				{ms && <small>{(ms / 1000).toFixed(1)} s</small>}
 			</div>
 		</div>
 	);
 };
+
+/**
+ * Hold it and say the translation. A right one calls `onKnown`, a wrong one only shows what was heard. When the card is
+ * `done`, the button is not needed any more. It is there only for Slovak and where the recognition works.
+ */
+const SpeakButton = props => (isSupported && props.lang === SPEECH_LANG ? <Speak {...props} /> : null);
 
 export default SpeakButton;

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { pickVariants } from '@/lib/learning.js';
 
 import Icon from '@components/Icon';
+import SpeakButton from '@components/SpeakButton';
 import WordCard from '@components/WordCard';
 
 import './style.css';
@@ -42,6 +43,7 @@ const TranslationQuiz = ({ word, words, from, to, turn, answered, onAnswer, chil
 					</button>
 				))}
 			</div>
+			<SpeakButton word={word} words={words} lang={to} turn={turn} done={selected === word} onKnown={() => choose(word)} />
 			{children}
 		</div>
 	);

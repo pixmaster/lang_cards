@@ -1,7 +1,7 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.38",
+  "version": "0.0.39",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
@@ -25,9 +25,9 @@
     "csv2json": "node ./scripts/csv2json.js",
     "electron:start": "npm run build && npx cap copy electron && cd electron && npm run electron:start",
     "electron:build": "npm run build && npx cap copy electron && cd electron && npm run electron:make && cd .. && node ./scripts/to-release.js electron",
-    "android:start": "npm run build -- --mode android && npx cap sync android && npx cap run android",
+    "android:start": "npm run build && npx cap sync android && npx cap run android",
     "android:open": "npx cap open android",
-    "android:build": "npm run build -- --mode android && npx cap sync android && cd android && .\\gradlew assembleRelease bundleRelease && cd .. && node ./scripts/to-release.js android",
+    "android:build": "npm run build && npx cap sync android && cd android && .\\gradlew assembleRelease bundleRelease && cd .. && node ./scripts/to-release.js android",
     "release": "node ./scripts/release.js",
     "prepare": "husky"
   },
