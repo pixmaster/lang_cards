@@ -1,7 +1,7 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.36",
+  "version": "0.0.37",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
