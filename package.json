@@ -1,7 +1,7 @@
 {
   "name": "lang-cards",
   "private": true,
-  "version": "0.0.35",
+  "version": "0.0.36",
   "type": "module",
   "description": "Cards to learn words",
   "author": {
@@ -28,7 +28,7 @@
     "android:start": "npm run build -- --mode android && npx cap sync android && npx cap run android",
     "android:open": "npx cap open android",
     "android:build": "npm run build -- --mode android && npx cap sync android && cd android && .\\gradlew assembleRelease bundleRelease && cd .. && node ./scripts/to-release.js android",
-    "release": "node ./scripts/to-release.js clean && npm run build && node ./scripts/to-release.js web && npm run electron:build && npm run android:build && node ./scripts/to-release.js site",
+    "release": "node ./scripts/release.js",
     "prepare": "husky"
   },
   "dependencies": {

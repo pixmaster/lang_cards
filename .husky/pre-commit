@@ -1,8 +1,5 @@
-# 1. Increase version in package.json without creating Git tags
-npm --no-git-tag-version version patch
+# 1. Raise the version, in the files and in the commit
+node ./scripts/bump-version.js
 
-# 2. Synchronize the new version with the native Android project
+# 2. Bring the native Android project up to date
 npx cap sync android
-
-# 3. Add the modified configuration files to the current commit
-git add package.json package-lock.json android/app/build.gradle

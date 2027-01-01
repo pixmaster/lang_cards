@@ -47,7 +47,11 @@ npm run build
 ```bash
 npm run release
 ```
-Empties the `release` folder and builds all versions into it, with the version number in the name: the web version (a folder for a web server), the portable Windows program and two signed Android packages: an APK to install by hand and an AAB for Google Play. At the end it updates the `site` folder: commit it, and GitHub Pages publishes the new version after the push. The commands for a single platform below put their result there too and leave earlier versions in place.
+Empties the `release` folder and builds all versions into it, with the version number in the name: the web version (a folder for a web server), the portable Windows program and two signed Android packages: an APK to install by hand and an AAB for Google Play. Then it updates the `site` folder, commits it together with **all other changes in the project folder** and adds the tag `v<version>`. The commit goes into the current branch. If a build fails, there is no commit and no tag: fix the cause and run it again.
+
+Nothing is pushed: the command for that is shown at the end. GitHub Pages publishes the new version when the commit gets into `master` on GitHub. If the release was made in another branch, merge it with a merge commit, not a squash, otherwise the tag stays outside `master`.
+
+The commands for a single platform below put their result into `release` too and leave earlier versions in place.
 
 Before the first build, install the dependencies of the desktop version: `npm install` in the `electron` folder. The Android packages need the key `android/app/langcard-android-release-key.p12` and its password in `android/local.properties`; they are not in the repository. They also need the speech recognition: `npm run speech:get`.
 
