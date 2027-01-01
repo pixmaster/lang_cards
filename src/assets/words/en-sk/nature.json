@@ -1,0 +1,30 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Nature", "sk": "Príroda"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "nature", "gender": null}, "sk": {"word": "príroda", "gender": "F"}},
+    {"en": {"word": "landscape", "gender": null}, "sk": {"word": "krajina", "gender": "F"}},
+    {"en": {"word": "mountain", "gender": null}, "sk": {"word": "hora", "gender": "F"}},
+    {"en": {"word": "hill", "gender": null}, "sk": {"word": "kopec", "gender": "M"}},
+    {"en": {"word": "rock", "gender": null}, "sk": {"word": "skala", "gender": "F"}},
+    {"en": {"word": "valley", "gender": null}, "sk": {"word": "dolina", "gender": "F"}},
+    {"en": {"word": "cave", "gender": null}, "sk": {"word": "jaskyňa", "gender": "F"}},
+    {"en": {"word": "volcano", "gender": null}, "sk": {"word": "sopka", "gender": "F"}},
+    {"en": {"word": "river", "gender": null}, "sk": {"word": "rieka", "gender": "F"}},
+    {"en": {"word": "lake", "gender": null}, "sk": {"word": "jazero", "gender": "N"}},
+    {"en": {"word": "stream", "gender": null}, "sk": {"word": "potok", "gender": "M"}},
+    {"en": {"word": "waterfall", "gender": null}, "sk": {"word": "vodopád", "gender": "M"}},
+    {"en": {"word": "ground / earth", "gender": null}, "sk": {"word": "zem", "gender": "F"}},
+    {"en": {"word": "forest", "gender": null}, "sk": {"word": "les", "gender": "M"}},
+    {"en": {"word": "tree", "gender": null}, "sk": {"word": "strom", "gender": "M"}},
+    {"en": {"word": "grass", "gender": null}, "sk": {"word": "tráva", "gender": "F"}},
+    {"en": {"word": "flower", "gender": null}, "sk": {"word": "kvet", "gender": "M"}},
+    {"en": {"word": "beach", "gender": null}, "sk": {"word": "pláž", "gender": "F"}},
+    {"en": {"word": "leaf", "gender": null}, "sk": {"word": "list", "gender": "M"}},
+    {"en": {"word": "field", "gender": null}, "sk": {"word": "pole", "gender": "N"}},
+    {"en": {"word": "meadow", "gender": null}, "sk": {"word": "lúka", "gender": "F"}},
+    {"en": {"word": "sand", "gender": null}, "sk": {"word": "piesok", "gender": "M"}},
+    {"en": {"word": "wave", "gender": null}, "sk": {"word": "vlna", "gender": "F"}}
+  ]
+}

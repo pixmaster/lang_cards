@@ -1,0 +1,31 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Работа", "en": "Work"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "коллега", "gender": "M"}, "en": {"word": "colleague", "gender": null}},
+    {"ru": {"word": "работа", "gender": "F"}, "en": {"word": "work / job", "gender": null}},
+    {"ru": {"word": "профессия", "gender": "F"}, "en": {"word": "profession", "gender": null}},
+    {"ru": {"word": "должность", "gender": "F"}, "en": {"word": "position", "gender": null}},
+    {"ru": {"word": "компания / фирма", "gender": "F"}, "en": {"word": "company", "gender": null}},
+    {"ru": {"word": "офис", "gender": "M"}, "en": {"word": "office", "gender": null}},
+    {"ru": {"word": "зарплата", "gender": "F"}, "en": {"word": "salary", "gender": null}},
+    {"ru": {"word": "резюме", "gender": "N"}, "en": {"word": "resume / CV", "gender": null}},
+    {"ru": {"word": "собеседование", "gender": "N"}, "en": {"word": "job interview", "gender": null}},
+    {"ru": {"word": "договор / контракт", "gender": "M"}, "en": {"word": "contract", "gender": null}},
+    {"ru": {"word": "директор", "gender": "M"}, "en": {"word": "director", "gender": null}},
+    {"ru": {"word": "клиент", "gender": "M"}, "en": {"word": "client", "gender": null}},
+    {"ru": {"word": "проект", "gender": "M"}, "en": {"word": "project", "gender": null}},
+    {"ru": {"word": "задача", "gender": "F"}, "en": {"word": "task", "gender": null}},
+    {"ru": {"word": "встреча", "gender": "F"}, "en": {"word": "meeting", "gender": null}},
+    {"ru": {"word": "больничный", "gender": "M"}, "en": {"word": "sick leave", "gender": null}},
+    {"ru": {"word": "командировка", "gender": "F"}, "en": {"word": "business trip", "gender": null}},
+    {"ru": {"word": "безработный", "gender": "M"}, "en": {"word": "unemployed", "gender": null}},
+    {"ru": {"word": "опыт работы / практика", "gender": "M"}, "en": {"word": "work experience", "gender": null}},
+    {"ru": {"word": "подработка", "gender": "F"}, "en": {"word": "part-time job", "gender": null}},
+    {"ru": {"word": "начальник", "gender": "M"}, "en": {"word": "boss", "gender": null}},
+    {"ru": {"word": "сотрудник", "gender": "M"}, "en": {"word": "employee", "gender": null}},
+    {"ru": {"word": "работодатель", "gender": "M"}, "en": {"word": "employer", "gender": null}},
+    {"ru": {"word": "совещание", "gender": "N"}, "en": {"word": "staff meeting", "gender": null}}
+  ]
+}

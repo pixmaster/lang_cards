@@ -1,0 +1,31 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Цвета", "en": "Colors"},
+  "group": "words-a1",
+  "words": [
+    {"ru": {"word": "белый", "gender": null}, "en": {"word": "white", "gender": null}},
+    {"ru": {"word": "чёрный", "gender": null}, "en": {"word": "black", "gender": null}},
+    {"ru": {"word": "красный", "gender": null}, "en": {"word": "red", "gender": null}},
+    {"ru": {"word": "синий", "gender": null}, "en": {"word": "blue", "gender": null}},
+    {"ru": {"word": "зелёный", "gender": null}, "en": {"word": "green", "gender": null}},
+    {"ru": {"word": "жёлтый", "gender": null}, "en": {"word": "yellow", "gender": null}},
+    {"ru": {"word": "коричневый", "gender": null}, "en": {"word": "brown", "gender": null}},
+    {"ru": {"word": "серый", "gender": null}, "en": {"word": "gray", "gender": null}},
+    {"ru": {"word": "оранжевый", "gender": null}, "en": {"word": "orange (color)", "gender": null}},
+    {"ru": {"word": "розовый", "gender": null}, "en": {"word": "pink", "gender": null}},
+    {"ru": {"word": "фиолетовый", "gender": null}, "en": {"word": "purple", "gender": null}},
+    {"ru": {"word": "голубой", "gender": null}, "en": {"word": "light blue", "gender": null}},
+    {"ru": {"word": "тёмный", "gender": null}, "en": {"word": "dark", "gender": null}},
+    {"ru": {"word": "бледный", "gender": null}, "en": {"word": "pale", "gender": null}},
+    {"ru": {"word": "золотой", "gender": null}, "en": {"word": "gold", "gender": null}},
+    {"ru": {"word": "серебряный", "gender": null}, "en": {"word": "silver", "gender": null}},
+    {"ru": {"word": "цветной", "gender": null}, "en": {"word": "colored", "gender": null}},
+    {"ru": {"word": "яркий", "gender": null}, "en": {"word": "bright", "gender": null}},
+    {"ru": {"word": "бежевый", "gender": null}, "en": {"word": "beige", "gender": null}},
+    {"ru": {"word": "бирюзовый", "gender": null}, "en": {"word": "turquoise", "gender": null}},
+    {"ru": {"word": "прозрачный", "gender": null}, "en": {"word": "transparent", "gender": null}},
+    {"ru": {"word": "разноцветный", "gender": null}, "en": {"word": "colorful", "gender": null}},
+    {"ru": {"word": "цвет", "gender": "M"}, "en": {"word": "color", "gender": null}},
+    {"ru": {"word": "светлый", "gender": null}, "en": {"word": "light (not dark)", "gender": null}}
+  ]
+}

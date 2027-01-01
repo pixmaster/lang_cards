@@ -1,0 +1,22 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Отель", "en": "Hotel"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "хостел", "gender": "M"}, "en": {"word": "hostel", "gender": null}},
+    {"ru": {"word": "жильё / размещение", "gender": "N"}, "en": {"word": "accommodation", "gender": null}},
+    {"ru": {"word": "бронирование", "gender": "N"}, "en": {"word": "reservation", "gender": null}},
+    {"ru": {"word": "ресепшен", "gender": "M"}, "en": {"word": "reception", "gender": null}},
+    {"ru": {"word": "ключ-карта", "gender": "F"}, "en": {"word": "key card", "gender": null}},
+    {"ru": {"word": "номер (в отеле)", "gender": "M"}, "en": {"word": "hotel room", "gender": null}},
+    {"ru": {"word": "одноместный номер", "gender": "M"}, "en": {"word": "single room", "gender": null}},
+    {"ru": {"word": "двухместный номер", "gender": "M"}, "en": {"word": "double room", "gender": null}},
+    {"ru": {"word": "кондиционер", "gender": "M"}, "en": {"word": "air conditioning", "gender": null}},
+    {"ru": {"word": "заезд (в отель)", "gender": "M"}, "en": {"word": "check-in", "gender": null}},
+    {"ru": {"word": "выезд (из отеля)", "gender": "M"}, "en": {"word": "check-out", "gender": null}},
+    {"ru": {"word": "включённый завтрак", "gender": "M"}, "en": {"word": "breakfast included", "gender": null}},
+    {"ru": {"word": "обслуживание номеров", "gender": "N"}, "en": {"word": "room service", "gender": null}},
+    {"ru": {"word": "бронировать", "gender": null}, "en": {"word": "to book", "gender": null}},
+    {"ru": {"word": "поселиться", "gender": null}, "en": {"word": "to check in", "gender": null}}
+  ]
+}

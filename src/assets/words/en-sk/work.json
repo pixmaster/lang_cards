@@ -1,0 +1,31 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Work", "sk": "Práca"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "colleague", "gender": null}, "sk": {"word": "kolega", "gender": "M"}},
+    {"en": {"word": "work / job", "gender": null}, "sk": {"word": "práca", "gender": "F"}},
+    {"en": {"word": "profession", "gender": null}, "sk": {"word": "povolanie", "gender": "N"}},
+    {"en": {"word": "position", "gender": null}, "sk": {"word": "pozícia", "gender": "F"}},
+    {"en": {"word": "company", "gender": null}, "sk": {"word": "firma", "gender": "F"}},
+    {"en": {"word": "office", "gender": null}, "sk": {"word": "kancelária", "gender": "F"}},
+    {"en": {"word": "salary", "gender": null}, "sk": {"word": "plat", "gender": "M"}},
+    {"en": {"word": "resume / CV", "gender": null}, "sk": {"word": "životopis", "gender": "M"}},
+    {"en": {"word": "job interview", "gender": null}, "sk": {"word": "pohovor", "gender": "M"}},
+    {"en": {"word": "contract", "gender": null}, "sk": {"word": "zmluva", "gender": "F"}},
+    {"en": {"word": "director", "gender": null}, "sk": {"word": "riaditeľ", "gender": "M"}},
+    {"en": {"word": "client", "gender": null}, "sk": {"word": "klient", "gender": "M"}},
+    {"en": {"word": "project", "gender": null}, "sk": {"word": "projekt", "gender": "M"}},
+    {"en": {"word": "task", "gender": null}, "sk": {"word": "úloha", "gender": "F"}},
+    {"en": {"word": "meeting", "gender": null}, "sk": {"word": "stretnutie", "gender": "N"}},
+    {"en": {"word": "sick leave", "gender": null}, "sk": {"word": "PN-ka (práceneschopnosť)", "gender": "F"}},
+    {"en": {"word": "business trip", "gender": null}, "sk": {"word": "služobná cesta", "gender": "F"}},
+    {"en": {"word": "unemployed", "gender": null}, "sk": {"word": "nezamestnaný", "gender": "M"}},
+    {"en": {"word": "work experience", "gender": null}, "sk": {"word": "prax", "gender": "F"}},
+    {"en": {"word": "part-time job", "gender": null}, "sk": {"word": "brigáda", "gender": "F"}},
+    {"en": {"word": "boss", "gender": null}, "sk": {"word": "šéf", "gender": "M"}},
+    {"en": {"word": "employee", "gender": null}, "sk": {"word": "zamestnanec", "gender": "M"}},
+    {"en": {"word": "employer", "gender": null}, "sk": {"word": "zamestnávateľ", "gender": "M"}},
+    {"en": {"word": "staff meeting", "gender": null}, "sk": {"word": "porada", "gender": "F"}}
+  ]
+}

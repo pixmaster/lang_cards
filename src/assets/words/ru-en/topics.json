@@ -1,10 +1,504 @@
 [
   {
     "title": {
-      "ru": "Общие 1",
-      "en": "General 1"
+      "ru": "Прилагательные: основные",
+      "en": "Adjectives: basic"
     },
     "group": "words-a1",
-    "file": "general.json"
+    "file": "adjectives_1.json"
+  },
+  {
+    "title": {
+      "ru": "Прилагательные: продолжение",
+      "en": "Adjectives: continued"
+    },
+    "group": "words-a2",
+    "file": "adjectives_2.json"
+  },
+  {
+    "title": {
+      "ru": "Животные",
+      "en": "Animals"
+    },
+    "group": "words-a1",
+    "file": "animals.json"
+  },
+  {
+    "title": {
+      "ru": "Союзы и придаточные",
+      "en": "Conjunctions and subordinate clauses"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_clauses.json"
+  },
+  {
+    "title": {
+      "ru": "Условные предложения",
+      "en": "Conditional sentences"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_conditions.json"
+  },
+  {
+    "title": {
+      "ru": "Описания и впечатления",
+      "en": "Descriptions and impressions"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_descriptions.json"
+  },
+  {
+    "title": {
+      "ru": "Деловое письмо",
+      "en": "Formal letters"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_formal_letters.json"
+  },
+  {
+    "title": {
+      "ru": "Идиомы и выражения",
+      "en": "Idioms and expressions"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_idioms.json"
+  },
+  {
+    "title": {
+      "ru": "Мнения и аргументы",
+      "en": "Opinions and arguments"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_opinions.json"
+  },
+  {
+    "title": {
+      "ru": "Страдательный залог",
+      "en": "Passive voice and participles"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_passive.json"
+  },
+  {
+    "title": {
+      "ru": "Прошлое, сожаления, планы",
+      "en": "The past, regrets, plans"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_past_and_plans.json"
+  },
+  {
+    "title": {
+      "ru": "Косвенная речь",
+      "en": "Reported speech"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_reported_speech.json"
+  },
+  {
+    "title": {
+      "ru": "Общество",
+      "en": "Society"
+    },
+    "group": "phrases-b1",
+    "phrases": true,
+    "file": "b1_society.json"
+  },
+  {
+    "title": {
+      "ru": "Части тела",
+      "en": "Parts of the body"
+    },
+    "group": "words-a1",
+    "file": "body.json"
+  },
+  {
+    "title": {
+      "ru": "Город",
+      "en": "City"
+    },
+    "group": "words-a1",
+    "file": "city.json"
+  },
+  {
+    "title": {
+      "ru": "Одежда",
+      "en": "Clothes"
+    },
+    "group": "words-a1",
+    "file": "clothes.json"
+  },
+  {
+    "title": {
+      "ru": "Цвета",
+      "en": "Colors"
+    },
+    "group": "words-a1",
+    "file": "colors.json"
+  },
+  {
+    "title": {
+      "ru": "Дни, месяцы, времена года",
+      "en": "Days, months, seasons"
+    },
+    "group": "words-a1",
+    "file": "days.json"
+  },
+  {
+    "title": {
+      "ru": "Развлечения",
+      "en": "Entertainment"
+    },
+    "group": "words-a2",
+    "file": "entertainment.json"
+  },
+  {
+    "title": {
+      "ru": "Чувства и эмоции",
+      "en": "Feelings and emotions"
+    },
+    "group": "words-a2",
+    "file": "feelings.json"
+  },
+  {
+    "title": {
+      "ru": "Еда и напитки",
+      "en": "Food and drinks"
+    },
+    "group": "words-a1",
+    "file": "food.json"
+  },
+  {
+    "title": {
+      "ru": "Мебель и вещи в доме",
+      "en": "Furniture and household items"
+    },
+    "group": "words-a1",
+    "file": "furniture.json"
+  },
+  {
+    "title": {
+      "ru": "География",
+      "en": "Geography"
+    },
+    "group": "words-a2",
+    "file": "geography.json"
+  },
+  {
+    "title": {
+      "ru": "Здоровье",
+      "en": "Health"
+    },
+    "group": "words-a2",
+    "file": "health.json"
+  },
+  {
+    "title": {
+      "ru": "Хобби и спорт",
+      "en": "Hobbies and sports"
+    },
+    "group": "words-a2",
+    "file": "hobbies.json"
+  },
+  {
+    "title": {
+      "ru": "Дом и квартира",
+      "en": "House and apartment"
+    },
+    "group": "words-a1",
+    "file": "home.json"
+  },
+  {
+    "title": {
+      "ru": "Отель",
+      "en": "Hotel"
+    },
+    "group": "words-a2",
+    "file": "hotel.json"
+  },
+  {
+    "title": {
+      "ru": "Кухня и готовка",
+      "en": "Kitchen and cooking"
+    },
+    "group": "words-a2",
+    "file": "kitchen.json"
+  },
+  {
+    "title": {
+      "ru": "Природа",
+      "en": "Nature"
+    },
+    "group": "words-a2",
+    "file": "nature.json"
+  },
+  {
+    "title": {
+      "ru": "Числа",
+      "en": "Numbers"
+    },
+    "group": "words-a1",
+    "file": "numbers.json"
+  },
+  {
+    "title": {
+      "ru": "Семья и люди",
+      "en": "Family and people"
+    },
+    "group": "words-a1",
+    "file": "people.json"
+  },
+  {
+    "title": {
+      "ru": "Город и транспорт",
+      "en": "City and transportation"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_city.json"
+  },
+  {
+    "title": {
+      "ru": "Знакомства и свидания",
+      "en": "Meeting people and dating"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_dates.json"
+  },
+  {
+    "title": {
+      "ru": "Планы и свободное время",
+      "en": "Plans and free time"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_free.json"
+  },
+  {
+    "title": {
+      "ru": "Здоровье и помощь",
+      "en": "Health and help"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_help.json"
+  },
+  {
+    "title": {
+      "ru": "Знакомство",
+      "en": "Getting acquainted"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_meeting.json"
+  },
+  {
+    "title": {
+      "ru": "Банк, почта и документы",
+      "en": "Bank, post office and documents"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_office.json"
+  },
+  {
+    "title": {
+      "ru": "По телефону",
+      "en": "On the phone"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_phone.json"
+  },
+  {
+    "title": {
+      "ru": "Вежливые выражения",
+      "en": "Polite expressions"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_polite.json"
+  },
+  {
+    "title": {
+      "ru": "В магазине и в кафе",
+      "en": "In a store and a café"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_shop.json"
+  },
+  {
+    "title": {
+      "ru": "Разговор и мнения",
+      "en": "Conversation and opinions"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_talk.json"
+  },
+  {
+    "title": {
+      "ru": "Отель и поездка",
+      "en": "Hotel and trip"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_trip.json"
+  },
+  {
+    "title": {
+      "ru": "Работа и учёба",
+      "en": "Work and studies"
+    },
+    "group": "phrases",
+    "phrases": true,
+    "file": "ph_work.json"
+  },
+  {
+    "title": {
+      "ru": "Профессии",
+      "en": "Professions"
+    },
+    "group": "words-a2",
+    "file": "professions.json"
+  },
+  {
+    "title": {
+      "ru": "Вопросительные слова",
+      "en": "Question words"
+    },
+    "group": "words-a1",
+    "file": "question_words.json"
+  },
+  {
+    "title": {
+      "ru": "Учёба",
+      "en": "Studies"
+    },
+    "group": "words-a2",
+    "file": "school.json"
+  },
+  {
+    "title": {
+      "ru": "Покупки онлайн",
+      "en": "Online shopping"
+    },
+    "group": "words-a2",
+    "file": "shopping_online.json"
+  },
+  {
+    "title": {
+      "ru": "Покупки",
+      "en": "Shopping"
+    },
+    "group": "words-a2",
+    "file": "shopping.json"
+  },
+  {
+    "title": {
+      "ru": "Предлоги, союзы, наречия",
+      "en": "Prepositions, conjunctions, adverbs"
+    },
+    "group": "words-a1",
+    "file": "small_words.json"
+  },
+  {
+    "title": {
+      "ru": "Государство и учреждения",
+      "en": "State and institutions"
+    },
+    "group": "words-a2",
+    "file": "state.json"
+  },
+  {
+    "title": {
+      "ru": "На улице",
+      "en": "On the street"
+    },
+    "group": "words-a2",
+    "file": "street.json"
+  },
+  {
+    "title": {
+      "ru": "Время",
+      "en": "Time"
+    },
+    "group": "words-a1",
+    "file": "time.json"
+  },
+  {
+    "title": {
+      "ru": "Транспорт",
+      "en": "Transportation"
+    },
+    "group": "words-a1",
+    "file": "transport.json"
+  },
+  {
+    "title": {
+      "ru": "Путешествия",
+      "en": "Travel"
+    },
+    "group": "words-a2",
+    "file": "travel.json"
+  },
+  {
+    "title": {
+      "ru": "Овощи, фрукты и ягоды",
+      "en": "Vegetables, fruit and berries"
+    },
+    "group": "words-a1",
+    "file": "vegetables.json"
+  },
+  {
+    "title": {
+      "ru": "Глаголы: самые нужные",
+      "en": "Verbs: the most important"
+    },
+    "group": "words-a1",
+    "file": "verbs_1.json"
+  },
+  {
+    "title": {
+      "ru": "Глаголы: каждый день",
+      "en": "Verbs: every day"
+    },
+    "group": "words-a1",
+    "file": "verbs_2.json"
+  },
+  {
+    "title": {
+      "ru": "Глаголы: продолжение",
+      "en": "Verbs: continued"
+    },
+    "group": "words-a2",
+    "file": "verbs_3.json"
+  },
+  {
+    "title": {
+      "ru": "Погода",
+      "en": "Weather"
+    },
+    "group": "words-a2",
+    "file": "weather.json"
+  },
+  {
+    "title": {
+      "ru": "Работа",
+      "en": "Work"
+    },
+    "group": "words-a2",
+    "file": "work.json"
   }
 ]

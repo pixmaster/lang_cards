@@ -1,0 +1,32 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Vegetables, fruit and berries", "sk": "Zelenina, ovocie a bobule"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "potato", "gender": null}, "sk": {"word": "zemiak", "gender": "M"}},
+    {"en": {"word": "tomato", "gender": null}, "sk": {"word": "paradajka", "gender": "F"}},
+    {"en": {"word": "cucumber", "gender": null}, "sk": {"word": "uhorka", "gender": "F"}},
+    {"en": {"word": "onion", "gender": null}, "sk": {"word": "cibuľa", "gender": "F"}},
+    {"en": {"word": "garlic", "gender": null}, "sk": {"word": "cesnak", "gender": "M"}},
+    {"en": {"word": "carrot", "gender": null}, "sk": {"word": "mrkva", "gender": "F"}},
+    {"en": {"word": "cabbage", "gender": null}, "sk": {"word": "kapusta", "gender": "F"}},
+    {"en": {"word": "bell pepper", "gender": null}, "sk": {"word": "paprika", "gender": "F"}},
+    {"en": {"word": "apple", "gender": null}, "sk": {"word": "jablko", "gender": "N"}},
+    {"en": {"word": "pear", "gender": null}, "sk": {"word": "hruška", "gender": "F"}},
+    {"en": {"word": "banana", "gender": null}, "sk": {"word": "banán", "gender": "M"}},
+    {"en": {"word": "orange (fruit)", "gender": null}, "sk": {"word": "pomaranč", "gender": "M"}},
+    {"en": {"word": "lemon", "gender": null}, "sk": {"word": "citrón", "gender": "M"}},
+    {"en": {"word": "strawberry", "gender": null}, "sk": {"word": "jahoda", "gender": "F"}},
+    {"en": {"word": "raspberry", "gender": null}, "sk": {"word": "malina", "gender": "F"}},
+    {"en": {"word": "grapes", "gender": null}, "sk": {"word": "hrozno", "gender": "N"}},
+    {"en": {"word": "watermelon", "gender": null}, "sk": {"word": "červený melón", "gender": "M"}},
+    {"en": {"word": "peach", "gender": null}, "sk": {"word": "broskyňa", "gender": "F"}},
+    {"en": {"word": "plum", "gender": null}, "sk": {"word": "slivka", "gender": "F"}},
+    {"en": {"word": "mushroom", "gender": null}, "sk": {"word": "huba", "gender": "F"}},
+    {"en": {"word": "nut", "gender": null}, "sk": {"word": "orech", "gender": "M"}},
+    {"en": {"word": "herbs", "gender": null}, "sk": {"word": "bylinky", "gender": "P"}},
+    {"en": {"word": "beans", "gender": null}, "sk": {"word": "fazuľa", "gender": "F"}},
+    {"en": {"word": "peas", "gender": null}, "sk": {"word": "hrach", "gender": "M"}},
+    {"en": {"word": "pumpkin", "gender": null}, "sk": {"word": "tekvica", "gender": "F"}}
+  ]
+}

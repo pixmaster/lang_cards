@@ -1,0 +1,30 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "География", "en": "Geography"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "география", "gender": "F"}, "en": {"word": "geography", "gender": null}},
+    {"ru": {"word": "горы (горный хребет)", "gender": "P"}, "en": {"word": "mountain range", "gender": null}},
+    {"ru": {"word": "пустыня", "gender": "F"}, "en": {"word": "desert", "gender": null}},
+    {"ru": {"word": "равнина / низменность", "gender": "F"}, "en": {"word": "plain / lowland", "gender": null}},
+    {"ru": {"word": "море", "gender": "N"}, "en": {"word": "sea", "gender": null}},
+    {"ru": {"word": "океан", "gender": "M"}, "en": {"word": "ocean", "gender": null}},
+    {"ru": {"word": "залив", "gender": "M"}, "en": {"word": "bay", "gender": null}},
+    {"ru": {"word": "побережье", "gender": "N"}, "en": {"word": "coast", "gender": null}},
+    {"ru": {"word": "остров", "gender": "M"}, "en": {"word": "island", "gender": null}},
+    {"ru": {"word": "полуостров", "gender": "M"}, "en": {"word": "peninsula", "gender": null}},
+    {"ru": {"word": "столица", "gender": "F"}, "en": {"word": "capital city", "gender": null}},
+    {"ru": {"word": "деревня", "gender": "F"}, "en": {"word": "village", "gender": null}},
+    {"ru": {"word": "регион / область", "gender": "F"}, "en": {"word": "region", "gender": null}},
+    {"ru": {"word": "мир (планета)", "gender": "M"}, "en": {"word": "world", "gender": null}},
+    {"ru": {"word": "континент / материк", "gender": "M"}, "en": {"word": "continent", "gender": null}},
+    {"ru": {"word": "север", "gender": "M"}, "en": {"word": "north", "gender": null}},
+    {"ru": {"word": "юг", "gender": "M"}, "en": {"word": "south", "gender": null}},
+    {"ru": {"word": "восток", "gender": "M"}, "en": {"word": "east", "gender": null}},
+    {"ru": {"word": "запад", "gender": "M"}, "en": {"word": "west", "gender": null}},
+    {"ru": {"word": "на севере", "gender": null}, "en": {"word": "in the north", "gender": null}},
+    {"ru": {"word": "на юге", "gender": null}, "en": {"word": "in the south", "gender": null}},
+    {"ru": {"word": "на востоке", "gender": null}, "en": {"word": "in the east", "gender": null}},
+    {"ru": {"word": "на западе", "gender": null}, "en": {"word": "in the west", "gender": null}}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Question words", "sk": "Otázkové slová"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "who", "gender": null}, "sk": {"word": "kto", "gender": null}},
+    {"en": {"word": "what", "gender": null}, "sk": {"word": "čo", "gender": null}},
+    {"en": {"word": "where", "gender": null}, "sk": {"word": "kde", "gender": null}},
+    {"en": {"word": "where to", "gender": null}, "sk": {"word": "kam", "gender": null}},
+    {"en": {"word": "where from", "gender": null}, "sk": {"word": "odkiaľ", "gender": null}},
+    {"en": {"word": "when", "gender": null}, "sk": {"word": "kedy", "gender": null}},
+    {"en": {"word": "why", "gender": null}, "sk": {"word": "prečo", "gender": null}},
+    {"en": {"word": "how", "gender": null}, "sk": {"word": "ako", "gender": null}},
+    {"en": {"word": "how many / how much", "gender": null}, "sk": {"word": "koľko", "gender": null}},
+    {"en": {"word": "whose", "gender": null}, "sk": {"word": "čí", "gender": null}},
+    {"en": {"word": "which", "gender": null}, "sk": {"word": "ktorý", "gender": null}},
+    {"en": {"word": "what kind of", "gender": null}, "sk": {"word": "aký", "gender": null}},
+    {"en": {"word": "how long", "gender": null}, "sk": {"word": "ako dlho", "gender": null}},
+    {"en": {"word": "how often", "gender": null}, "sk": {"word": "ako často", "gender": null}},
+    {"en": {"word": "at what time", "gender": null}, "sk": {"word": "o koľkej", "gender": null}},
+    {"en": {"word": "what for", "gender": null}, "sk": {"word": "načo", "gender": null}},
+    {"en": {"word": "with whom", "gender": null}, "sk": {"word": "s kým", "gender": null}},
+    {"en": {"word": "about whom", "gender": null}, "sk": {"word": "o kom", "gender": null}},
+    {"en": {"word": "with what", "gender": null}, "sk": {"word": "s čím", "gender": null}},
+    {"en": {"word": "about what", "gender": null}, "sk": {"word": "o čom", "gender": null}},
+    {"en": {"word": "right? (isn't it?)", "gender": null}, "sk": {"word": "však?", "gender": null}}
+  ]
+}

@@ -31,11 +31,14 @@ Requirements as of December 2026; check them again before publishing.
 
 ## Later
 
-- **Check the translation of the new cards.** About 1000 of the 1896 cards came from sets that were made in advance; a Slovak speaker has to look through them, the phrases first. The tables for that are in `src/assets/words/ru-sk/csv/`. Doubtful:
+- **Check the translation of the new cards.** About 1000 of the 1898 cards came from sets that were made in advance; a Slovak speaker has to look through them, the phrases first. The tables for that are in `src/assets/words/ru-sk/csv/`. Doubtful:
   - `ph_shop`: «Na odnos, prosím» (or «So sebou»?), «Ostatné nechajte» as «Сдачи не нужно».
   - `hobbies`: «turistika» as «туризм» (or «походы»?).
   - `b1_conditions`: «Radšej by si mi to povedal skôr» as «Лучше бы ты сказал мне раньше» (or «Radšej si mi to mal povedať skôr»?).
   - `b1_descriptions`: «Počasie je také, že je od obeda akoby noc».
+- **Check the English.** All of it, in `ru-en` and `en-sk`, was translated by AI and not checked by a person. A correction goes into both pairs. Doubtful:
+  - `ph_meeting`, `ph_help`, `b1_past_and_plans`, `b1_passive`, `b1_reported_speech`: the phrases about Slovak («Я учу словацкий») are the same in `ru-en`, where English is learned.
+  - `feelings`: «злость» as «rage». `hobbies`: «turistika» as «hiking / tourism».
 - **New features,** proposed and not decided: saving progress to a file to move it to another device, control from the keyboard on the desktop, pronunciation of Slovak words.
 
 ## Decided not to do

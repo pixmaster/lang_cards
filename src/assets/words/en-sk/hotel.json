@@ -1,0 +1,22 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Hotel", "sk": "Hotel"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "hostel", "gender": null}, "sk": {"word": "ubytovňa", "gender": "F"}},
+    {"en": {"word": "accommodation", "gender": null}, "sk": {"word": "ubytovanie", "gender": "N"}},
+    {"en": {"word": "reservation", "gender": null}, "sk": {"word": "rezervácia", "gender": "F"}},
+    {"en": {"word": "reception", "gender": null}, "sk": {"word": "recepcia", "gender": "F"}},
+    {"en": {"word": "key card", "gender": null}, "sk": {"word": "kľúčová karta", "gender": "F"}},
+    {"en": {"word": "hotel room", "gender": null}, "sk": {"word": "izba", "gender": "F"}},
+    {"en": {"word": "single room", "gender": null}, "sk": {"word": "jednolôžková izba", "gender": "F"}},
+    {"en": {"word": "double room", "gender": null}, "sk": {"word": "dvojlôžková izba", "gender": "F"}},
+    {"en": {"word": "air conditioning", "gender": null}, "sk": {"word": "klimatizácia", "gender": "F"}},
+    {"en": {"word": "check-in", "gender": null}, "sk": {"word": "check-in", "gender": "M"}},
+    {"en": {"word": "check-out", "gender": null}, "sk": {"word": "check-out", "gender": "M"}},
+    {"en": {"word": "breakfast included", "gender": null}, "sk": {"word": "raňajky v cene", "gender": "P"}},
+    {"en": {"word": "room service", "gender": null}, "sk": {"word": "izbová služba", "gender": "F"}},
+    {"en": {"word": "to book", "gender": null}, "sk": {"word": "rezervovať", "gender": null}},
+    {"en": {"word": "to check in", "gender": null}, "sk": {"word": "ubytovať sa", "gender": null}}
+  ]
+}

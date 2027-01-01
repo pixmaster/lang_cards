@@ -1,6 +1,6 @@
 {
   "langs": ["ru", "sk", "en"],
-  "pairLangs": ["ru-sk", "ru-en"],
+  "pairLangs": ["ru-sk", "ru-en", "en-sk"],
   "themes": ["slate", "charcoal", "nordic", "light"],
   "learnTypes": ["cards", "quiz"],
   "scopes": ["topics", "all"],

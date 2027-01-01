@@ -1,0 +1,33 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Polite expressions", "sk": "Zdvorilé výrazy"},
+  "group": "phrases",
+  "phrases": true,
+  "words": [
+    {"en": {"word": "Hello! (formal)", "gender": null}, "sk": {"word": "Dobrý deň!", "gender": null}},
+    {"en": {"word": "Hi!", "gender": null}, "sk": {"word": "Ahoj!", "gender": null}},
+    {"en": {"word": "Good morning!", "gender": null}, "sk": {"word": "Dobré ráno!", "gender": null}},
+    {"en": {"word": "Good evening!", "gender": null}, "sk": {"word": "Dobrý večer!", "gender": null}},
+    {"en": {"word": "Goodbye!", "gender": null}, "sk": {"word": "Dovidenia!", "gender": null}},
+    {"en": {"word": "Bye!", "gender": null}, "sk": {"word": "Čau!", "gender": null}},
+    {"en": {"word": "Good night!", "gender": null}, "sk": {"word": "Dobrú noc!", "gender": null}},
+    {"en": {"word": "Thank you!", "gender": null}, "sk": {"word": "Ďakujem!", "gender": null}},
+    {"en": {"word": "Thank you very much!", "gender": null}, "sk": {"word": "Veľmi pekne ďakujem!", "gender": null}},
+    {"en": {"word": "You're welcome!", "gender": null}, "sk": {"word": "Prosím!", "gender": null}},
+    {"en": {"word": "Don't mention it!", "gender": null}, "sk": {"word": "Nie je za čo!", "gender": null}},
+    {"en": {"word": "Please (when asking for something)", "gender": null}, "sk": {"word": "Prosím si", "gender": null}},
+    {"en": {"word": "Would you be so kind", "gender": null}, "sk": {"word": "Buďte taký láskavý", "gender": null}},
+    {"en": {"word": "Excuse me!", "gender": null}, "sk": {"word": "Prepáčte!", "gender": null}},
+    {"en": {"word": "Sorry! (to a friend)", "gender": null}, "sk": {"word": "Prepáč!", "gender": null}},
+    {"en": {"word": "I'm very sorry", "gender": null}, "sk": {"word": "To mi je ľúto", "gender": null}},
+    {"en": {"word": "Never mind (in reply to an apology)", "gender": null}, "sk": {"word": "To nič", "gender": null}},
+    {"en": {"word": "That's all right", "gender": null}, "sk": {"word": "To je v poriadku", "gender": null}},
+    {"en": {"word": "Enjoy your meal!", "gender": null}, "sk": {"word": "Dobrú chuť!", "gender": null}},
+    {"en": {"word": "Bless you!", "gender": null}, "sk": {"word": "Na zdravie!", "gender": null}},
+    {"en": {"word": "Good luck!", "gender": null}, "sk": {"word": "Veľa šťastia!", "gender": null}},
+    {"en": {"word": "Have a nice day!", "gender": null}, "sk": {"word": "Pekný deň!", "gender": null}},
+    {"en": {"word": "Welcome!", "gender": null}, "sk": {"word": "Vitajte!", "gender": null}},
+    {"en": {"word": "I'm glad to see you", "gender": null}, "sk": {"word": "Rád vás vidím", "gender": null}},
+    {"en": {"word": "Likewise", "gender": null}, "sk": {"word": "Podobne", "gender": null}}
+  ]
+}

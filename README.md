@@ -2,7 +2,7 @@
 
 Flashcards for learning the words of a foreign language: in the browser, on Windows and on Android. The app remembers which words you know and brings them back when it is time to review them.
 
-The main set is Russian–Slovak: 60 topics with about 1,900 words and phrases, from A1 to B1. There is also a small Russian–English set as an example. The interface is in English, Russian and Slovak.
+There are three pairs: Russian–Slovak, Russian–English and English–Slovak. Each has the same 60 topics with about 1,900 words and phrases, from A1 to B1. The interface is in English, Russian and Slovak.
 
 **[Try it in the browser](https://pixmaster.github.io/lang_cards/)** · **[Download for Android and Windows](https://github.com/pixmaster/lang_cards/releases/latest)**
 

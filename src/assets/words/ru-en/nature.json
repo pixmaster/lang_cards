@@ -1,0 +1,30 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Природа", "en": "Nature"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "природа", "gender": "F"}, "en": {"word": "nature", "gender": null}},
+    {"ru": {"word": "ландшафт / пейзаж", "gender": "M"}, "en": {"word": "landscape", "gender": null}},
+    {"ru": {"word": "гора", "gender": "F"}, "en": {"word": "mountain", "gender": null}},
+    {"ru": {"word": "холм", "gender": "M"}, "en": {"word": "hill", "gender": null}},
+    {"ru": {"word": "скала", "gender": "F"}, "en": {"word": "rock", "gender": null}},
+    {"ru": {"word": "долина", "gender": "F"}, "en": {"word": "valley", "gender": null}},
+    {"ru": {"word": "пещера", "gender": "F"}, "en": {"word": "cave", "gender": null}},
+    {"ru": {"word": "вулкан", "gender": "M"}, "en": {"word": "volcano", "gender": null}},
+    {"ru": {"word": "река", "gender": "F"}, "en": {"word": "river", "gender": null}},
+    {"ru": {"word": "озеро", "gender": "N"}, "en": {"word": "lake", "gender": null}},
+    {"ru": {"word": "ручей", "gender": "M"}, "en": {"word": "stream", "gender": null}},
+    {"ru": {"word": "водопад", "gender": "M"}, "en": {"word": "waterfall", "gender": null}},
+    {"ru": {"word": "земля", "gender": "F"}, "en": {"word": "ground / earth", "gender": null}},
+    {"ru": {"word": "лес", "gender": "M"}, "en": {"word": "forest", "gender": null}},
+    {"ru": {"word": "дерево", "gender": "N"}, "en": {"word": "tree", "gender": null}},
+    {"ru": {"word": "трава", "gender": "F"}, "en": {"word": "grass", "gender": null}},
+    {"ru": {"word": "цветок", "gender": "M"}, "en": {"word": "flower", "gender": null}},
+    {"ru": {"word": "пляж", "gender": "M"}, "en": {"word": "beach", "gender": null}},
+    {"ru": {"word": "лист", "gender": "M"}, "en": {"word": "leaf", "gender": null}},
+    {"ru": {"word": "поле", "gender": "N"}, "en": {"word": "field", "gender": null}},
+    {"ru": {"word": "луг", "gender": "M"}, "en": {"word": "meadow", "gender": null}},
+    {"ru": {"word": "песок", "gender": "M"}, "en": {"word": "sand", "gender": null}},
+    {"ru": {"word": "волна", "gender": "F"}, "en": {"word": "wave", "gender": null}}
+  ]
+}

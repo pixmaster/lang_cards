@@ -1,0 +1,29 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Время", "en": "Time"},
+  "group": "words-a1",
+  "words": [
+    {"ru": {"word": "день", "gender": "M"}, "en": {"word": "day", "gender": null}},
+    {"ru": {"word": "неделя", "gender": "F"}, "en": {"word": "week", "gender": null}},
+    {"ru": {"word": "месяц", "gender": "M"}, "en": {"word": "month", "gender": null}},
+    {"ru": {"word": "год", "gender": "M"}, "en": {"word": "year", "gender": null}},
+    {"ru": {"word": "час", "gender": "M"}, "en": {"word": "hour", "gender": null}},
+    {"ru": {"word": "минута", "gender": "F"}, "en": {"word": "minute", "gender": null}},
+    {"ru": {"word": "утро", "gender": "N"}, "en": {"word": "morning", "gender": null}},
+    {"ru": {"word": "вечер", "gender": "M"}, "en": {"word": "evening", "gender": null}},
+    {"ru": {"word": "ночь", "gender": "F"}, "en": {"word": "night", "gender": null}},
+    {"ru": {"word": "сегодня", "gender": null}, "en": {"word": "today", "gender": null}},
+    {"ru": {"word": "завтра", "gender": null}, "en": {"word": "tomorrow", "gender": null}},
+    {"ru": {"word": "вчера", "gender": null}, "en": {"word": "yesterday", "gender": null}},
+    {"ru": {"word": "сейчас", "gender": null}, "en": {"word": "now", "gender": null}},
+    {"ru": {"word": "всегда", "gender": null}, "en": {"word": "always", "gender": null}},
+    {"ru": {"word": "иногда", "gender": null}, "en": {"word": "sometimes", "gender": null}},
+    {"ru": {"word": "никогда", "gender": null}, "en": {"word": "never", "gender": null}},
+    {"ru": {"word": "часто", "gender": null}, "en": {"word": "often", "gender": null}},
+    {"ru": {"word": "уже", "gender": null}, "en": {"word": "already", "gender": null}},
+    {"ru": {"word": "ещё", "gender": null}, "en": {"word": "still / yet", "gender": null}},
+    {"ru": {"word": "сразу", "gender": null}, "en": {"word": "right away", "gender": null}},
+    {"ru": {"word": "раньше", "gender": null}, "en": {"word": "earlier / before", "gender": null}},
+    {"ru": {"word": "позже", "gender": null}, "en": {"word": "later", "gender": null}}
+  ]
+}

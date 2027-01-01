@@ -1,0 +1,27 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Studies", "sk": "Štúdium"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "school", "gender": null}, "sk": {"word": "škola", "gender": "F"}},
+    {"en": {"word": "student", "gender": null}, "sk": {"word": "študent", "gender": "M"}},
+    {"en": {"word": "class", "gender": null}, "sk": {"word": "trieda", "gender": "F"}},
+    {"en": {"word": "lesson", "gender": null}, "sk": {"word": "lekcia", "gender": "F"}},
+    {"en": {"word": "homework", "gender": null}, "sk": {"word": "domáca úloha", "gender": "F"}},
+    {"en": {"word": "exam", "gender": null}, "sk": {"word": "skúška", "gender": "F"}},
+    {"en": {"word": "test", "gender": null}, "sk": {"word": "test", "gender": "M"}},
+    {"en": {"word": "grade / mark", "gender": null}, "sk": {"word": "známka", "gender": "F"}},
+    {"en": {"word": "notebook", "gender": null}, "sk": {"word": "zošit", "gender": "M"}},
+    {"en": {"word": "book", "gender": null}, "sk": {"word": "kniha", "gender": "F"}},
+    {"en": {"word": "pen", "gender": null}, "sk": {"word": "pero", "gender": "N"}},
+    {"en": {"word": "pencil", "gender": null}, "sk": {"word": "ceruzka", "gender": "F"}},
+    {"en": {"word": "letter", "gender": null}, "sk": {"word": "list", "gender": "M"}},
+    {"en": {"word": "blackboard", "gender": null}, "sk": {"word": "tabuľa", "gender": "F"}},
+    {"en": {"word": "dictionary", "gender": null}, "sk": {"word": "slovník", "gender": "M"}},
+    {"en": {"word": "question", "gender": null}, "sk": {"word": "otázka", "gender": "F"}},
+    {"en": {"word": "answer", "gender": null}, "sk": {"word": "odpoveď", "gender": "F"}},
+    {"en": {"word": "mistake", "gender": null}, "sk": {"word": "chyba", "gender": "F"}},
+    {"en": {"word": "break", "gender": null}, "sk": {"word": "prestávka", "gender": "F"}},
+    {"en": {"word": "university", "gender": null}, "sk": {"word": "univerzita", "gender": "F"}}
+  ]
+}

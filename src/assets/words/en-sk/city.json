@@ -1,0 +1,30 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "City", "sk": "Mesto"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "city / town", "gender": null}, "sk": {"word": "mesto", "gender": "N"}},
+    {"en": {"word": "street", "gender": null}, "sk": {"word": "ulica", "gender": "F"}},
+    {"en": {"word": "square", "gender": null}, "sk": {"word": "námestie", "gender": "N"}},
+    {"en": {"word": "hotel", "gender": null}, "sk": {"word": "hotel", "gender": "M"}},
+    {"en": {"word": "store / shop", "gender": null}, "sk": {"word": "obchod", "gender": "M"}},
+    {"en": {"word": "pharmacy", "gender": null}, "sk": {"word": "lekáreň", "gender": "F"}},
+    {"en": {"word": "hospital", "gender": null}, "sk": {"word": "nemocnica", "gender": "F"}},
+    {"en": {"word": "bank", "gender": null}, "sk": {"word": "banka", "gender": "F"}},
+    {"en": {"word": "post office", "gender": null}, "sk": {"word": "pošta", "gender": "F"}},
+    {"en": {"word": "restaurant", "gender": null}, "sk": {"word": "reštaurácia", "gender": "F"}},
+    {"en": {"word": "café", "gender": null}, "sk": {"word": "kaviareň", "gender": "F"}},
+    {"en": {"word": "park", "gender": null}, "sk": {"word": "park", "gender": "M"}},
+    {"en": {"word": "center", "gender": null}, "sk": {"word": "centrum", "gender": "N"}},
+    {"en": {"word": "bridge", "gender": null}, "sk": {"word": "most", "gender": "M"}},
+    {"en": {"word": "entrance", "gender": null}, "sk": {"word": "vchod", "gender": "M"}},
+    {"en": {"word": "exit", "gender": null}, "sk": {"word": "východ", "gender": "M"}},
+    {"en": {"word": "map", "gender": null}, "sk": {"word": "mapa", "gender": "F"}},
+    {"en": {"word": "address", "gender": null}, "sk": {"word": "adresa", "gender": "F"}},
+    {"en": {"word": "police", "gender": null}, "sk": {"word": "polícia", "gender": "F"}},
+    {"en": {"word": "road / way", "gender": null}, "sk": {"word": "cesta", "gender": "F"}},
+    {"en": {"word": "building", "gender": null}, "sk": {"word": "budova", "gender": "F"}},
+    {"en": {"word": "corner", "gender": null}, "sk": {"word": "roh", "gender": "M"}},
+    {"en": {"word": "church", "gender": null}, "sk": {"word": "kostol", "gender": "M"}}
+  ]
+}

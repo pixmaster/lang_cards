@@ -1,0 +1,30 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Geography", "sk": "Geografia"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "geography", "gender": null}, "sk": {"word": "geografia", "gender": "F"}},
+    {"en": {"word": "mountain range", "gender": null}, "sk": {"word": "pohorie", "gender": "N"}},
+    {"en": {"word": "desert", "gender": null}, "sk": {"word": "púšť", "gender": "F"}},
+    {"en": {"word": "plain / lowland", "gender": null}, "sk": {"word": "nížina", "gender": "F"}},
+    {"en": {"word": "sea", "gender": null}, "sk": {"word": "more", "gender": "N"}},
+    {"en": {"word": "ocean", "gender": null}, "sk": {"word": "oceán", "gender": "M"}},
+    {"en": {"word": "bay", "gender": null}, "sk": {"word": "záliv", "gender": "M"}},
+    {"en": {"word": "coast", "gender": null}, "sk": {"word": "pobrežie", "gender": "N"}},
+    {"en": {"word": "island", "gender": null}, "sk": {"word": "ostrov", "gender": "M"}},
+    {"en": {"word": "peninsula", "gender": null}, "sk": {"word": "polostrov", "gender": "M"}},
+    {"en": {"word": "capital city", "gender": null}, "sk": {"word": "hlavné mesto", "gender": "N"}},
+    {"en": {"word": "village", "gender": null}, "sk": {"word": "dedina", "gender": "F"}},
+    {"en": {"word": "region", "gender": null}, "sk": {"word": "región", "gender": "M"}},
+    {"en": {"word": "world", "gender": null}, "sk": {"word": "svet", "gender": "M"}},
+    {"en": {"word": "continent", "gender": null}, "sk": {"word": "kontinent", "gender": "M"}},
+    {"en": {"word": "north", "gender": null}, "sk": {"word": "sever", "gender": "M"}},
+    {"en": {"word": "south", "gender": null}, "sk": {"word": "juh", "gender": "M"}},
+    {"en": {"word": "east", "gender": null}, "sk": {"word": "východ", "gender": "M"}},
+    {"en": {"word": "west", "gender": null}, "sk": {"word": "západ", "gender": "M"}},
+    {"en": {"word": "in the north", "gender": null}, "sk": {"word": "na severe", "gender": null}},
+    {"en": {"word": "in the south", "gender": null}, "sk": {"word": "na juhu", "gender": null}},
+    {"en": {"word": "in the east", "gender": null}, "sk": {"word": "na východe", "gender": null}},
+    {"en": {"word": "in the west", "gender": null}, "sk": {"word": "na západe", "gender": null}}
+  ]
+}

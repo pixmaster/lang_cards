@@ -15,6 +15,7 @@
     {"ru": {"word": "книга", "gender": "F"}, "sk": {"word": "kniha", "gender": "F"}},
     {"ru": {"word": "ручка", "gender": "F"}, "sk": {"word": "pero", "gender": "N"}},
     {"ru": {"word": "карандаш", "gender": "M"}, "sk": {"word": "ceruzka", "gender": "F"}},
+    {"ru": {"word": "письмо", "gender": "N"}, "sk": {"word": "list", "gender": "M"}},
     {"ru": {"word": "доска", "gender": "F"}, "sk": {"word": "tabuľa", "gender": "F"}},
     {"ru": {"word": "словарь", "gender": "M"}, "sk": {"word": "slovník", "gender": "M"}},
     {"ru": {"word": "вопрос", "gender": "M"}, "sk": {"word": "otázka", "gender": "F"}},

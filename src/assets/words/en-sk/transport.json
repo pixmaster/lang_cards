@@ -1,0 +1,29 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Transportation", "sk": "Doprava"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "station", "gender": null}, "sk": {"word": "stanica", "gender": "F"}},
+    {"en": {"word": "airport", "gender": null}, "sk": {"word": "letisko", "gender": "N"}},
+    {"en": {"word": "stop (bus, tram)", "gender": null}, "sk": {"word": "zastávka", "gender": "F"}},
+    {"en": {"word": "ticket", "gender": null}, "sk": {"word": "lístok", "gender": "M"}},
+    {"en": {"word": "car", "gender": null}, "sk": {"word": "auto", "gender": "N"}},
+    {"en": {"word": "bus", "gender": null}, "sk": {"word": "autobus", "gender": "M"}},
+    {"en": {"word": "train", "gender": null}, "sk": {"word": "vlak", "gender": "M"}},
+    {"en": {"word": "tram", "gender": null}, "sk": {"word": "električka", "gender": "F"}},
+    {"en": {"word": "plane", "gender": null}, "sk": {"word": "lietadlo", "gender": "N"}},
+    {"en": {"word": "taxi", "gender": null}, "sk": {"word": "taxík", "gender": "M"}},
+    {"en": {"word": "bicycle", "gender": null}, "sk": {"word": "bicykel", "gender": "M"}},
+    {"en": {"word": "motorcycle", "gender": null}, "sk": {"word": "motorka", "gender": "F"}},
+    {"en": {"word": "ship", "gender": null}, "sk": {"word": "loď", "gender": "F"}},
+    {"en": {"word": "travel ticket", "gender": null}, "sk": {"word": "cestovný lístok", "gender": "M"}},
+    {"en": {"word": "schedule / timetable", "gender": null}, "sk": {"word": "cestovný poriadok", "gender": "M"}},
+    {"en": {"word": "platform", "gender": null}, "sk": {"word": "nástupište", "gender": "N"}},
+    {"en": {"word": "luggage", "gender": null}, "sk": {"word": "batožina", "gender": "F"}},
+    {"en": {"word": "passenger", "gender": null}, "sk": {"word": "cestujúci", "gender": "M"}},
+    {"en": {"word": "speed", "gender": null}, "sk": {"word": "rýchlosť", "gender": "F"}},
+    {"en": {"word": "traffic jam", "gender": null}, "sk": {"word": "zápcha", "gender": "F"}},
+    {"en": {"word": "parking lot / car park", "gender": null}, "sk": {"word": "parkovisko", "gender": "N"}},
+    {"en": {"word": "subway / metro", "gender": null}, "sk": {"word": "metro", "gender": "N"}}
+  ]
+}

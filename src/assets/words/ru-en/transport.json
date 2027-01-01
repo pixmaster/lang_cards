@@ -1,0 +1,29 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Транспорт", "en": "Transportation"},
+  "group": "words-a1",
+  "words": [
+    {"ru": {"word": "вокзал", "gender": "M"}, "en": {"word": "station", "gender": null}},
+    {"ru": {"word": "аэропорт", "gender": "M"}, "en": {"word": "airport", "gender": null}},
+    {"ru": {"word": "остановка", "gender": "F"}, "en": {"word": "stop (bus, tram)", "gender": null}},
+    {"ru": {"word": "билет", "gender": "M"}, "en": {"word": "ticket", "gender": null}},
+    {"ru": {"word": "машина", "gender": "F"}, "en": {"word": "car", "gender": null}},
+    {"ru": {"word": "автобус", "gender": "M"}, "en": {"word": "bus", "gender": null}},
+    {"ru": {"word": "поезд", "gender": "M"}, "en": {"word": "train", "gender": null}},
+    {"ru": {"word": "трамвай", "gender": "M"}, "en": {"word": "tram", "gender": null}},
+    {"ru": {"word": "самолёт", "gender": "M"}, "en": {"word": "plane", "gender": null}},
+    {"ru": {"word": "такси", "gender": "N"}, "en": {"word": "taxi", "gender": null}},
+    {"ru": {"word": "велосипед", "gender": "M"}, "en": {"word": "bicycle", "gender": null}},
+    {"ru": {"word": "мотоцикл", "gender": "M"}, "en": {"word": "motorcycle", "gender": null}},
+    {"ru": {"word": "корабль", "gender": "M"}, "en": {"word": "ship", "gender": null}},
+    {"ru": {"word": "проездной билет", "gender": "M"}, "en": {"word": "travel ticket", "gender": null}},
+    {"ru": {"word": "расписание", "gender": "N"}, "en": {"word": "schedule / timetable", "gender": null}},
+    {"ru": {"word": "платформа", "gender": "F"}, "en": {"word": "platform", "gender": null}},
+    {"ru": {"word": "багаж", "gender": "M"}, "en": {"word": "luggage", "gender": null}},
+    {"ru": {"word": "пассажир", "gender": "M"}, "en": {"word": "passenger", "gender": null}},
+    {"ru": {"word": "скорость", "gender": "F"}, "en": {"word": "speed", "gender": null}},
+    {"ru": {"word": "пробка", "gender": "F"}, "en": {"word": "traffic jam", "gender": null}},
+    {"ru": {"word": "парковка", "gender": "F"}, "en": {"word": "parking lot / car park", "gender": null}},
+    {"ru": {"word": "метро", "gender": "N"}, "en": {"word": "subway / metro", "gender": null}}
+  ]
+}

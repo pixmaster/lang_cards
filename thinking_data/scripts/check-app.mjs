@@ -25,7 +25,7 @@ const browserPath = [
 const readSet = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).words;
 const readSetTitle = file => JSON.parse(readFileSync(path.join(root, 'src/assets/words', file), 'utf8')).title.ru;
 const animals = readSet('ru-sk/animals.json');
-const general = readSet('ru-en/general.json');
+const animalsRuEn = readSet('ru-en/animals.json');
 const phrases = readSet('ru-sk/ph_polite.json');
 const { themes } = JSON.parse(readFileSync(path.join(root, 'src/assets/settings.json'), 'utf8'));
 const topics = JSON.parse(readFileSync(path.join(root, 'src/assets/words/ru-sk/topics.json'), 'utf8'));
@@ -322,7 +322,7 @@ const longWords = { 'app-topic': 'b1_descriptions.json' };
 
 /** Goes through all the words of the topic on the screens of a common phone and of a small one, without the system bars. */
 const fitsOnPhone = async (app) => {
-	const { length } = readSet(`ru-sk/${longWords['app-topic']}`);
+	const { length } = readSet(`ru-sk/${longWords['app-topic']}`); // the same in every pair
 	const wrong = [];
 
 	await app.stopAnimation(); // a card that is still moving in is beyond the edge
@@ -495,26 +495,31 @@ const checks = {
 
 		return [translate(readSet('ru-sk/weather.json'), 'ru', 'sk', card) && chosen, { card, topBar }];
 	}],
-	'a pair without the chosen topic opens its first one': [{ 'app-topic': 'kitchen.json' }, async (app) => {
-		await app.choosePair('английский');
-		const card = await app.card();
-		const topBar = await app.topBar();
+	'another pair opens the same topic': [{ 'app-topic': 'kitchen.json' }, async (app) => {
+		await app.choosePair('русский – английский');
+		const [card, topBar] = [await app.card(), await app.topBar()];
 
-		return [translate(general, 'ru', 'en', card) && topBar['.topic-button-title'].includes('Общие 1'), { card, topBar }];
+		await app.choosePair('английский – словацкий');
+		const [cardEnSk, topBarEnSk] = [await app.card(), await app.topBar()];
+		const russian = translate(readSet('ru-en/kitchen.json'), 'ru', 'en', card) && topBar['.topic-button-title'] === readSetTitle('ru-en/kitchen.json');
+		// This pair has no titles in Russian, the language of the interface.
+		const english = translate(readSet('en-sk/kitchen.json'), 'en', 'sk', cardEnSk) && topBarEnSk['.topic-button-title'] === 'Kitchen and cooking';
+
+		return [russian && english, { card, topBar, cardEnSk, topBarEnSk }];
 	}],
 	'a language that is not in the new pair is replaced': [{ 'app-lang': 'sk' }, async (app) => {
-		await app.choosePair('английский');
+		await app.choosePair('русский – английский');
 		const before = await app.card();
 
 		await app.reload();
 		const after = await app.card();
 
-		return [translate(general, 'ru', 'en', before) && translate(general, 'ru', 'en', after), { before, after }];
+		return [translate(animalsRuEn, 'ru', 'en', before) && translate(animalsRuEn, 'ru', 'en', after), { before, after }];
 	}],
 	'a saved state that does not fit is corrected': [{ 'app-lang': 'sk', 'app-lang-pair': 'ru-en', 'app-topic': '15' }, async (app) => {
 		const card = await app.card();
 
-		return [translate(general, 'ru', 'en', card), { card, topBar: await app.topBar() }];
+		return [translate(readSet('ru-en/adjectives_1.json'), 'ru', 'en', card), { card, topBar: await app.topBar() }]; // the first topic
 	}],
 	'the direction turns the words around, not the interface': [{}, async (app) => {
 		await app.click('.direction-button');
@@ -560,6 +565,7 @@ const checks = {
 	}],
 	'cards fit on a phone, upright and sideways': [longWords, fitsOnPhone],
 	'the quiz fits on a phone, upright and sideways': [{ ...longWords, 'app-learn-type': '1' }, fitsOnPhone],
+	'the quiz with English and Slovak fits on a phone': [{ ...longWords, 'app-lang-pair': 'en-sk', 'app-learn-type': '1' }, fitsOnPhone],
 	'a known word is saved for tomorrow, an unknown one comes back after three cards': [{}, async (app) => {
 		const first = await app.card();
 
@@ -652,12 +658,6 @@ const checks = {
 		const topBar = await app.topBar();
 
 		return [topBar['.topic-button-title'] === 'Животные' && await app.card(), topBar];
-	}],
-	'a pair with one topic offers no other one': [{ 'app-lang-pair': 'ru-en' }, async (app) => {
-		await toRoundEnd(app);
-		const [ended, offered] = [await app.run(`!!document.querySelector('.round-end')`), await nextTitle(app)];
-
-		return [ended && offered === null, { ended, offered }];
 	}],
 	'the result of a round with the longest texts fits on a phone': [
 		{ ...allWaiting(readSet('ru-sk/adjectives_1.json')), 'app-topic': 'adjectives_1.json' },
@@ -778,7 +778,7 @@ const checks = {
 		await sleep(400);
 		const first = await direction();
 
-		await app.choosePair('словацкий');
+		await app.choosePair('русский – словацкий');
 		const [changed, card] = [await direction(), await app.card()];
 
 		await chooseScope(app, 'По темам');
@@ -787,7 +787,7 @@ const checks = {
 		const topicsPair = await direction();
 
 		return [
-			first === 'ru en' && changed === 'ru sk' && isOneOf([...allWords, ...allPhrases], card) && topicsPair === 'ru en' && translate(general, 'ru', 'en', await app.card()),
+			first === 'ru en' && changed === 'ru sk' && isOneOf([...allWords, ...allPhrases], card) && topicsPair === 'ru en' && translate(animalsRuEn, 'ru', 'en', await app.card()),
 			{ first, changed, card, topicsPair }
 		];
 	}],
@@ -852,6 +852,15 @@ const checks = {
 		}
 
 		return [Object.values(seen).every(Boolean), seen];
+	}],
+	'a Slovak answer to an English word can be said aloud too': [{ 'app-lang-pair': 'en-sk' }, async (app) => {
+		const word = await app.card();
+		const right = translate(readSet('en-sk/animals.json'), 'en', 'sk', word);
+
+		await app.hear(right);
+		const state = await app.speak();
+
+		return [right && state === 'known', { word, right, state }];
 	}],
 	'in the quiz a right word said aloud is an answer, and a wrong one is not': [{ 'app-learn-type': '1' }, async (app) => {
 		const word = await app.card();
@@ -1079,7 +1088,7 @@ const checks = {
 		return [front && back === null, { front, back }];
 	}],
 	'the quiz marks right and wrong answers': [{ 'app-lang-pair': 'ru-en', 'app-learn-type': '1' }, async (app) => {
-		const right = translate(general, 'ru', 'en', await app.card());
+		const right = translate(animalsRuEn, 'ru', 'en', await app.card());
 		const variants = await app.run(`[...document.querySelectorAll('.variant')].map(item => item.innerText)`);
 		const marked = name => app.run(`document.querySelector('.variant.${name}')?.innerText`);
 		const wrong = variants.find(item => item !== right);

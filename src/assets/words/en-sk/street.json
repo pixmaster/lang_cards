@@ -1,0 +1,31 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "On the street", "sk": "Na ulici"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "sidewalk / pavement", "gender": null}, "sk": {"word": "chodník", "gender": "M"}},
+    {"en": {"word": "intersection / crossroads", "gender": null}, "sk": {"word": "križovatka", "gender": "F"}},
+    {"en": {"word": "pedestrian crossing", "gender": null}, "sk": {"word": "priechod pre chodcov", "gender": "M"}},
+    {"en": {"word": "traffic light", "gender": null}, "sk": {"word": "semafor", "gender": "M"}},
+    {"en": {"word": "road sign", "gender": null}, "sk": {"word": "dopravná značka", "gender": "F"}},
+    {"en": {"word": "pedestrian", "gender": null}, "sk": {"word": "chodec", "gender": "M"}},
+    {"en": {"word": "passerby", "gender": null}, "sk": {"word": "okoloidúci", "gender": "M"}},
+    {"en": {"word": "crowd", "gender": null}, "sk": {"word": "dav", "gender": "M"}},
+    {"en": {"word": "litter bin", "gender": null}, "sk": {"word": "smetný kôš", "gender": "M"}},
+    {"en": {"word": "bench", "gender": null}, "sk": {"word": "lavička", "gender": "F"}},
+    {"en": {"word": "streetlight", "gender": null}, "sk": {"word": "pouličná lampa", "gender": "F"}},
+    {"en": {"word": "monument", "gender": null}, "sk": {"word": "pamätník", "gender": "M"}},
+    {"en": {"word": "fountain", "gender": null}, "sk": {"word": "fontána", "gender": "F"}},
+    {"en": {"word": "playground", "gender": null}, "sk": {"word": "detské ihrisko", "gender": "N"}},
+    {"en": {"word": "skyscraper", "gender": null}, "sk": {"word": "mrakodrap", "gender": "M"}},
+    {"en": {"word": "courtyard / yard", "gender": null}, "sk": {"word": "dvor", "gender": "M"}},
+    {"en": {"word": "fence", "gender": null}, "sk": {"word": "plot", "gender": "M"}},
+    {"en": {"word": "construction site", "gender": null}, "sk": {"word": "stavba", "gender": "F"}},
+    {"en": {"word": "bike path", "gender": null}, "sk": {"word": "cyklotrasa", "gender": "F"}},
+    {"en": {"word": "underpass", "gender": null}, "sk": {"word": "podchod", "gender": "M"}},
+    {"en": {"word": "direction", "gender": null}, "sk": {"word": "smer", "gender": "M"}},
+    {"en": {"word": "navigation", "gender": null}, "sk": {"word": "navigácia", "gender": "F"}},
+    {"en": {"word": "noisy", "gender": null}, "sk": {"word": "hlučný", "gender": null}},
+    {"en": {"word": "busy / crowded", "gender": null}, "sk": {"word": "rušný", "gender": null}}
+  ]
+}

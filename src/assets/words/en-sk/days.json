@@ -1,0 +1,31 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Days, months, seasons", "sk": "Dni, mesiace, ročné obdobia"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "season", "gender": null}, "sk": {"word": "ročné obdobie", "gender": "N"}},
+    {"en": {"word": "spring", "gender": null}, "sk": {"word": "jar", "gender": "F"}},
+    {"en": {"word": "summer", "gender": null}, "sk": {"word": "leto", "gender": "N"}},
+    {"en": {"word": "fall / autumn", "gender": null}, "sk": {"word": "jeseň", "gender": "F"}},
+    {"en": {"word": "winter", "gender": null}, "sk": {"word": "zima", "gender": "F"}},
+    {"en": {"word": "January", "gender": null}, "sk": {"word": "január", "gender": "M"}},
+    {"en": {"word": "February", "gender": null}, "sk": {"word": "február", "gender": "M"}},
+    {"en": {"word": "March", "gender": null}, "sk": {"word": "marec", "gender": "M"}},
+    {"en": {"word": "April", "gender": null}, "sk": {"word": "apríl", "gender": "M"}},
+    {"en": {"word": "May", "gender": null}, "sk": {"word": "máj", "gender": "M"}},
+    {"en": {"word": "June", "gender": null}, "sk": {"word": "jún", "gender": "M"}},
+    {"en": {"word": "July", "gender": null}, "sk": {"word": "júl", "gender": "M"}},
+    {"en": {"word": "August", "gender": null}, "sk": {"word": "august", "gender": "M"}},
+    {"en": {"word": "September", "gender": null}, "sk": {"word": "september", "gender": "M"}},
+    {"en": {"word": "October", "gender": null}, "sk": {"word": "október", "gender": "M"}},
+    {"en": {"word": "November", "gender": null}, "sk": {"word": "november", "gender": "M"}},
+    {"en": {"word": "December", "gender": null}, "sk": {"word": "december", "gender": "M"}},
+    {"en": {"word": "Monday", "gender": null}, "sk": {"word": "pondelok", "gender": "M"}},
+    {"en": {"word": "Tuesday", "gender": null}, "sk": {"word": "utorok", "gender": "M"}},
+    {"en": {"word": "Wednesday", "gender": null}, "sk": {"word": "streda", "gender": "F"}},
+    {"en": {"word": "Thursday", "gender": null}, "sk": {"word": "štvrtok", "gender": "M"}},
+    {"en": {"word": "Friday", "gender": null}, "sk": {"word": "piatok", "gender": "M"}},
+    {"en": {"word": "Saturday", "gender": null}, "sk": {"word": "sobota", "gender": "F"}},
+    {"en": {"word": "Sunday", "gender": null}, "sk": {"word": "nedeľa", "gender": "F"}}
+  ]
+}

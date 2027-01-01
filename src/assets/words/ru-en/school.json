@@ -1,0 +1,27 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Учёба", "en": "Studies"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "школа", "gender": "F"}, "en": {"word": "school", "gender": null}},
+    {"ru": {"word": "студент", "gender": "M"}, "en": {"word": "student", "gender": null}},
+    {"ru": {"word": "класс", "gender": "M"}, "en": {"word": "class", "gender": null}},
+    {"ru": {"word": "урок", "gender": "M"}, "en": {"word": "lesson", "gender": null}},
+    {"ru": {"word": "домашнее задание", "gender": "N"}, "en": {"word": "homework", "gender": null}},
+    {"ru": {"word": "экзамен", "gender": "M"}, "en": {"word": "exam", "gender": null}},
+    {"ru": {"word": "тест", "gender": "M"}, "en": {"word": "test", "gender": null}},
+    {"ru": {"word": "оценка", "gender": "F"}, "en": {"word": "grade / mark", "gender": null}},
+    {"ru": {"word": "тетрадь", "gender": "F"}, "en": {"word": "notebook", "gender": null}},
+    {"ru": {"word": "книга", "gender": "F"}, "en": {"word": "book", "gender": null}},
+    {"ru": {"word": "ручка", "gender": "F"}, "en": {"word": "pen", "gender": null}},
+    {"ru": {"word": "карандаш", "gender": "M"}, "en": {"word": "pencil", "gender": null}},
+    {"ru": {"word": "письмо", "gender": "N"}, "en": {"word": "letter", "gender": null}},
+    {"ru": {"word": "доска", "gender": "F"}, "en": {"word": "blackboard", "gender": null}},
+    {"ru": {"word": "словарь", "gender": "M"}, "en": {"word": "dictionary", "gender": null}},
+    {"ru": {"word": "вопрос", "gender": "M"}, "en": {"word": "question", "gender": null}},
+    {"ru": {"word": "ответ", "gender": "M"}, "en": {"word": "answer", "gender": null}},
+    {"ru": {"word": "ошибка", "gender": "F"}, "en": {"word": "mistake", "gender": null}},
+    {"ru": {"word": "перемена", "gender": "F"}, "en": {"word": "break", "gender": null}},
+    {"ru": {"word": "университет", "gender": "M"}, "en": {"word": "university", "gender": null}}
+  ]
+}

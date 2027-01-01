@@ -1,0 +1,27 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Plans and free time", "sk": "Plány a voľný čas"},
+  "group": "phrases",
+  "phrases": true,
+  "words": [
+    {"en": {"word": "What's on at the movies today?", "gender": null}, "sk": {"word": "Čo dnes dávajú v kine?", "gender": null}},
+    {"en": {"word": "Two tickets for the evening show, please", "gender": null}, "sk": {"word": "Dve vstupenky na večerné predstavenie, prosím", "gender": null}},
+    {"en": {"word": "Is this movie subtitled or dubbed?", "gender": null}, "sk": {"word": "Je tento film s titulkami alebo s dabingom?", "gender": null}},
+    {"en": {"word": "Where can I buy tickets?", "gender": null}, "sk": {"word": "Kde sa dajú kúpiť lístky?", "gender": null}},
+    {"en": {"word": "The tickets are already sold out", "gender": null}, "sk": {"word": "Všetky lístky sú už vypredané", "gender": null}},
+    {"en": {"word": "Where are we going tonight?", "gender": null}, "sk": {"word": "Kam pôjdeme dnes večer?", "gender": null}},
+    {"en": {"word": "I really liked this performance", "gender": null}, "sk": {"word": "Veľmi sa mi páčilo toto predstavenie", "gender": null}},
+    {"en": {"word": "What time is it?", "gender": null}, "sk": {"word": "Koľko je hodín?", "gender": null}},
+    {"en": {"word": "Is the weather good?", "gender": null}, "sk": {"word": "Je dobré počasie?", "gender": null}},
+    {"en": {"word": "What's the date today?", "gender": null}, "sk": {"word": "Koľkého je dnes?", "gender": null}},
+    {"en": {"word": "What do you like to do?", "gender": null}, "sk": {"word": "Čo rád robíš?", "gender": null}},
+    {"en": {"word": "What's the weather like today?", "gender": null}, "sk": {"word": "Aké je dnes počasie?", "gender": null}},
+    {"en": {"word": "It's cold today", "gender": null}, "sk": {"word": "Dnes je zima", "gender": null}},
+    {"en": {"word": "It's hot today", "gender": null}, "sk": {"word": "Dnes je horúco", "gender": null}},
+    {"en": {"word": "What are you doing this weekend?", "gender": null}, "sk": {"word": "Čo robíš cez víkend?", "gender": null}},
+    {"en": {"word": "Do you want to go to the movies?", "gender": null}, "sk": {"word": "Chceš ísť do kina?", "gender": null}},
+    {"en": {"word": "Let's meet tomorrow", "gender": null}, "sk": {"word": "Stretnime sa zajtra", "gender": null}},
+    {"en": {"word": "I'll come on time", "gender": null}, "sk": {"word": "Prídem načas", "gender": null}},
+    {"en": {"word": "I'll be late", "gender": null}, "sk": {"word": "Prídem neskoro", "gender": null}}
+  ]
+}

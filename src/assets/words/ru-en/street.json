@@ -1,0 +1,31 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "На улице", "en": "On the street"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "тротуар", "gender": "M"}, "en": {"word": "sidewalk / pavement", "gender": null}},
+    {"ru": {"word": "перекрёсток", "gender": "M"}, "en": {"word": "intersection / crossroads", "gender": null}},
+    {"ru": {"word": "пешеходный переход (зебра)", "gender": "M"}, "en": {"word": "pedestrian crossing", "gender": null}},
+    {"ru": {"word": "светофор", "gender": "M"}, "en": {"word": "traffic light", "gender": null}},
+    {"ru": {"word": "дорожный знак", "gender": "M"}, "en": {"word": "road sign", "gender": null}},
+    {"ru": {"word": "пешеход", "gender": "M"}, "en": {"word": "pedestrian", "gender": null}},
+    {"ru": {"word": "прохожий", "gender": "M"}, "en": {"word": "passerby", "gender": null}},
+    {"ru": {"word": "толпа", "gender": "F"}, "en": {"word": "crowd", "gender": null}},
+    {"ru": {"word": "урна / мусорка", "gender": "F"}, "en": {"word": "litter bin", "gender": null}},
+    {"ru": {"word": "скамейка", "gender": "F"}, "en": {"word": "bench", "gender": null}},
+    {"ru": {"word": "фонарь (уличный)", "gender": "M"}, "en": {"word": "streetlight", "gender": null}},
+    {"ru": {"word": "памятник", "gender": "M"}, "en": {"word": "monument", "gender": null}},
+    {"ru": {"word": "фонтан", "gender": "M"}, "en": {"word": "fountain", "gender": null}},
+    {"ru": {"word": "детская площадка", "gender": "F"}, "en": {"word": "playground", "gender": null}},
+    {"ru": {"word": "небоскрёб", "gender": "M"}, "en": {"word": "skyscraper", "gender": null}},
+    {"ru": {"word": "двор", "gender": "M"}, "en": {"word": "courtyard / yard", "gender": null}},
+    {"ru": {"word": "забор / ограждение", "gender": "M"}, "en": {"word": "fence", "gender": null}},
+    {"ru": {"word": "стройка / строительная площадка", "gender": "F"}, "en": {"word": "construction site", "gender": null}},
+    {"ru": {"word": "велосипедная дорожка", "gender": "F"}, "en": {"word": "bike path", "gender": null}},
+    {"ru": {"word": "подземный переход", "gender": "M"}, "en": {"word": "underpass", "gender": null}},
+    {"ru": {"word": "направление", "gender": "N"}, "en": {"word": "direction", "gender": null}},
+    {"ru": {"word": "навигация", "gender": "F"}, "en": {"word": "navigation", "gender": null}},
+    {"ru": {"word": "шумный", "gender": null}, "en": {"word": "noisy", "gender": null}},
+    {"ru": {"word": "многолюдный / оживлённый", "gender": null}, "en": {"word": "busy / crowded", "gender": null}}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Погода", "en": "Weather"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "погода", "gender": "F"}, "en": {"word": "weather", "gender": null}},
+    {"ru": {"word": "солнце", "gender": "N"}, "en": {"word": "sun", "gender": null}},
+    {"ru": {"word": "луна", "gender": "F"}, "en": {"word": "moon", "gender": null}},
+    {"ru": {"word": "небо", "gender": "N"}, "en": {"word": "sky", "gender": null}},
+    {"ru": {"word": "звезда", "gender": "F"}, "en": {"word": "star", "gender": null}},
+    {"ru": {"word": "облако", "gender": "N"}, "en": {"word": "cloud", "gender": null}},
+    {"ru": {"word": "дождь", "gender": "M"}, "en": {"word": "rain", "gender": null}},
+    {"ru": {"word": "снег", "gender": "M"}, "en": {"word": "snow", "gender": null}},
+    {"ru": {"word": "ветер", "gender": "M"}, "en": {"word": "wind", "gender": null}},
+    {"ru": {"word": "гроза", "gender": "F"}, "en": {"word": "thunderstorm", "gender": null}},
+    {"ru": {"word": "молния", "gender": "F"}, "en": {"word": "lightning", "gender": null}},
+    {"ru": {"word": "туман", "gender": "M"}, "en": {"word": "fog", "gender": null}},
+    {"ru": {"word": "лёд", "gender": "M"}, "en": {"word": "ice", "gender": null}},
+    {"ru": {"word": "тепло", "gender": null}, "en": {"word": "it is warm", "gender": null}},
+    {"ru": {"word": "холодно", "gender": null}, "en": {"word": "it is cold", "gender": null}},
+    {"ru": {"word": "жара", "gender": "F"}, "en": {"word": "heat", "gender": null}},
+    {"ru": {"word": "мороз", "gender": "M"}, "en": {"word": "frost", "gender": null}},
+    {"ru": {"word": "радуга", "gender": "F"}, "en": {"word": "rainbow", "gender": null}}
+  ]
+}

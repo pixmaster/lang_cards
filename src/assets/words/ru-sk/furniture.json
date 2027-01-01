@@ -12,6 +12,7 @@
     {"ru": {"word": "письменный стол", "gender": "M"}, "sk": {"word": "písací stôl", "gender": "M"}},
     {"ru": {"word": "ковёр", "gender": "M"}, "sk": {"word": "koberec", "gender": "M"}},
     {"ru": {"word": "зеркало", "gender": "N"}, "sk": {"word": "zrkadlo", "gender": "N"}},
+    {"ru": {"word": "часы (настенные)", "gender": "P"}, "sk": {"word": "hodiny", "gender": "P"}},
     {"ru": {"word": "лампа / светильник", "gender": "F"}, "sk": {"word": "lampa", "gender": "F"}},
     {"ru": {"word": "штора / занавеска", "gender": "F"}, "sk": {"word": "záves", "gender": "M"}},
     {"ru": {"word": "жалюзи", "gender": "P"}, "sk": {"word": "žalúzie", "gender": "P"}},

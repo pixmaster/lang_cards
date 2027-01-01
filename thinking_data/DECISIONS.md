@@ -48,6 +48,8 @@ This file describes the present: when a decision changes, correct it here instea
 - **A set has one format, a word per line,** whoever writes it: the editor and `csv2json` use the same `scripts/lib/sets.js`. This way git shows which words have changed.
 - **CSV has no genders.** `csv2json` and pasting in the editor take a gender from the existing set by the word, not by its position: otherwise inserting one word gives wrong genders to all the words after it. A new word gets `null`. A corrected word keeps the gender, and both programs name it, because another word may have another gender.
 - **A set has a group,** one of `groups` in `settings.json`. A set without a known group is shown in the first one, so that it is not lost, and `check-words.mjs` reports it.
+- **All pairs have the same cards, and `ru-sk` is the original:** the same files, the same cards in the same order. `ru-en` takes its Russian side from there, with the genders, `en-sk` its Slovak side, and the English text of a card is the same in both. When `ru-sk` changes, change the other two as well.
+- **English is American, as in the interface.** Where the British word is another one, it stands after a slash: «apartment / flat». Verbs have "to", so that «to work» is not «work». Two cards never have the same English text: what is meant is in brackets, such as «to buy (once)» for «kúpiť» and «to buy (regularly)» for «kupovať», or «(formal)» and «(informal)».
 - **English words have no gender,** because English has none. A language without an entry in `genders` of `settings.json` has no genders: the editor does not offer them and `check-words.mjs` does not accept them.
 
 ## Progress

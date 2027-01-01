@@ -1,0 +1,32 @@
+{
+  "langs":["ru", "en"],
+  "title": {"ru": "Хобби и спорт", "en": "Hobbies and sports"},
+  "group": "words-a2",
+  "words": [
+    {"ru": {"word": "свободное время", "gender": "N"}, "en": {"word": "free time", "gender": null}},
+    {"ru": {"word": "хобби", "gender": "N"}, "en": {"word": "hobby", "gender": null}},
+    {"ru": {"word": "спорт", "gender": "M"}, "en": {"word": "sport", "gender": null}},
+    {"ru": {"word": "футбол", "gender": "M"}, "en": {"word": "soccer / football", "gender": null}},
+    {"ru": {"word": "хоккей", "gender": "M"}, "en": {"word": "hockey", "gender": null}},
+    {"ru": {"word": "теннис", "gender": "M"}, "en": {"word": "tennis", "gender": null}},
+    {"ru": {"word": "плавание", "gender": "N"}, "en": {"word": "swimming", "gender": null}},
+    {"ru": {"word": "бег", "gender": "M"}, "en": {"word": "running", "gender": null}},
+    {"ru": {"word": "велоспорт", "gender": "M"}, "en": {"word": "cycling", "gender": null}},
+    {"ru": {"word": "туризм", "gender": "M"}, "en": {"word": "hiking / tourism", "gender": null}},
+    {"ru": {"word": "игра", "gender": "F"}, "en": {"word": "game", "gender": null}},
+    {"ru": {"word": "компьютерная игра", "gender": "F"}, "en": {"word": "computer game", "gender": null}},
+    {"ru": {"word": "фотография", "gender": "F"}, "en": {"word": "photography", "gender": null}},
+    {"ru": {"word": "рисование", "gender": "N"}, "en": {"word": "drawing", "gender": null}},
+    {"ru": {"word": "садоводство", "gender": "N"}, "en": {"word": "gardening", "gender": null}},
+    {"ru": {"word": "прогулка", "gender": "F"}, "en": {"word": "walk", "gender": null}},
+    {"ru": {"word": "пикник", "gender": "M"}, "en": {"word": "picnic", "gender": null}},
+    {"ru": {"word": "праздник", "gender": "M"}, "en": {"word": "celebration", "gender": null}},
+    {"ru": {"word": "подарок", "gender": "M"}, "en": {"word": "gift", "gender": null}},
+    {"ru": {"word": "вечеринка", "gender": "F"}, "en": {"word": "party", "gender": null}},
+    {"ru": {"word": "фотографировать", "gender": null}, "en": {"word": "to take photos", "gender": null}},
+    {"ru": {"word": "рисовать", "gender": null}, "en": {"word": "to draw", "gender": null}},
+    {"ru": {"word": "собирать", "gender": null}, "en": {"word": "to collect", "gender": null}},
+    {"ru": {"word": "кататься на лыжах", "gender": null}, "en": {"word": "to ski", "gender": null}},
+    {"ru": {"word": "кататься на коньках", "gender": null}, "en": {"word": "to skate", "gender": null}}
+  ]
+}

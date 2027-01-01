@@ -1,0 +1,25 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Weather", "sk": "Počasie"},
+  "group": "words-a2",
+  "words": [
+    {"en": {"word": "weather", "gender": null}, "sk": {"word": "počasie", "gender": "N"}},
+    {"en": {"word": "sun", "gender": null}, "sk": {"word": "slnko", "gender": "N"}},
+    {"en": {"word": "moon", "gender": null}, "sk": {"word": "mesiac", "gender": "M"}},
+    {"en": {"word": "sky", "gender": null}, "sk": {"word": "nebo / obloha", "gender": "N"}},
+    {"en": {"word": "star", "gender": null}, "sk": {"word": "hviezda", "gender": "F"}},
+    {"en": {"word": "cloud", "gender": null}, "sk": {"word": "oblak", "gender": "M"}},
+    {"en": {"word": "rain", "gender": null}, "sk": {"word": "dážď", "gender": "M"}},
+    {"en": {"word": "snow", "gender": null}, "sk": {"word": "sneh", "gender": "M"}},
+    {"en": {"word": "wind", "gender": null}, "sk": {"word": "vietor", "gender": "M"}},
+    {"en": {"word": "thunderstorm", "gender": null}, "sk": {"word": "búrka", "gender": "F"}},
+    {"en": {"word": "lightning", "gender": null}, "sk": {"word": "blesk", "gender": "M"}},
+    {"en": {"word": "fog", "gender": null}, "sk": {"word": "hmla", "gender": "F"}},
+    {"en": {"word": "ice", "gender": null}, "sk": {"word": "ľad", "gender": "M"}},
+    {"en": {"word": "it is warm", "gender": null}, "sk": {"word": "teplo", "gender": null}},
+    {"en": {"word": "it is cold", "gender": null}, "sk": {"word": "chladno", "gender": null}},
+    {"en": {"word": "heat", "gender": null}, "sk": {"word": "horúčava", "gender": "F"}},
+    {"en": {"word": "frost", "gender": null}, "sk": {"word": "mráz", "gender": "M"}},
+    {"en": {"word": "rainbow", "gender": null}, "sk": {"word": "dúha", "gender": "F"}}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "langs":["en", "sk"],
+  "title": {"en": "Colors", "sk": "Farby"},
+  "group": "words-a1",
+  "words": [
+    {"en": {"word": "white", "gender": null}, "sk": {"word": "biely", "gender": null}},
+    {"en": {"word": "black", "gender": null}, "sk": {"word": "čierny", "gender": null}},
+    {"en": {"word": "red", "gender": null}, "sk": {"word": "červený", "gender": null}},
+    {"en": {"word": "blue", "gender": null}, "sk": {"word": "modrý", "gender": null}},
+    {"en": {"word": "green", "gender": null}, "sk": {"word": "zelený", "gender": null}},
+    {"en": {"word": "yellow", "gender": null}, "sk": {"word": "žltý", "gender": null}},
+    {"en": {"word": "brown", "gender": null}, "sk": {"word": "hnedý", "gender": null}},
+    {"en": {"word": "gray", "gender": null}, "sk": {"word": "sivý", "gender": null}},
+    {"en": {"word": "orange (color)", "gender": null}, "sk": {"word": "oranžový", "gender": null}},
+    {"en": {"word": "pink", "gender": null}, "sk": {"word": "ružový", "gender": null}},
+    {"en": {"word": "purple", "gender": null}, "sk": {"word": "fialový", "gender": null}},
+    {"en": {"word": "light blue", "gender": null}, "sk": {"word": "bledomodrý / svetlomodrý", "gender": null}},
+    {"en": {"word": "dark", "gender": null}, "sk": {"word": "tmavý", "gender": null}},
+    {"en": {"word": "pale", "gender": null}, "sk": {"word": "bledý", "gender": null}},
+    {"en": {"word": "gold", "gender": null}, "sk": {"word": "zlatý", "gender": null}},
+    {"en": {"word": "silver", "gender": null}, "sk": {"word": "strieborný", "gender": null}},
+    {"en": {"word": "colored", "gender": null}, "sk": {"word": "farebný", "gender": null}},
+    {"en": {"word": "bright", "gender": null}, "sk": {"word": "jasný", "gender": null}},
+    {"en": {"word": "beige", "gender": null}, "sk": {"word": "béžový", "gender": null}},
+    {"en": {"word": "turquoise", "gender": null}, "sk": {"word": "tyrkysový", "gender": null}},
+    {"en": {"word": "transparent", "gender": null}, "sk": {"word": "priehľadný", "gender": null}},
+    {"en": {"word": "colorful", "gender": null}, "sk": {"word": "pestrý", "gender": null}},
+    {"en": {"word": "color", "gender": null}, "sk": {"word": "farba", "gender": "F"}},
+    {"en": {"word": "light (not dark)", "gender": null}, "sk": {"word": "svetlý", "gender": null}}
+  ]
+}
