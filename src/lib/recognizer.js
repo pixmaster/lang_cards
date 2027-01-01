@@ -1,5 +1,10 @@
 // The page's side of recognizer.worker.js.
 
+// The smallest module with SIMD, which tinyasr needs: an old browser does not know it.
+const SIMD = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
+
+export const isSupported = 'DecompressionStream' in globalThis && WebAssembly.validate(SIMD);
+
 const waiting = new Map();
 let worker = null;
 let lastId = 0;

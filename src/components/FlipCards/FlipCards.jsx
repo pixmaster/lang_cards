@@ -2,12 +2,11 @@ import { useState } from 'preact/hooks';
 
 import { useTranslations } from '@/hooks/useTranslations.js';
 
+import SpeakButton from '@components/SpeakButton'; // null where there is no recognition
 import WordCard from '@components/WordCard';
 
 import './style.css';
 
-// A prototype: only with `npm start`. Imported this way, it does not get into the builds.
-const SpeakButton = import.meta.env.DEV ? (await import('@components/SpeakButton')).default : null;
 const SPEECH_LANG = 'sk';
 
 const FlipCards = ({ word, words, note, from, to, turn, step, onAnswer, onAnswerAndNext, children }) => {

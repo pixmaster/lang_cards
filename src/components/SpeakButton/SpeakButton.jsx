@@ -12,12 +12,13 @@ const KEYS = [' ', 'Enter'];
 const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 	const translations = useTranslations();
 	const disabled = !canBeHeard(word[lang].word);
-	const { state, heard, press, release } = useSpeech({
+	const { state, heard, ms, press, release } = useSpeech({
 		text: word[lang].word,
 		others: words.filter(other => other !== word).map(other => other[lang].word),
 		turn,
 		onKnown
 	});
+	const [before, after] = translations.speech[disabled ? 'tooShort' : state].split('{heard}');
 	const hold = {
 		onPointerDown: (event) => {
 			event.currentTarget.setPointerCapture(event.pointerId); // the finger may slide off the button
@@ -31,7 +32,8 @@ const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 		},
 		onKeyUp: release,
 		onBlur: release,
-		onContextMenu: event => event.preventDefault() // a long touch
+		// Otherwise Android takes half a second of holding for the wish to select text, and takes the touch away.
+		onTouchStart: event => event.preventDefault()
 	};
 
 	return (
@@ -42,7 +44,11 @@ const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 				</button>
 			)}
 			<div class={`speak-text ${state}`} role="status">
-				{translations.speech[disabled ? 'tooShort' : state].replace('{heard}', heard)}
+				{before}
+				{after !== undefined && <strong>{heard}</strong>}
+				{after}
+				{/* For the prototype: how fast it is on a phone. */}
+				{ms && <small>{(ms / 1000).toFixed(1)} s</small>}
 			</div>
 		</div>
 	);

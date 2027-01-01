@@ -29,7 +29,7 @@ export const useSpeech = ({ text, others, turn, onKnown }) => {
 		closeMicrophone();
 	}, []);
 
-	const show = (state, heard) => setShown({ turn, state, heard });
+	const show = (state, heard, ms) => setShown({ turn, state, heard, ms });
 
 	/** First without a hint: this is what was really heard. The hint helps with short words, which are often misheard. */
 	const check = async (pcm) => {
@@ -72,15 +72,17 @@ export const useSpeech = ({ text, others, turn, onKnown }) => {
 		const asked = performance.now();
 		const { heard, hinted, known } = await check(pcm);
 
-		log({ text, heard, hinted, known, seconds, ms: Math.round(performance.now() - asked) });
+		const ms = Math.round(performance.now() - asked);
+
+		log({ text, heard, hinted, known, seconds, ms });
 		if (currentTurn.current !== turn) {
 			return;
 		}
 		if (known) {
-			show('known', text);
+			show('known', text, ms);
 			onKnown();
 		} else {
-			show(heard ? 'unknown' : 'silent', heard);
+			show(heard ? 'unknown' : 'silent', heard, ms);
 		}
 	};
 

@@ -6,6 +6,7 @@
   gap: 0.8rem;
   min-height: 3.2rem;
   margin: 0.4rem 0 0.8rem;
+  user-select: none;
 }
 
 .speak.hidden {
@@ -36,9 +37,19 @@
   font-size: 0.95rem;
 }
 
-.speak-text.listening,
-.speak-text.unknown {
+.speak-text.listening {
   color: var(--primary-text);
+}
+
+.speak-text.unknown strong {
+  color: var(--error);
+  font-size: 1.15rem;
+}
+
+.speak-text small {
+  margin-left: 0.5rem;
+  color: var(--secondary-text);
+  font-weight: 400;
 }
 
 .speak-text.known {

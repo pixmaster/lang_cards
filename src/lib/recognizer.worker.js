@@ -4,6 +4,9 @@
 const RATE = 16000;
 const SILENCE = 0.4 * RATE; // around the speech: without it short words are often not heard at all
 const MESSAGE = 512;
+// How many versions of the text are followed at once. One is almost twice as fast, but a hint needs several to choose from.
+const FAST = 1;
+const THOROUGH = 4;
 
 const fetchFile = async (name) => {
 	const response = await fetch(`/speech/${name}`);
@@ -15,22 +18,21 @@ const fetchFile = async (name) => {
 
 	return response;
 };
-/** Some servers, the one of Vite too, tell the browser to unzip the file itself. */
 const unzip = async (name) => {
-	const file = await (await fetchFile(name)).blob();
-	const [first, second] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
-	const isZipped = first === 0x1f && second === 0x8b;
+	const { body } = await fetchFile(name);
 
-	return new Uint8Array(await new Response(isZipped ? file.stream().pipeThrough(new DecompressionStream('gzip')) : file).arrayBuffer());
+	return new Uint8Array(await new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+};
+/** The build with "relaxed SIMD" is faster, but not every browser has it. */
+const fetchProgram = async () => {
+	const relaxed = await (await fetchFile('tinyasr-relaxed.wasm')).arrayBuffer();
+
+	return WebAssembly.validate(relaxed) ? relaxed : (await fetchFile('tinyasr.wasm')).arrayBuffer();
 };
 
 const load = async () => {
-	const [program, model, vad] = await Promise.all([
-		fetchFile('tinyasr.wasm').then(response => response.arrayBuffer()),
-		unzip('pl-cs-sk.tzf.gz'),
-		unzip('silero_vad.onnx.gz')
-	]);
-	const { instance: { exports: tinyasr } } = await WebAssembly.instantiate(program, { env: { now: () => performance.now() / 1000 } });
+	const files = Promise.all([unzip('pl-cs-sk.tzf.gzip'), unzip('silero_vad.onnx.gzip')]);
+	const { instance: { exports: tinyasr } } = await WebAssembly.instantiate(await fetchProgram(), { env: { now: () => performance.now() / 1000 } });
 
 	// The memory may grow with every call, and then the old view of it is empty.
 	const memory = () => new Uint8Array(tinyasr.memory.buffer);
@@ -64,8 +66,10 @@ const load = async () => {
 		return pointer;
 	};
 
-	const models = withCopies([model, vad, new Uint8Array(MESSAGE)], (model_, vad_, message) =>
+	// The files come as arguments: a variable here would keep their 42 MB for as long as the function below lives.
+	const loadModels = ([model, vad]) => withCopies([model, vad, new Uint8Array(MESSAGE)], (model_, vad_, message) =>
 		orThrow(tinyasr.tinyasr_load(model_, model.length, vad_, vad.length, message, MESSAGE), message));
+	const models = loadModels(await files);
 
 	return (pcm, hint) => {
 		const sound = new Float32Array(pcm.length + 2 * SILENCE);
@@ -73,7 +77,7 @@ const load = async () => {
 		sound.set(pcm, SILENCE);
 
 		return withCopies([sound, text('sk'), text(hint), new Uint8Array(MESSAGE)], (sound_, lang, hint_, message) => {
-			const recording = orThrow(tinyasr.tinyasr_file_new(models, lang, 0, message, MESSAGE), message);
+			const recording = orThrow(tinyasr.tinyasr_file_new(models, lang, hint ? THOROUGH : FAST, message, MESSAGE), message);
 			const words = [];
 
 			hint && tinyasr.tinyasr_file_set_context(recording, hint_, 0, 0, 0);

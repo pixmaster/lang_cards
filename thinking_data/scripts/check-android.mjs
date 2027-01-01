@@ -1,5 +1,6 @@
 // Checks the release APK in the emulator: start, an answer, "Back" with and without an open list of topics, a phone held sideways, the
-// status bar in the light theme. Takes about two minutes, a third of it to start the emulator.
+// status bar in the light theme, the microphone. An emulator hears only silence, so recognition itself is not checked. Takes
+// about two minutes, a third of it to start the emulator.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
 // APK=file checks another build.
@@ -18,7 +19,7 @@ const { appId } = JSON.parse(read('capacitor.config.json'));
 const apk = process.env.APK ?? path.join(root, `release/${name}_release_v${version}.apk`);
 const out = path.join(root, 'dist-check');
 const sdk = process.env.ANDROID_HOME ?? read('android/local.properties').match(/^sdk\.dir=(.*)$/m)[1].trim().replace(/\\(.)/g, '$1');
-const PORT = 5584; // not the usual 5554, so as not to meet an emulator that is already open
+const PORT = 5582; // not the usual 5554, so as not to meet an emulator that is already open, nor 5584 of voice_dictation
 const emulatorPath = path.join(sdk, 'emulator/emulator');
 const adb = (...args) => execFileSync(path.join(sdk, 'platform-tools/adb'), ['-s', `emulator-${PORT}`, ...args], { maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'pipe'] });
 const shell = (...args) => adb('shell', ...args).toString().trim();
@@ -59,6 +60,12 @@ const texts = () => {
 const find = text => waitFor(`"${text}"`, 15, () => texts().find(item => item.text.includes(text)));
 const isShown = text => texts().some(item => item.text.includes(text));
 const tap = ({ left, top, right, bottom }) => shell('input', 'tap', `${(left + right) >> 1}`, `${(top + bottom) >> 1}`);
+/** Goes on while the check looks at the screen. */
+const hold = ({ left, top, right, bottom }, ms) => {
+	const point = [`${(left + right) >> 1}`, `${(top + bottom) >> 1}`];
+
+	spawn(path.join(sdk, 'platform-tools/adb'), ['-s', `emulator-${PORT}`, 'shell', 'input', 'swipe', ...point, ...point, `${ms}`], { stdio: 'ignore' });
+};
 const back = async () => {
 	shell('input', 'keyevent', '4');
 	await sleep(1500);
@@ -90,6 +97,18 @@ try {
 	await find('Дальше');
 	screenshot('upright');
 	check('the app starts', isOnTop());
+
+	// Fails when the app does not ask for the microphone in its manifest.
+	shell('pm', 'grant', appId, 'android.permission.RECORD_AUDIO');
+	const microphone = await find('Удерживайте и скажите');
+
+	tap(microphone); // loads the recognition
+	await find('Готово');
+	hold(microphone, 7000);
+	await sleep(2000);
+	// Android takes a long touch for the wish to select text, and that must not end the recording.
+	check('the microphone listens as long as the button is held', isShown('Слушаю'));
+	check('silence is not an answer', await find('Не слышно'));
 
 	tap(await find('Нажмите'));
 	const unknown = await find('Не помню');

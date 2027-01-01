@@ -17,7 +17,7 @@ Write documentation and comments in English. What the user sees is translated: `
 ```bash
 npm start                  # the app on http://localhost:3005
 npm run build              # into dist/, which Electron and Android copy
-npm run speech:get         # the files for checking Slovak speech, 33 MB, into speech/; once
+npm run speech:get         # the files for checking Slovak speech, 35 MB, into speech/; once, `android:build` needs them too
 npm run editor             # the word editor on http://localhost:4317
 npm run topics:generate    # topics.json of ru-sk; for another pair, add: -- src/assets/words/ru-en
 npm run json2csv           # words of ru-sk to csv/, for editing in a spreadsheet
@@ -47,7 +47,7 @@ node thinking_data/scripts/check-android.mjs  # after npm run android:build, in 
 - `src/lib/learning.js` and `src/lib/progress.js` (when a word comes back, what is in a round, which topic is next): the learning logic without Preact, with tests next to it. Put rules here, and only timers and animation in the components.
 - `src/hooks/useProgress.js`: what is known about the words, in `localStorage` under `app-progress-<pair>` or `app-all-progress-<pair>`: `{ "кот|kocúr": { "ru": { "level": 1, "due": 20816 } } }`, by the language of the question; `due` is the number of a day since 1970.
 - `src/hooks/useAllSets.js`: the words of all topics, loaded only when there is progress or in the scope `all`: for the counts in `TopicPicker`, the review and the rounds of all words.
-- Checking a word said aloud is a prototype: only with `npm start`, only in `FlipCards` and only when the answer is Slovak. `SpeakButton` and `src/hooks/useSpeech.js` lead from holding the button to the answer, `src/lib/recorder.js` is the microphone, `src/lib/recognizer.js` with its worker runs tinyasr (WebAssembly), and `src/lib/speech.js`, with tests, decides whether the text of the card was said. `FlipCards` imports the button only in development, so the builds do not have any of it.
+- Checking a word said aloud is a prototype: only with `npm start` and on Android, only in `FlipCards` and only when the answer is Slovak. `SpeakButton` and `src/hooks/useSpeech.js` lead from holding the button to the answer, `src/lib/recorder.js` is the microphone, `src/lib/recognizer.js` with its worker runs tinyasr (WebAssembly), and `src/lib/speech.js`, with tests, decides whether the text of the card was said. In the other builds `vite.config.js` puts `none.js` in place of the button, so they do not have any of it. Android is built with `--mode android`, which also copies `speech/` into the app.
 - `SmartFitText` picks a font size with which the text fits the card.
 - `src/assets/settings.json`: languages, pairs, themes, modes, scopes, groups of topics, and the codes of genders for the languages that have them. No texts: the names are in `intl_<lang>.json`.
 - The UI is Preact, without a library of components. Colors are variables of a theme in `src/index.css`, those of the genders too; `src/hooks/useTheme.js` puts the theme on the page and sets the icons of the Android system bars. A new theme goes to `index.css`, to `themes` in `settings.json` and, with its name, to `intl_<lang>.json`.

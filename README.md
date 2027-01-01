@@ -32,7 +32,7 @@ Start local dev
 npm start
 ```
 
-To try checking Slovak words said aloud, a prototype that is not in the builds, download the speech recognition first (33 MB, once):
+To try checking Slovak words said aloud, a prototype, download the speech recognition first (35 MB, once). The Android app needs it too:
 ```bash
 npm run speech:get
 ```
@@ -49,7 +49,7 @@ npm run release
 ```
 Empties the `release` folder and builds all versions into it, with the version number in the name: the web version (a folder for a web server), the portable Windows program and two signed Android packages: an APK to install by hand and an AAB for Google Play. At the end it updates the `site` folder: commit it, and GitHub Pages publishes the new version after the push. The commands for a single platform below put their result there too and leave earlier versions in place.
 
-Before the first build, install the dependencies of the desktop version: `npm install` in the `electron` folder. The Android packages need the key `android/app/langcard-android-release-key.p12` and its password in `android/local.properties`; they are not in the repository.
+Before the first build, install the dependencies of the desktop version: `npm install` in the `electron` folder. The Android packages need the key `android/app/langcard-android-release-key.p12` and its password in `android/local.properties`; they are not in the repository. They also need the speech recognition: `npm run speech:get`.
 
 ### Running the Desktop App (Electron)
 To build the application in the desktop Electron wrapper:

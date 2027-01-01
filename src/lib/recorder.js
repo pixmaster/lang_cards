@@ -1,6 +1,8 @@
 // The microphone. It stays open for a while after a recording: opening takes time, and the beginning of the next word
 // would be lost.
 
+import { App } from '@capacitor/app';
+
 export const RATE = 16000; // what the recognizer needs
 const KEEP_OPEN = 60000;
 const TAIL = 250; // the button is often released before the word has ended
@@ -20,6 +22,9 @@ export const closeMicrophone = () => {
 	stream?.getTracks().forEach(track => track.stop());
 	stream = null;
 };
+
+// An app that is not seen does not listen. In Android the page itself does not learn of it.
+App.addListener('pause', closeMicrophone);
 
 export const openMicrophone = async () => {
 	clearTimeout(closing);
@@ -46,7 +51,7 @@ export const record = async (released, onStart) => {
 	onStart();
 	await Promise.race([released, wait(LONGEST)]);
 	await wait(TAIL);
-	recorder.stop();
+	recorder.state !== 'inactive' && recorder.stop(); // it has stopped by itself when the microphone was closed
 	await stopped;
 
 	// The context has the rate of the recognizer, so decoding converts the sound to it.
