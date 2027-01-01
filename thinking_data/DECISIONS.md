@@ -72,6 +72,7 @@ A prototype, see [TASKS.md](TASKS.md#checking-speech).
 - **The recognizer is tinyasr, as in the author's project `voice_dictation`,** but its WebAssembly build: one code for the web, Electron and Android, without Rust. The sound does not leave the device.
 - **A word is recognized first without a hint, and only if it is not right, with the text of the card as a hint.** Short words are often not heard at all: of 60 Russian words read by a synthesizer 47 were right without a hint and 55 with it. The hint accepted a similar wrong word once in 78 times. If another word of the topic is heard, there is no second try.
 - **Silence is added around the recording:** without 0.4 s of it 33 of those 60 words were right, not 47.
+- **Words of one letter, «v», «z» and «s», cannot be said:** the button is off and says why. The author said «z» nine times, and it was heard only when the letter was named, "zet", which is not the word.
 - **Diacritics count in single words,** because «koza» and «koža» are different words. In phrases of four words and more, one wrong letter in ten is forgiven.
 
 ## Behavior

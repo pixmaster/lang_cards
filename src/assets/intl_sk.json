@@ -54,7 +54,8 @@
     "known": "Správne: {heard}",
     "unknown": "Počuté: „{heard}“. Môžete to skúsiť znova",
     "noMicrophone": "Bez prístupu k mikrofónu",
-    "failed": "Rozpoznávanie sa nenačítalo"
+    "failed": "Rozpoznávanie sa nenačítalo",
+    "tooShort": "Slovo je príliš krátke na rozpoznanie"
   },
   "blocks": {
     "words": "Slová",

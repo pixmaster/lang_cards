@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { isSaid } from './speech.js';
+import { canBeHeard, isSaid } from './speech.js';
 
 const folder = path.join(import.meta.dirname, '../assets/words/ru-sk');
 const texts = readdirSync(folder)
@@ -60,6 +60,11 @@ test('a number may be written in digits', () => {
 test('a long phrase may have a wrong letter in ten, but not another word', () => {
 	assert.ok(isSaid('Počasie je také že je od obeda akoby nos', 'Počasie je také, že je od obeda akoby noc'));
 	assert.ok(!isSaid('Mám dnes večer čas', 'Nemám dnes večer čas'));
+});
+
+test('only a word of one letter cannot be heard', () => {
+	assert.deepEqual(['z', 'v', 's'].filter(canBeHeard), []);
+	assert.deepEqual(texts.filter(text => text.length > 1 && !canBeHeard(text)), []);
 });
 
 test('every text of the pair is right when it is said as it is written', () => {

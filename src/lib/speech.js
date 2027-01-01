@@ -34,6 +34,9 @@ const lettersOf = text => text
 	.replace(/\d+/g, digits => numberInWords(Number(digits)))
 	.replace(/[^\p{L}\d]+/gu, '');
 
+/** One sound, as in «z», is never heard as a word, only when its letter is named: "zet". */
+export const canBeHeard = text => lettersOf(text).length > 1;
+
 /** How many letters have to be changed, added or removed. */
 const distance = (a, b) => {
 	let row = Array.from({ length: b.length + 1 }, (_, i) => i);

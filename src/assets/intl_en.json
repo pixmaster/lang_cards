@@ -54,7 +54,8 @@
     "known": "Right: {heard}",
     "unknown": "Heard: “{heard}”. You can try again",
     "noMicrophone": "No access to the microphone",
-    "failed": "Speech recognition did not load"
+    "failed": "Speech recognition did not load",
+    "tooShort": "The word is too short to be recognized"
   },
   "blocks": {
     "words": "Words",

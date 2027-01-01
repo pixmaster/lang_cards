@@ -1,5 +1,6 @@
 import { useSpeech } from '@/hooks/useSpeech.js';
 import { useTranslations } from '@/hooks/useTranslations.js';
+import { canBeHeard } from '@/lib/speech.js';
 
 import Icon from '@components/Icon';
 
@@ -10,6 +11,7 @@ const KEYS = [' ', 'Enter'];
 /** Hold it and say the translation. A right one calls `onKnown`, a wrong one only shows what was heard. */
 const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 	const translations = useTranslations();
+	const disabled = !canBeHeard(word[lang].word);
 	const { state, heard, press, release } = useSpeech({
 		text: word[lang].word,
 		others: words.filter(other => other !== word).map(other => other[lang].word),
@@ -35,12 +37,12 @@ const SpeakButton = ({ word, words, lang, turn, flipped, onKnown }) => {
 	return (
 		<div class={`speak ${flipped && state !== 'known' ? 'hidden' : ''}`}>
 			{!flipped && (
-				<button type="button" class={`speak-button ${state}`} aria-label={translations.speech.idle} {...hold}>
+				<button type="button" class={`speak-button ${state}`} disabled={disabled} aria-label={translations.speech.idle} {...hold}>
 					<Icon name="microphone" />
 				</button>
 			)}
 			<div class={`speak-text ${state}`} role="status">
-				{translations.speech[state].replace('{heard}', heard)}
+				{translations.speech[disabled ? 'tooShort' : state].replace('{heard}', heard)}
 			</div>
 		</div>
 	);

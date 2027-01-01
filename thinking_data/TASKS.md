@@ -8,7 +8,9 @@ Tidying up, the new interface and the new sets are done. New features come next.
 
 A prototype for Slovak, only with `npm start`. Whether it goes on depends on how well it hears the author.
 
-- **Say 30 to 40 words,** short ones too, and some wrong ones on purpose. The attempts are in the browser: `copy(localStorage['app-speech-log'])` in the console copies them. `hinted` is there when the first try was not right. So far only three recordings of native speakers have been tried in the app.
+- **Try what has not been tried:** phrases, and wrong words said on purpose. The attempts are in the browser: `copy(localStorage['app-speech-log'])` in the console copies them. `hinted` is there when the first try was not right.
+- **How well it hears the author:** of 28 words, without those of one letter, 25 were right at the first attempt, two of them with the hint, and the other three when said again. Short words such as «tu», «bez», «keď» are heard. What is misheard is mostly «e» after a consonant that a Russian speaker makes soft: «mesto» as «miesto», «veľmi» as «vilmi». «Miesto» is another word, so this is not to be forgiven.
+- **Why a word took 0.35 s in one session and 0.77 s in another** on the same computer is not known. It does not grow with the number of attempts.
 - **If it is good enough:**
   - Android: the permission for the microphone, the speed on a phone, and no button in a WebView without WebAssembly SIMD.
   - Electron: the content security policy in `electron/src/setup.js` does not let WebAssembly run.
