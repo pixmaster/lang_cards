@@ -88,6 +88,7 @@ What is left is in [TASKS.md](TASKS.md#checking-speech).
 ## Behavior
 
 - **On the main screen is only what is changed all the time:** topic, mode, direction. The pair, the language of the interface and the colors are in the settings. Until 2026-12-28 all of them were equal buttons in one row.
+- **The window on Windows has no menu bar:** "File" and "View" came with the template of Electron and have nothing of the app. The menu is hidden and not removed, because its keys are useful: F11 fills the screen, for a projector, and Ctrl + and Ctrl - change the size.
 - **Topics are in groups,** by level and by words or phrases, and one group is shown at a time: a list of all of them does not fit on a phone. The group is written in the set.
 - **The language of the interface is separate from the direction of translation:** the direction is changed often, and the whole app must not change its language with it. The first time it is the language of the device, if the pair has it, otherwise the first language of the pair.
 - **The second mode is called «Варианты», not «Тест»:** it is a way to memorize, not an exam.

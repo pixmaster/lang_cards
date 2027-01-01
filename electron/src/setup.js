@@ -125,6 +125,8 @@ class ElectronCapacitorApp {
       }
     });
     this.mainWindowState.manage(this.MainWindow);
+    // The menu is not seen, but its keys work: F11, Ctrl + and Ctrl -. On macOS it is not in the window.
+    this.MainWindow.setMenuBarVisibility(false);
 
     if (this.CapacitorFileConfig.backgroundColor) {
       this.MainWindow.setBackgroundColor(this.CapacitorFileConfig.electron.backgroundColor);
