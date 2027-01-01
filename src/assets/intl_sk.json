@@ -58,6 +58,15 @@
     "failed": "Rozpoznávanie sa nenačítalo",
     "tooShort": "Slovo je príliš krátke na rozpoznanie"
   },
+  "update": {
+    "version": "Verzia {version}",
+    "check": "Skontrolovať aktualizácie",
+    "checking": "Kontrolujem…",
+    "latest": "Toto je najnovšia verzia",
+    "install": "Aktualizovať na {version}, {megabytes} MB",
+    "downloading": "Sťahujem: {percent} %",
+    "failed": "Nepodarilo sa. Skúsiť znova"
+  },
   "blocks": {
     "words": "Slová",
     "phrases": "Frázy"

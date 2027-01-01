@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 
 import { langs, pairLangs, themes } from '@assets/settings.json';
 import { useTranslations } from '@/hooks/useTranslations.js';
+import { fill } from '@/lib/helpers.js';
 
 import Choice from '@components/Choice';
 import Panel from '@components/Panel';
@@ -24,13 +25,37 @@ const ResetProgress = ({ pairName, hasProgress, onReset }) => {
 	);
 };
 
-const Settings = ({ scope, pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, hasProgress, resetProgress, openLicenses, onClose }) => {
+/** One button for the whole way: looks for a new version, downloads it and opens the installer. */
+const Update = ({ version, release, status, percent, check, install }) => {
+	const { update: texts } = useTranslations();
+	const text = release && ['idle', 'latest'].includes(status) ? texts.install : texts[status] ?? texts.check;
+
+	return (
+		<>
+			<h3>{fill(texts.version, { version })}</h3>
+			<button
+				type="button"
+				class={`settings-wide update-button ${release ? 'found' : ''}`}
+				disabled={['checking', 'downloading'].includes(status)}
+				onClick={release ? install : check}
+			>
+				{fill(text, { ...release, percent })}
+			</button>
+		</>
+	);
+};
+
+const Settings = ({
+	scope, pairLang, setPairLang, uiLang, setUiLang, theme, setTheme, update, hasProgress, resetProgress, openLicenses, onClose
+}) => {
 	const translations = useTranslations();
 	const pairName = pair => pair.split('-').map(code => translations.langs[code]).join(' – ');
 
 	return (
 		<Panel title={translations.settings} onClose={onClose}>
 			<div class="panel-body settings">
+				{update && <Update {...update} />}
+
 				<h3>{translations.pair}</h3>
 				<Choice
 					className="list"

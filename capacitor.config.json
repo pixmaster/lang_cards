@@ -2,6 +2,9 @@
   "appId": "io.github.pixmaster.langcards",
   "appName": "lang-cards",
   "webDir": "dist",
+  "android": {
+    "flavor": "github"
+  },
   "plugins": {
     "App": {
       "disableBackButtonHandler": true

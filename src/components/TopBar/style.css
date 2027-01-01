@@ -63,10 +63,22 @@
 
 .settings-button {
   grid-area: settings;
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.9rem;
   font-size: 1.1rem;
+}
+
+.settings-button.has-update::after {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--accent);
+  border-radius: 50%;
 }
 
 /* a phone held sideways: everything in one row */

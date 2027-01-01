@@ -206,6 +206,8 @@ const openApp = async (browser, url, saved) => {
 			await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
 			await sleep(400);
 		},
+		/** Runs before the app after the next `reload`. */
+		inject: source => send('Page.addScriptToEvaluateOnNewDocument', { source }),
 		stopAnimation: () => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }),
 		/** What does not fit: elements beyond the edge of the screen and a word that is larger than the card or too small to
 		 * read. The title of the topic is cut on purpose. */
@@ -292,6 +294,28 @@ const chooseScope = async (app, name) => {
 /** What is saved for all words has the same names, with another beginning. */
 const forAll = saved => Object.fromEntries(Object.entries(saved).map(([key, value]) => [key.replace('app-', 'app-all-'), value]));
 const nextTitle = app => app.run(`document.querySelector('.next-topic-title')?.innerText ?? null`);
+
+/** Android and GitHub for the update: the installed version is 0.0.9, and the page says how the download goes. */
+const fakeUpdater = `
+	const answers = { getInfo: () => ({ version: '0.0.9' }), install: options => new Promise((finish, fail) => Object.assign(window, { asked: options, finish, fail })) };
+	const load = window.fetch;
+
+	window.Capacitor = {
+		PluginHeaders: [['App', 'getInfo'], ['Updater', 'install']].map(([name, method]) => ({
+			name, methods: [{ name: method, rtype: 'promise' }, { name: 'addListener' }, { name: 'removeListener' }]
+		})),
+		nativePromise: async (plugin, method, options) => answers[method](options),
+		nativeCallback: async (plugin, method, { eventName }, callback) => {
+			window[eventName] = callback;
+		}
+	};
+	window.fetch = (url, options) => (String(url).startsWith('https://api.github.com/') ?
+		Promise.resolve(new Response(JSON.stringify({
+			tag_name: 'v' + (localStorage.latest ?? '0.0.10'),
+			assets: [{ name: 'lang-cards.apk', size: 38192585, browser_download_url: 'https://github.com/apk' }]
+		}))) :
+		load(url, options));
+`;
 
 // The topic with the longest texts.
 const longWords = { 'app-topic': 'b1_descriptions.json' };
@@ -993,6 +1017,42 @@ const checks = {
 		const settings = await app.run(`!!document.querySelector('.settings')`);
 
 		return [!missing.length && settings, { missing, texts, settings }];
+	}],
+	'a new version is offered only where the app can update itself, and a failed download can be repeated': [{}, async (app) => {
+		const seen = [];
+		const look = () => app.run(`document.querySelector('.update-button')?.innerText ?? null`);
+		const expect = text => waitFor(`"${text}"`, async () => (await look())?.includes(text)).then(() => seen.push(text));
+		const hasDot = () => app.run(`!!document.querySelector('.settings-button.has-update')`);
+
+		await app.click('.settings-button');
+		const elsewhere = [await look(), await hasDot()];
+
+		await app.inject(fakeUpdater);
+		await app.reload();
+		await waitFor('the dot', hasDot);
+		await app.click('.settings-button');
+		await expect('Обновить до 0.0.10, 38 МБ');
+		process.env.SHOTS && await app.shot(path.join(process.env.SHOTS, 'update.png'));
+		await app.click('.update-button');
+		await waitFor('the download', () => app.run('!!window.asked'));
+		await app.run('progress({ percent: 45 })');
+		await expect('Загружаю: 45 %');
+		await app.run(`fail(new Error('no network'))`);
+		await expect('Не получилось');
+		await app.click('.update-button');
+		await expect('Загружаю: 0 %');
+		await app.run('finish()');
+		await expect('Обновить до 0.0.10');
+		const asked = await app.run('asked');
+
+		await app.run(`localStorage.latest = '0.0.9'`);
+		await app.reload();
+		await app.click('.settings-button');
+		await expect('Проверить обновления');
+		await app.click('.update-button');
+		await expect('Это последняя версия');
+
+		return [elsewhere.join() === ',false' && asked.version === '0.0.10' && asked.url === 'https://github.com/apk' && !await hasDot(), { elsewhere, asked, seen }];
 	}],
 	'the gender is named in the language of the interface on both sides of a card': [
 		{ 'app-ui-lang': 'en', 'app-topic': 'animals.json' },

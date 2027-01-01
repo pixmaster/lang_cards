@@ -57,6 +57,15 @@
   font-weight: 600;
 }
 
+.update-button.found {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.update-button:disabled {
+  opacity: 1; /* it shows how much has been downloaded */
+}
+
 .reset-button.asked {
   color: var(--on-accent);
   background: var(--error);

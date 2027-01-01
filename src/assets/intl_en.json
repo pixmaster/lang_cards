@@ -58,6 +58,15 @@
     "failed": "Speech recognition did not load",
     "tooShort": "The word is too short to be recognized"
   },
+  "update": {
+    "version": "Version {version}",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "latest": "This is the latest version",
+    "install": "Update to {version}, {megabytes} MB",
+    "downloading": "Downloading: {percent} %",
+    "failed": "It did not work. Try again"
+  },
   "blocks": {
     "words": "Words",
     "phrases": "Phrases"

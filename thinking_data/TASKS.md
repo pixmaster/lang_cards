@@ -17,6 +17,11 @@ Only for Slovak. Everybody has it now, as an experiment.
 - **A check with recordings** in `thinking_data/scripts/`.
 - **English and Russian answers,** with the model `en-ru-uk`, another 32 MB.
 
+## Android
+
+- **WebView 159 sometimes crashes in the background** when Android asks it to free memory (`onTrimMemory`), seen in the emulator. The app is not on the screen then, but it starts anew the next time. How often differs from one start of the emulator to another, from never to almost always, in 0.0.41 too; nothing of ours is in the stack. Look whether a newer WebView still does it.
+- **Registration of the developer with Google:** in 2027 Android [starts to ask for it](https://developer.android.com/developer-verification) everywhere, also for an APK that is not from Google Play. Find out what that means for the updates from GitHub.
+
 ## For Google Play
 
 Requirements as of December 2026; check them again before publishing.

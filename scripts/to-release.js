@@ -16,8 +16,8 @@ const builds = {
 	site: [[`release/${name}_web_v${version}`, 'site']], // not from dist/: the Android build was the last one there
 	electron: [[`electron/dist/${name}_portable_v${version}.exe`, `release/${name}_portable_v${version}.exe`]],
 	android: [
-		[`${outputs}/apk/release/${name}_release_v${version}.apk`, `release/${name}_release_v${version}.apk`], // to install by hand
-		[`${outputs}/bundle/release/app-release.aab`, `release/${name}_release_v${version}.aab`] // for Google Play
+		[`${outputs}/apk/github/release/${name}_release_v${version}.apk`, `release/${name}_release_v${version}.apk`], // for GitHub, updates itself
+		[`${outputs}/bundle/playRelease/app-play-release.aab`, `release/${name}_release_v${version}.aab`] // for Google Play
 	]
 };
 const target = process.argv[2];

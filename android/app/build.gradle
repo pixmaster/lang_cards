@@ -51,14 +51,36 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
+        // The release as an old version that can be updated to a real one. Only for thinking_data/scripts/check-android.mjs.
+        outdated {
+            initWith release
+            debuggable true
+            matchingFallbacks = ["release"]
+        }
+    }
+    // Where the app comes from. The APK from GitHub updates itself, and Google Play does not allow that. What is different is in
+    // src/github and src/play.
+    flavorDimensions = ["store"]
+    productFlavors {
+        github {
+            dimension = "store"
+            isDefault = true
+        }
+        play {
+            dimension = "store"
+        }
     }
     applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            def baseName = getPackageJson().name
-            def version = variant.versionName
-            def buildType = variant.buildType.name
-
-            outputFileName = "${baseName}_${buildType}_v${version}.apk"
+        if (variant.buildType.name == "release") { // "cap run" looks for a debug build by its usual name
+            variant.outputs.all { output ->
+                outputFileName = "${getPackageJson().name}_release_v${variant.versionName}.apk"
+            }
+        }
+        if (variant.buildType.name == "outdated") {
+            variant.outputs.all { output ->
+                output.versionCodeOverride = getVersionCode("0.0.1")
+                output.versionNameOverride = "0.0.1"
+            }
         }
     }
 }

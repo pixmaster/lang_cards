@@ -7,6 +7,7 @@ import { useChoices } from '@/hooks/useChoices.js';
 import { useSaved } from '@/hooks/useSaved.js';
 import { useTheme } from '@/hooks/useTheme.js';
 import { TranslationContext } from '@/hooks/useTranslations.js';
+import { useUpdate } from '@/hooks/useUpdate.js';
 import { blockOf, getJSON, getTranslations, groupOf, oneOf, resolveLang, sortTopics, topicTitle } from '@/lib/helpers.js';
 import { shuffle, translationLang } from '@/lib/learning.js';
 import { dayNumber, nextTopic, startedWords } from '@/lib/progress.js';
@@ -48,6 +49,8 @@ const App = () => {
 		setOf: new Map(allSets.flatMap(set => set.words.map(word => [word, set])))
 	}, [everything, reviewing, allSets, lang]);
 	const review = !everything && mixed;
+
+	const update = useUpdate();
 
 	useTheme(theme);
 
@@ -187,6 +190,7 @@ const App = () => {
 					swapLangs={swapLangs}
 					openTopics={() => setPanel('topics')}
 					openSettings={() => setPanel('settings')}
+					newVersion={update?.release?.version}
 				/>
 				{(mixed || (ready && !everything)) && (
 					// The key starts a new round when the set or the language changes. Another mode goes on with the same round.
@@ -231,6 +235,7 @@ const App = () => {
 					setUiLang={setUiLang}
 					theme={theme}
 					setTheme={setTheme}
+					update={update}
 					hasProgress={!progress.isEmpty}
 					resetProgress={resetProgress}
 					openLicenses={() => setPanel('licenses')}

@@ -1,13 +1,14 @@
 import { learnTypes } from '@assets/settings.json';
 import { useTranslations } from '@/hooks/useTranslations.js';
+import { fill } from '@/lib/helpers.js';
 
 import Choice from '@components/Choice';
 import Icon from '@components/Icon';
 
 import './style.css';
 
-/** What is changed all the time: the topic, the mode and the direction. The rest is in the settings. */
-const TopBar = ({ title, group, learnType, setLearnType, from, to, swapLangs, openTopics, openSettings }) => {
+/** What is changed all the time: the topic, the mode and the direction. The rest is in the settings, with a dot when there is a new version. */
+const TopBar = ({ title, group, learnType, setLearnType, from, to, swapLangs, openTopics, openSettings, newVersion }) => {
 	const translations = useTranslations();
 
 	return (
@@ -29,7 +30,13 @@ const TopBar = ({ title, group, learnType, setLearnType, from, to, swapLangs, op
 				<Icon name="swap" />
 				{to}
 			</button>
-			<button type="button" class="settings-button" onClick={openSettings} aria-label={translations.settings} aria-haspopup="dialog">
+			<button
+				type="button"
+				class={`settings-button ${newVersion ? 'has-update' : ''}`}
+				onClick={openSettings}
+				aria-label={newVersion ? `${translations.settings}. ${fill(translations.update.version, { version: newVersion })}` : translations.settings}
+				aria-haspopup="dialog"
+			>
 				<Icon name="settings" />
 			</button>
 		</header>

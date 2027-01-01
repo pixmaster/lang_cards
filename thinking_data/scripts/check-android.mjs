@@ -1,14 +1,16 @@
 // Checks the release APK in the emulator: start, an answer, "Back" with and without an open list of topics, a phone held sideways, the
-// status bar in the light theme, the microphone. An emulator hears only silence, so recognition itself is not checked. Takes
-// about two minutes, a third of it to start the emulator.
+// status bar in the light theme, the microphone. An emulator hears only silence, so recognition itself is not checked. Also the
+// update: an old version is built, and this script answers it instead of GitHub and gives it the release APK. The download and the
+// installer are real, the network is not needed. Takes about three minutes.
 //   npm run android:build
 //   node thinking_data/scripts/check-android.mjs [AVD name]
-// APK=file checks another build.
+// APK=file checks another build. ONLY=update or ONLY=app runs one part, the update takes a minute and a half.
 // Starts its own emulator without a window and with -read-only: nothing is left in the AVD, and a connected phone is
 // not touched. Screenshots: dist-check/android-*.png.
 /* eslint-disable no-console */
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -49,14 +51,22 @@ const waitFor = async (what, seconds, probe) => {
 	throw new Error(`Waited too long for ${what}`);
 };
 
-/** Texts on the screen with their borders; for a button with an icon, its label. */
-const texts = () => {
+const readScreen = () => {
 	shell('uiautomator', 'dump', '/sdcard/ui.xml');
 
-	return [...shell('cat', '/sdcard/ui.xml').matchAll(/ text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)]
+	return shell('cat', '/sdcard/ui.xml');
+};
+/** Texts on the screen with their borders; for a button with an icon, its label. */
+const texts = () =>
+	[...readScreen().matchAll(/ text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)]
 		.map(([, text, label, left, top, right, bottom]) => ({ text: text || label, left: +left, top: +top, right: +right, bottom: +bottom }))
 		.filter(({ text }) => text);
-};
+/** The button of a system dialog that agrees, in any language. */
+const findAgree = () => waitFor('the dialog of the system', 30, () => {
+	const [, left, top, right, bottom] = readScreen().match(/resource-id="android:id\/button1"[^>]*? bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) ?? [];
+
+	return left && { left: +left, top: +top, right: +right, bottom: +bottom };
+});
 const find = text => waitFor(`"${text}"`, 15, () => texts().find(item => item.text.includes(text)));
 const isShown = text => texts().some(item => item.text.includes(text));
 const tap = ({ left, top, right, bottom }) => shell('input', 'tap', `${(left + right) >> 1}`, `${(top + bottom) >> 1}`);
@@ -83,23 +93,17 @@ const events = () => adb('logcat', '-d', '-b', 'events').toString().split('\n')
 		(/wm_set_resumed_activity|am_proc_died|am_kill/.test(line) && (line.includes(appId) || line.includes('launcher'))));
 const start = () => shell('am', 'start', '-W', '-n', `${appId}/.MainActivity`);
 
-const avd = process.argv[2] ?? execFileSync(emulatorPath, ['-list-avds']).toString().trim().split(/\r?\n/).at(-1);
-
-mkdirSync(out, { recursive: true });
-console.log(`     ${path.basename(apk)} in ${avd}`);
-const emulator = spawn(emulatorPath, ['-avd', avd, '-port', `${PORT}`, '-read-only', '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot-save'], { stdio: 'ignore' });
-
-try {
-	await waitFor('the emulator', 120, () => shell('getprop', 'sys.boot_completed') === '1');
-	// The home screen is still loading then, and twice it was over the app in the middle of the check.
-	await waitFor('the home screen', 60, () => /topResumedActivity.*launcher/i.test(shell('dumpsys', 'activity', 'activities')));
-	await sleep(5000);
+const install = (file) => {
 	try {
 		adb('uninstall', appId); // a copy signed with another key would not let this one in
 	} catch {
 		// it was not there
 	}
-	adb('install', apk);
+	adb('install', file);
+};
+
+const checkApp = async () => {
+	install(apk);
 	start();
 	await find('Дальше');
 	screenshot('upright');
@@ -186,6 +190,120 @@ try {
 
 		screenshot(`sideways-${mode}`);
 		check(`the ${mode} fit on a phone held sideways, with the microphone`, button.bottom <= limit && button.right <= width && microphone.bottom <= button.top, { button, microphone, width, limit });
+	}
+};
+
+/** Runs in the page before the app: the answer of GitHub about the latest release. */
+const fakeGitHub = release => `
+	const load = window.fetch;
+
+	window.fetch = (url, options) => (String(url).startsWith('https://api.github.com/') ? Promise.resolve(new Response('${JSON.stringify(release)}')) : load(url, options));
+`;
+
+/** Opens the page again with this script in it. Only a build that can be debugged allows that. */
+const reloadWith = async (source) => {
+	const port = adb('forward', 'tcp:0', `localabstract:webview_devtools_remote_${shell('pidof', appId)}`).toString().trim();
+	const [{ webSocketDebuggerUrl }] = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+	const socket = new WebSocket(webSocketDebuggerUrl);
+	const send = (id, method, params) => new Promise((resolve) => {
+		socket.addEventListener('message', ({ data }) => JSON.parse(data).id === id && resolve());
+		socket.send(JSON.stringify({ id, method, params }));
+	});
+
+	await new Promise((resolve, reject) => {
+		socket.onopen = resolve;
+		socket.onerror = () => reject(new Error('No connection to the page'));
+	});
+	await send(1, 'Page.enable');
+	await send(2, 'Page.addScriptToEvaluateOnNewDocument', { source });
+	await send(3, 'Page.reload');
+	await sleep(3000); // the script is there only as long as the connection
+	socket.close();
+};
+
+const checkUpdate = async () => {
+	const installed = () => shell('dumpsys', 'package', appId).match(/versionName=(\S+)/)[1];
+	const { size } = statSync(apk);
+	const downloads = [];
+	let onDownload;
+	// The first time the connection breaks in the middle.
+	const server = createServer((request, response) => {
+		const part = readFileSync(apk).subarray(0, downloads.length ? size : size >> 1);
+
+		response.writeHead(200, { 'Content-Length': size });
+		response.write(part, () => {
+			part.length < size ? response.destroy() : response.end();
+			downloads.push(part.length);
+			onDownload();
+		});
+	});
+	/** Presses the button and waits without adb: its commands would stop the server. */
+	const download = async (button) => {
+		const done = new Promise((resolve) => {
+			onDownload = resolve;
+		});
+
+		tap(button);
+		await Promise.race([done, sleep(30000)]);
+		await sleep(1000);
+	};
+
+	await built;
+	await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+	try {
+		adb('reverse', 'tcp:8099', `tcp:${server.address().port}`);
+		install(path.join(root, 'android/app/build/outputs/apk/github/outdated/app-github-outdated.apk'));
+		shell('appops', 'set', appId, 'REQUEST_INSTALL_PACKAGES', 'allow'); // otherwise Android asks for it the first time
+		shell('pm', 'disable-user', '--user', '0', 'com.android.vending'); // its Play Protect offers to send the app to Google
+		start();
+		tap(await find('Нажмите'));
+		tap(await find('Не помню'));
+		await find('2 / ');
+
+		await reloadWith(fakeGitHub({ tag_name: `v${version}`, assets: [{ name: 'app.apk', size, browser_download_url: 'http://localhost:8099/app.apk' }] }));
+		tap(await find(`Настройки. Версия ${version}`));
+		await download(await find(`Обновить до ${version}`));
+		check('a download that broke off is not installed', await find('Не получилось') && installed() === '0.0.1', installed());
+		await download(await find('Не получилось'));
+		screenshot('update');
+		await findAgree();
+		await back();
+		tap(await find(`Обновить до ${version}`));
+		const agree = await findAgree();
+
+		check('after "Cancel" the new version is not downloaded again', downloads.length === 2, downloads);
+		tap(agree);
+		await waitFor('the new version', 60, () => installed() !== '0.0.1');
+		start();
+		tap(await find('Прилагательные: основные'));
+		check('the app updates itself, and the progress stays', await find('Повторить сегодня: 1'));
+	} finally {
+		server.close();
+	}
+};
+
+const avd = process.argv[2] ?? execFileSync(emulatorPath, ['-list-avds']).toString().trim().split(/\r?\n/).at(-1);
+
+mkdirSync(out, { recursive: true });
+console.log(`     ${path.basename(apk)} in ${avd}`);
+// With 4 GB Android runs out of memory right after the start and closes apps, also the one on the screen.
+const emulator = spawn(emulatorPath, ['-avd', avd, '-port', `${PORT}`, '-memory', '6144', '-read-only', '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot-save'], { stdio: 'ignore' });
+// While the emulator starts.
+const built = 'update'.includes(process.env.ONLY ?? '') ? new Promise((resolve, reject) => {
+	const gradle = spawn('.\\gradlew assembleGithubOutdated --quiet', { cwd: path.join(root, 'android'), shell: true, stdio: ['ignore', 'ignore', 'inherit'] });
+
+	gradle.on('exit', code => (code ? reject(new Error('The old version was not built')) : resolve()));
+}) : null;
+
+built?.catch(() => {}); // it is told where the result is needed
+
+try {
+	await waitFor('the emulator', 120, () => shell('getprop', 'sys.boot_completed') === '1');
+	// The home screen is still loading then, and twice it was over the app in the middle of the check.
+	await waitFor('the home screen', 60, () => /topResumedActivity.*launcher/i.test(shell('dumpsys', 'activity', 'activities')));
+	await sleep(5000);
+	for (const [name, part] of Object.entries({ update: checkUpdate, app: checkApp })) {
+		name.includes(process.env.ONLY ?? '') && await part();
 	}
 
 	const crashes = crashLines();

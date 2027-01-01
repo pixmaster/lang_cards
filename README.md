@@ -17,6 +17,7 @@ The main set is Russian–Slovak: 60 topics with about 1,900 words and phrases, 
 - **By topics or all words:** Learn one topic at a time, or all words of the pair in random order. Each way has its own progress.
 - **Say it aloud (experimental):** In the cards and in the quiz, hold the microphone button and say the Slovak translation. The recognition runs on your device, and your voice does not leave it. In the browser it is downloaded when you press the button for the first time (35 MB, once).
 - **Genders in color:** Each gender has its own color, to remember it together with the word.
+- **Updates on Android:** The app shows when there is a new version on GitHub, downloads it and opens the installer. The progress stays.
 - **Four color themes:** Three dark ones and a light one, with enough contrast for a projector.
 - **Word editor:** A separate local program for making and changing sets of words, see [src_editor/README.md](src_editor/README.md).
 
@@ -59,9 +60,9 @@ npm run android:build      # a signed APK and AAB, into release/
 npm run release
 ```
 
-Empties the `release` folder and builds all versions into it, with the version number in the name: the web version (a folder for a web server), the portable Windows program and two signed Android packages: an APK to install by hand and an AAB for Google Play. Then it updates the `site` folder, commits it together with **all other changes in the project folder** and adds the tag `v<version>`. The commit goes into the current branch. If a build fails, there is no commit and no tag: fix the cause and run it again.
+Empties the `release` folder and builds all versions into it, with the version number in the name: the web version (a folder for a web server), the portable Windows program and two signed Android packages: an APK for GitHub and an AAB for Google Play. Then it updates the `site` folder, commits it together with **all other changes in the project folder** and adds the tag `v<version>`. The commit goes into the current branch. If a build fails, there is no commit and no tag: fix the cause and run it again.
 
-Nothing is pushed: the command for that is shown at the end. GitHub Pages publishes the new version when the commit gets into `master` on GitHub. If the release was made in another branch, merge it with a merge commit, not a squash, otherwise the tag stays outside `master`.
+Nothing is pushed: the command for that is shown at the end. The release on GitHub is made by hand, from the tag and with the APK: the installed Android apps take the update from there. GitHub Pages publishes the new version when the commit gets into `master` on GitHub. If the release was made in another branch, merge it with a merge commit, not a squash, otherwise the tag stays outside `master`.
 
 The commands for a single platform above put their result into `release` too and leave earlier versions in place.
 
